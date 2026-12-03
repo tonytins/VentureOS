@@ -1855,8 +1855,13 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   `appearance --menubar` and `--transparency`; and `menubar` and
   `transparency` in `venture.appearance` and `setAppearance`). Being built
   in 0.9.1xx, from [its design](./design/2026-12-03-glass-design.md): the
-  choices are read, saved, and set; Reduce Transparency is drawn, and the
-  translucent menu bar isn't yet.
+  choices are read, saved, set, and drawn. A translucent menu bar
+  (`MenuBar.DrawBar`) frosts its strip, which windows never cover, so its
+  blur is kept until the wallpaper or palette changes, and takes its tint,
+  gloss, sheen, edge, and text from the palette in use or its `Opposite`,
+  whichever needs the thinner tint for text at 4.5 to 1 (`GlassFor`).
+  With Reduce Transparency, or `menubar="classic"`, the bar is the classic
+  gradient.
   `Glass` holds what glass will be made of: a box blur run three times
   over 0xAARRGGBB pixels, in integer arithmetic into a buffer the caller
   owns, and WCAG's relative luminance and contrast, the luminance from a
@@ -2001,6 +2006,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.1xx (§9): the translucent menu bar, frosting the wallpaper behind it, with its text and glass from the palette or its opposite, whichever reads with less tint. |
 | 2026-12-03 | patch | 0.9.1xx (§9): the dock, toasts, the history, and status panels are glass, frosting what's behind them, with the blur kept until it changes; Reduce Transparency draws them opaque. |
 | 2026-12-03 | patch | 0.9.1xx (§9): `Glass`, the blur and the measure of a backdrop's luminance glass will draw with. |
 | 2026-12-03 | patch | 0.9.1xx begins (§9): the menu bar's style and Reduce Transparency are read, saved, and set, ahead of glass drawing with them. |

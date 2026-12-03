@@ -448,9 +448,9 @@ through, lit from above and glowing from below
   Cosmos and on .NET.
 - [x] Glass for the dock's shelf, toasts, and the notification history,
   from what's under them.
-- [ ] A translucent menu bar, from the blurred wallpaper, chosen with
+- [x] A translucent menu bar, from the blurred wallpaper, chosen with
   `menubar="translucent"`; without it, the bar stays classic.
-- [ ] Reduce Transparency in `appearance.xml`, which makes every glass
+- [x] Reduce Transparency in `appearance.xml`, which makes every glass
   opaque.
 - [x] The `appearance` command and the `venture` API read and set both.
 - [ ] Contrast tests over black, white, and each shipped wallpaper.
@@ -511,6 +511,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.1xx: the translucent menu bar, chosen with `menubar="translucent"`; a boot showed it over the night sky in dark and light, white text on dark glass in both, and classic with Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.1xx: the dock, toasts, the history, and status panels are glass; a boot showed them in light and dark and opaque with Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.1xx: glass's blur and its measure of how light a backdrop is. |
 | 2026-12-03 | minor | 0.9.1xx, glass, begins, by my word: the menu bar's style and Reduce Transparency are read, saved, and set by the `appearance` command and the `venture` API, ahead of glass drawing with them. |

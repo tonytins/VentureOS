@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.103
+
+- The menu bar can be glass: `appearance --menubar translucent`, or `menubar = "translucent"` through `venture.setAppearance`, shows the wallpaper through it, blurred. Its text turns dark or light to read on what's behind, so over a dark wallpaper even the light look's bar is dark glass with white text. Reduce Transparency, or `--menubar classic`, keeps the opaque bar.
+
 ## 0.9.102
 
 - The dock, toasts, the notification history, and status items' panels are glass: what's behind them shows through, blurred, under a tint and a bright band over their top half. A toast's tint thickens over a busy or bright backdrop until its text reads, so light toasts stay nearly white over all but light wallpapers.

@@ -128,6 +128,9 @@ public static class DesktopTheme
     /// <summary>The bright band over glass's top half; see <see cref="DesktopPalette.GlassGloss"/>.</summary>
     public static UIColor GlassGloss => Palette.GlassGloss;
 
+    /// <summary>The line along the translucent menu bar's bottom edge; see <see cref="DesktopPalette.MenuBarEdge"/>.</summary>
+    public static UIColor MenuBarEdge => Palette.MenuBarEdge;
+
     /// <summary>The top of a slider's or progress bar's empty rail.</summary>
     public static UIColor RailTop => Palette.RailTop;
 

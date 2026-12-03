@@ -79,6 +79,10 @@ If timing on a boot shows the live blur is still too slow, the fallback is to bl
 while a window overlaps them, and use the cached wallpaper the rest of the time. That's a second path to keep honest,
 so it waits on a measurement.
 
+**As built (0.9.1xx):** one source. Every glass, the menu bar's included, reads what's on the screen under it, and
+keeps its blur until that changes. Under the menu bar, that's always the wallpaper, so it blurs once per wallpaper
+and palette, as the proposed cache would have, with no second path to keep in step.
+
 ### The blur
 
 A box blur run three times, across then down, which comes close to a Gaussian, in integer arithmetic over the 0xAARRGGBB
@@ -135,7 +139,7 @@ dock's shelf color becomes its glass tint.
 | Value | The bar |
 |---|---|
 | `classic` | Today's: the palette's gradient, Tiger's gloss and sheen, and a border along the bottom. |
-| `translucent` | Glass, from the blurred wallpaper. |
+| `translucent` | Glass, from the blurred wallpaper. Its tint, gloss, sheen, bottom edge, and text all come from the palette in use or, when what's behind reads better that way, from the same accent's other palette (`DesktopPalette.Opposite`), so a light look's bar over a night sky is dark glass with white text. |
 
 Without it, or with a value it doesn't know, the bar is classic, so every `appearance.xml` written before reads as
 it did, as an unknown scroll bar style stays classic. Choosing Translucent is the person's to do, in Settings ▸

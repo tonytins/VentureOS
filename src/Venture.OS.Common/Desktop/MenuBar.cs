@@ -150,6 +150,10 @@ public sealed class MenuBar
     // The open menus: the bar's drop-down first, then each submenu open beside the one before. Empty when closed.
     private readonly List<Level> levels = [];
     private int open = -1;
+
+    // The color the bar's titles, clock, items, and bell are drawn in this frame, from DrawBar.
+    private UIColor ink;
+
     private bool openedByThisPress;
     private (int X, int Y)? lastPointer;
 
@@ -438,17 +442,55 @@ public sealed class MenuBar
         }
     }
 
+    /// <summary>
+    /// Draws the bar itself, classic or glass as the look asks, and gives the color its titles take on it: the
+    /// palette's text on the classic bar, and on glass, whichever of dark or light text reads with the thinner tint.
+    /// </summary>
+    private static UIColor DrawBar(IPainter painter)
+    {
+        var look = DesktopAppearance.Current;
+        var bar = new UIRect(0, 0, painter.Width, Height);
+        if (look.MenuBar != MenuBarStyle.Translucent || look.ReduceTransparency)
+        {
+            // Tiger's glass: the gradient, a bright band over its top half, and a sheen along the top edge.
+            DesktopTheme.FillGradient(painter, 0, 0, painter.Width, Height, DesktopTheme.TitleBarTop, DesktopTheme.MenuBarBottom);
+            painter.FillRectangle(0, 0, painter.Width, Height / 2, DesktopTheme.MenuBarGloss);
+            painter.FillRectangle(0, 0, painter.Width, 1, DesktopTheme.MenuBarSheen);
+            painter.FillRectangle(0, Height - 1, painter.Width, 1, DesktopTheme.Border);
+            return DesktopTheme.Text;
+        }
+
+        // Windows stay below the bar, so what's behind it is the wallpaper, and its blur is kept until that changes.
+        var backdrop = Glass.Frost(painter, bar, 0, Glass.BlurRadius, opaque: false, DesktopTheme.MenuBarBottom);
+        var (glass, alpha) = GlassFor(backdrop);
+        Glass.Finish(painter, bar, 0, glass.MenuBarGlass with { Alpha = alpha }, glass.MenuBarGloss, default);
+        painter.FillRectangle(0, 0, painter.Width, 1, glass.MenuBarSheen);
+        painter.FillRectangle(0, Height - 1, painter.Width, 1, glass.MenuBarEdge);
+        return glass.Text;
+    }
+
+    /// <summary>
+    /// Which palette's glass the translucent bar takes over <paramref name="backdrop"/>, and how thick its tint is:
+    /// the palette in use, or its <see cref="DesktopPalette.Opposite"/>, whichever needs the thinner tint for its text to
+    /// reach 4.5 to 1 under its gloss; the palette in use on a tie. The bar draws its tint, gloss, sheen, edge, and
+    /// text from the one chosen, so they always go together.
+    /// </summary>
+    public static (DesktopPalette Glass, byte Alpha) GlassFor(Backdrop backdrop)
+    {
+        var own = DesktopTheme.Palette;
+        var opposite = own.Opposite;
+        var ownAlpha = Glass.TintAlpha(backdrop, own.MenuBarGlass, own.MenuBarGloss, own.Text, 4.5f);
+        var oppositeAlpha = Glass.TintAlpha(backdrop, opposite.MenuBarGlass, opposite.MenuBarGloss, opposite.Text, 4.5f);
+        return oppositeAlpha < ownAlpha ? (opposite, oppositeAlpha) : (own, ownAlpha);
+    }
+
     /// <summary>Draws the bar across the top of the screen, then the open menu below its title and its submenus.</summary>
     public void Draw(IPainter painter)
     {
         ArgumentNullException.ThrowIfNull(painter);
         const int Size = DesktopTheme.TextSize;
 
-        // Tiger's glass: the gradient, a bright band over its top half, and a sheen along the top edge.
-        DesktopTheme.FillGradient(painter, 0, 0, painter.Width, Height, DesktopTheme.TitleBarTop, DesktopTheme.MenuBarBottom);
-        painter.FillRectangle(0, 0, painter.Width, Height / 2, DesktopTheme.MenuBarGloss);
-        painter.FillRectangle(0, 0, painter.Width, 1, DesktopTheme.MenuBarSheen);
-        painter.FillRectangle(0, Height - 1, painter.Width, 1, DesktopTheme.Border);
+        ink = DrawBar(painter);
 
         titles.Clear();
         var x = FirstTitleX;
@@ -462,7 +504,7 @@ public sealed class MenuBar
             var width = (menu.Icon?.Width ?? painter.MeasureText(menu.Menu.Title, Size)) + (2 * TitlePadding) + (menu.Emphasized ? 1 : 0);
             titles.Add((x, width));
 
-            var color = DesktopTheme.Text;
+            var color = ink;
             if (index == open)
             {
                 painter.FillRectangle(x, 0, width, Height - 1, DesktopTheme.Accent);
@@ -486,7 +528,7 @@ public sealed class MenuBar
         if (Status is { Length: > 0 } status)
         {
             statusX -= painter.MeasureText(status, Size);
-            painter.DrawText(status, statusX, textY, DesktopTheme.Text, Size);
+            painter.DrawText(status, statusX, textY, ink, Size);
         }
 
         var right = statusX;
@@ -523,7 +565,7 @@ public sealed class MenuBar
 
             x -= width;
             titles[index] = (x, width);
-            var color = DesktopTheme.Text;
+            var color = ink;
             if (index == open)
             {
                 painter.FillRectangle(x, 0, width, Height - 1, DesktopTheme.Accent);
@@ -550,7 +592,7 @@ public sealed class MenuBar
         const int DotSize = 6;
         var width = BellWidth + (2 * TitlePadding) + (BellDot ? DotSize + 2 : 0);
         bell = new UIRect(right - width, 0, width, Height - 1);
-        var color = DesktopTheme.Text;
+        var color = ink;
         if (BellOn)
         {
             painter.FillRectangle((int)bell.X, 0, width, Height - 1, DesktopTheme.Accent);

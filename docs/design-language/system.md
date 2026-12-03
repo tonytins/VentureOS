@@ -105,6 +105,12 @@ toolbar span only the content.
 
 The menu bar runs along the top of the screen and belongs to whichever app is in front.
 
+It's classic or translucent, as the person chooses in `appearance.xml` (`menubar`). The classic bar is opaque: the
+palette's gradient under Tiger's gloss and sheen. The translucent bar is glass ([Materials](#materials)): the
+wallpaper, blurred, under a tint, with the gloss, a faint sheen, and a bright line along its bottom edge. Its text is
+dark or light, whichever reads with the thinner tint; when that's the other side's, the bar takes that side's tint,
+gloss, and edge with it. With Reduce Transparency, a translucent bar draws classic.
+
 - **The VentureOS menu** comes first, shown as an icon: About VentureOS, and Return to Shell (Ctrl+Shift+Q).
 - **The app's menu** comes next, named after the app, with Quit and, for apps that open more than one window, New
   Window.
@@ -181,7 +187,7 @@ A notification tells a person something in passing, and asks nothing back. Apps 
 
 ## Materials
 
-The dock's shelf, toasts, the notification history, and status items' panels are glass: what's behind them, blurred,
+The dock's shelf, toasts, the notification history, status items' panels, and a translucent menu bar are glass: what's behind them, blurred,
 under a tint, with a bright band over their top half and the shelf's bright edge (`Glass`). A toast's tint, and a
 card's or a panel's, thickens until text reaches 4.5 to 1 and secondary text 3 to 1 over the darkest and lightest of
 what's behind; in the light palette that keeps it nearly white over all but a light wallpaper, since the light

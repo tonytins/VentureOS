@@ -54,6 +54,14 @@ public sealed record DesktopPalette
     /// <summary>Whether it's the dark palette.</summary>
     public bool IsDark { get; private init; }
 
+    /// <summary>
+    /// The palette with the same accent on the other side, dark for light and light for dark, whose glass and text
+    /// the translucent menu bar takes when what's behind it reads better that way. Worked out once, when first asked.
+    /// </summary>
+    public DesktopPalette Opposite => opposite ??= Create(ChosenAccent, !IsDark);
+
+    private DesktopPalette? opposite;
+
     /// <summary>The accent as chosen, before it was adjusted to stay readable.</summary>
     public UIColor ChosenAccent { get; private init; }
 
@@ -108,6 +116,15 @@ public sealed record DesktopPalette
 
     /// <summary>The bright band over the top half of glass, the dock's and toasts', after Tiger's.</summary>
     public UIColor GlassGloss { get; private init; }
+
+    /// <summary>
+    /// The translucent menu bar's tint in this palette, and the least alpha it's laid at; it thickens until the bar's
+    /// text reads (<see cref="Glass.TintAlpha"/>). The bar may take <see cref="Opposite"/>'s glass instead.
+    /// </summary>
+    public UIColor MenuBarGlass { get; private init; }
+
+    /// <summary>The line along the translucent menu bar's bottom edge, where the light catches it.</summary>
+    public UIColor MenuBarEdge { get; private init; }
 
     /// <summary>The bright edge around a toast or a card, the dock's.</summary>
     public UIColor NotificationEdge { get; private init; }
@@ -191,6 +208,8 @@ public sealed record DesktopPalette
                 DockEdge = new UIColor(255, 255, 255, 90),
                 NotificationBackground = new UIColor(34, 34, 38, 150),
                 GlassGloss = new UIColor(255, 255, 255, 14),
+                MenuBarGlass = new UIColor(30, 30, 34, 130),
+                MenuBarEdge = new UIColor(255, 255, 255, 48),
                 RailTop = new UIColor(24, 24, 27),
                 RailBottom = new UIColor(58, 58, 62),
                 KnobEdge = new UIColor(0, 0, 0, 90),
@@ -229,6 +248,8 @@ public sealed record DesktopPalette
                 // backdrop this thickens nearly to opaque.
                 NotificationBackground = new UIColor(255, 255, 255, 190),
                 GlassGloss = new UIColor(255, 255, 255, 70),
+                MenuBarGlass = new UIColor(246, 246, 248, 130),
+                MenuBarEdge = new UIColor(0, 0, 0, 40),
                 RailTop = new UIColor(207, 207, 211),
                 RailBottom = new UIColor(233, 233, 236),
                 KnobEdge = new UIColor(143, 143, 146),
