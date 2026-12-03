@@ -1855,7 +1855,12 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   `appearance --menubar` and `--transparency`; and `menubar` and
   `transparency` in `venture.appearance` and `setAppearance`). Being built
   in 0.9.1xx, from [its design](./design/2026-12-03-glass-design.md): the
-  choices are read, saved, and set, and nothing draws with them yet. A file
+  choices are read, saved, and set, and nothing draws with them yet.
+  `Glass` holds what glass will be made of: a box blur run three times
+  over 0xAARRGGBB pixels, in integer arithmetic into a buffer the caller
+  owns, and WCAG's relative luminance and contrast, the luminance from a
+  table worked out ahead of time so the kernel needs no `Math.Pow`, with
+  `Measure` giving a backdrop's darkest, lightest, and average. A file
   without `menubar`, or with a style this VentureOS doesn't know, keeps the
   classic bar; `reduceTransparency` that isn't `true` or `false` refuses
   the file, as a wrong `corners` does.
@@ -1986,6 +1991,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.1xx (§9): `Glass`, the blur and the measure of a backdrop's luminance glass will draw with. |
 | 2026-12-03 | patch | 0.9.1xx begins (§9): the menu bar's style and Reduce Transparency are read, saved, and set, ahead of glass drawing with them. |
 | 2026-11-26 | patch | Layout (§2): the VentureOS HIG is renamed the Venture Design Language and split into three books in `docs/design-language/`: foundations (roles, type, spacing, corners, depth, states, focus, the keyboard, and the voice), system (the palette, windows, the menu bar, status items, the dock, alerts, and notifications), and apps (the contract for apps on VentureOS or elsewhere). |
 | 2026-11-25 | patch | 0.8.5xx is complete (§9): startup items, out of the dock, and status items described in §9; `WindowControls.TryPress` refuses a status item that opens a menu or panel, since a click opens those rather than pressing them. |
