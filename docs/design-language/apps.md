@@ -19,13 +19,16 @@ To follow the Venture Design Language, an app keeps:
   [type](./foundations.md#type) role, and draws with those, not with colors scattered through its code. That's what
   lets its look change later.
 - **The contrast:** text reaches 3 to 1 against what's behind it, on every palette the app offers.
-- **The writing:** the [voice](./foundations.md#voice), [labels](./foundations.md#labels), and
-  [errors](./foundations.md#errors).
+- **The writing:** [plain words](./foundations.md#writing), [labels](./foundations.md#labels), and
+  [errors](./foundations.md#errors) that say what went wrong.
 
 ## What an app can change
 
 The paint is the app's own: its palette, its accent, its type sizes, and its corners. It can offer only light or
 only dark. A look of its own is welcome, as long as it keeps the structure and the roles.
+
+So is its voice. An app can speak calmly, playfully, or in the voice of its world, as long as its errors still say
+what went wrong. [Apps ▸ Writing](#writing) has more.
 
 ## Roles in your toolkit
 
@@ -90,8 +93,12 @@ Give an app one item unless it truly does two unrelated things, and keep its tex
 ## Writing
 
 An app on VentureOS keeps the words its buttons share in `system/strings/_100_common.cst`, and its own in its
-bundle. Change a label there, not in code. [Foundations ▸ Writing](./foundations.md#writing) has the voice, labels,
-and errors.
+bundle. Change a label there, not in code. [Foundations ▸ Writing](./foundations.md#writing) has the rules every
+app's words keep: plain words, labels, and errors.
+
+The voice is the app's own. VentureOS's built-in apps use [the system's](./system.md#voice), and it's a good
+default for any app on VentureOS, since its messages sit beside the system's. An app elsewhere has no default to
+match. Whatever an app's voice, what the system says about it, such as a crash, stays in the system's.
 
 ## Contrast
 

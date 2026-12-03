@@ -10,7 +10,9 @@ and runs its tests. Everything here also works by hand.
 
 A window should look and speak like the rest of VentureOS: say what colors
 are for rather than what they are, use the standard menus, and write
-messages in [the design language's voice](../design-language/foundations.md#voice). The
+messages that say what went wrong. Dice speaks in
+[VentureOS's voice](../design-language/system.md#voice), a good default; yours
+can be your own. The
 [Venture Design Language](../design-language/apps.md) has the rest.
 
 ## Give the app a window

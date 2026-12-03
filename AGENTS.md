@@ -228,7 +228,7 @@ There is no host process underneath, because VentureOS is the host: an unhandled
   button labels, go in `rootfs/system/strings/_101_desktop.cst`, read  
   through `DesktopText` by key, not in C#. Messages, developers' errors,  
   and the kernel's log stay in code. Write them all in  
-  [the design language's voice](docs/design-language/foundations.md#voice).
+  [VentureOS's voice](docs/design-language/system.md#voice).
 - Use `KernelLog.WriteLine` for messages a headless boot should be able to  
   check (boot results, the banner, failures). Ordinary command output goes to  
   the console only.

@@ -175,8 +175,8 @@ A notification tells a person something in passing, and asks nothing back. Apps 
 - **The history** keeps the newest 50 until VentureOS restarts: a column of cards down the right edge, each app's
   notifications stacked with the newest on top. The bell beside the clock opens it, with a dot in the accent while
   something arrived unseen, and so does VentureOS ▸ Notifications (Ctrl+Shift+N).
-- **Write** one or two short sentences that say what happened, in the [voice](./foundations.md#voice): "Saved 3
-  notes.", not "Success!". Don't post what the person just did and can already see, and don't post in a loop: past
+- **Write** one or two short sentences that say what happened, in the app's voice ([the system's](#voice) is a good
+  default): "Saved 3 notes.", not "Success!". Don't post what the person just did and can already see, and don't post in a loop: past
   three showing, the rest wait, and a flood only reaches the history.
 
 ## Materials
@@ -194,6 +194,38 @@ with. [Foundations ▸ Light and dark](./foundations.md#light-and-dark) has the 
 
 An app whose code fails three times in a minute is closed, and the system says why. [Foundations ▸ Never
 crash](./foundations.md#never-crash) has the stance.
+
+## Voice
+
+VentureOS speaks like an announcer who trusts the people listening. It says what happened, calmly and in as few
+words as the facts need, and leaves the rest to the reader.
+
+This is the system's voice. The desktop, the shell, the kernel's messages, and the built-in apps all use it, and so
+does anything the system says about an app, such as a crash, whatever voice the app itself uses. Other apps choose
+their own ([Apps ▸ Writing](./apps.md#writing)); on VentureOS, this one is a good default. Every voice keeps
+[Foundations ▸ Writing](./foundations.md#writing).
+
+- **State what happened, as a fact.** One clause if it fits: `Dice is already open.`
+- **Trust the reader with what follows.** Don't add a consequence they can already see or work out. When an app
+  crashes, its windows close in front of the user; the message doesn't need to say so.
+- **Stay even, whatever the news.** A crash is reported in the same tone as a boot. No exclamation marks, no jokes,
+  no blame, and no apologies that say nothing.
+- **Name things rather than describing them:** the app, the file, the line, what the user typed.
+- **Give a remedy only when the reader couldn't work it out.** `"roll" is already registered by Games.` already tells
+  the reader what to do. The guides give the longer help, so messages don't have to.
+- Contractions are fine.
+
+A fallback says what stands in, in a few words: `couldn't read appearance.xml: … Keeping the standard look.`
+
+A "so" clause is fine when it explains something the reader couldn't guess, such as
+`This VentureOS is a test's, so it can't halt, reboot, or shut down.`, and cut when it only restates what follows
+from the first half.
+
+Some of VentureOS's own errors:
+
+- `Dice.app has no Contents/Lua/main.lua to run`
+- `"roll" is already registered by Games.`
+- `Dice crashed: its code failed 3 times within a minute.`
 
 ## Words
 

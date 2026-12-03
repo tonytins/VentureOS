@@ -110,27 +110,11 @@ the rule.
 
 ## Writing
 
-### Voice
+How an interface speaks is its own to choose: calm, playful, or in the voice of its world. VentureOS's voice, which
+its built-in apps use, is in [System ▸ Voice](./system.md#voice), and it's a good default for an app on VentureOS.
+Whatever the voice, the words keep the rules below.
 
-VentureOS speaks like an announcer who trusts the people listening. It says what happened, calmly and in as few
-words as the facts need, and leaves the rest to the reader.
-
-- **State what happened, as a fact.** One clause if it fits: `Dice is already open.`
-- **Trust the reader with what follows.** Don't add a consequence they can already see or work out. When an app
-  crashes, its windows close in front of the user; the message doesn't need to say so.
-- **Stay even, whatever the news.** A crash is reported in the same tone as a boot. No exclamation marks, no jokes,
-  no blame, and no apologies that say nothing.
-- **Name things rather than describing them:** the app, the file, the line, what the user typed.
-- **Give a remedy only when the reader couldn't work it out.** `"roll" is already registered by Games.` already tells
-  the reader what to do. The guides give the longer help, so messages don't have to.
-- Use common words: "can't open" rather than "failed to initialize". Contractions are fine.
-
-When something falls back, say what stands in, since the reader can't see that a default took its place:
-`couldn't read appearance.xml: … Keeping the standard look.`
-
-A "so" clause is fine when it explains something the reader couldn't guess, such as
-`This VentureOS is a test's, so it can't halt, reboot, or shut down.`, and cut when it only restates what follows
-from the first half.
+Use common words: "can't open" rather than "failed to initialize". Write for the person reading, not for a log.
 
 ### Labels
 
@@ -142,11 +126,11 @@ from the first half.
 
 ### Errors
 
-An error says what went wrong and with what. Some of VentureOS's own:
+An error says what went wrong and with what, in any tone. Name the thing in the message, quote what the user typed
+when it's the problem, and give the line when a file is at fault. Never report success for something that didn't
+happen.
 
-- `Dice.app has no Contents/Lua/main.lua to run`
-- `"roll" is already registered by Games.`
-- `Dice crashed: its code failed 3 times within a minute.`
+When something falls back, say what stands in, since the reader can't see that a default took its place.
 
-Name the thing in the message, quote what the user typed when it's the problem, and give the line when a file is at
-fault. [Troubleshooting](../tutorial/troubleshooting.md) lists the rest.
+[System ▸ Voice](./system.md#voice) has VentureOS's own errors, and [Troubleshooting](../tutorial/troubleshooting.md)
+lists the rest.

@@ -19,8 +19,8 @@ so the two can be kept in step. Where the system hasn't decided something yet, i
 
 | Book | For | Holds |
 | --- | --- | --- |
-| [Foundations](./foundations.md) | everyone | the words both sides use: color and type roles, spacing, corners, depth, light and dark, states, focus, the keyboard, and the voice |
-| [System](./system.md) | VentureOS itself | what the host draws: the palette's values, windows, the menu bar, status items, the dock, alerts, and notifications |
+| [Foundations](./foundations.md) | everyone | the words both sides use: color and type roles, spacing, corners, depth, light and dark, states, focus, the keyboard, and the rules every app's words keep |
+| [System](./system.md) | VentureOS itself | what the host draws: the palette's values, windows, the menu bar, status items, the dock, alerts, and notifications, and the voice it speaks in |
 | [Apps](./apps.md) | app authors, on VentureOS or elsewhere | what an app decides: the contract, roles in its toolkit, window controls, its own title bar, and its controls |
 
 **Who implements it decides where it lives.** Foundations owns the words both sides use. The system book owns what
@@ -64,6 +64,7 @@ The desktop's own open questions, such as keyboard focus and motion, are in [Sys
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Moved the voice from Foundations to System: it's how VentureOS and its built-in apps speak, and other apps choose their own. Plain words, labels, and errors that say what went wrong stay in Foundations for every app. |
 | 2026-11-26 | Renamed the VentureOS HIG the Venture Design Language, since it guides apps outside the system too, and split it into three books: Foundations, System, and Apps. |
 | 2026-11-25 | Status items, apps staying out of the dock, and apps at startup: what an item holds and when to use each kind, and asking rather than adding. |
 | 2026-11-25 | Sliders and progress bars: the shared, glossed rail, the knob, and when to use a slider; Depth's gloss rule takes in the rail's fill, by the owner's choice. |
