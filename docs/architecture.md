@@ -1850,6 +1850,15 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   changes, so `WindowManager` gives every window's view the style and the
   frame's time (`TickScrollBars`), and draws while a bar is showing on its
   own, the frame after it hides, and while an arrow repeats.
+- **Glass settings** (`MenuBarStyle` and `ReduceTransparency` in
+  `DesktopLook`; `menubar` and `reduceTransparency` in `appearance.xml`;
+  `appearance --menubar` and `--transparency`; and `menubar` and
+  `transparency` in `venture.appearance` and `setAppearance`). Being built
+  in 0.9.1xx, from [its design](./design/2026-12-03-glass-design.md): the
+  choices are read, saved, and set, and nothing draws with them yet. A file
+  without `menubar`, or with a style this VentureOS doesn't know, keeps the
+  classic bar; `reduceTransparency` that isn't `true` or `false` refuses
+  the file, as a wrong `corners` does.
 - **Grids** (`<Grid>` and `<Item>`, `UIView.Grid.cs`, `UIGridState`).
   Items of one size, a picture scaled to its cell and kept, a color as a
   circle, or a plain tile with its title, in as many columns as fit,
@@ -1977,6 +1986,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.1xx begins (§9): the menu bar's style and Reduce Transparency are read, saved, and set, ahead of glass drawing with them. |
 | 2026-11-26 | patch | Layout (§2): the VentureOS HIG is renamed the Venture Design Language and split into three books in `docs/design-language/`: foundations (roles, type, spacing, corners, depth, states, focus, the keyboard, and the voice), system (the palette, windows, the menu bar, status items, the dock, alerts, and notifications), and apps (the contract for apps on VentureOS or elsewhere). |
 | 2026-11-25 | patch | 0.8.5xx is complete (§9): startup items, out of the dock, and status items described in §9; `WindowControls.TryPress` refuses a status item that opens a menu or panel, since a click opens those rather than pressing them. |
 | 2026-11-25 | minor | Status items reach the tools (§9): Roundhouse's `RenderCommand` draws a status item in a bar of its own, with its menu or panel open; `WindowControls` snapshots and acts on one by name (`statusItem` kind), and vdb's `windows` marks it; `venture.desktop.apps(true)` lists hidden apps with `docked`; airo's `SimulatedSystem` has `StartupItems`. Settings ships a Startup pane and System Monitor a Processes pane. |

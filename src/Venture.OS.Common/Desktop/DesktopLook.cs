@@ -39,9 +39,19 @@ public enum ScrollBarStyle
     Automatic,
 }
 
+/// <summary>How the menu bar is drawn.</summary>
+public enum MenuBarStyle
+{
+    /// <summary>Opaque: the palette's gradient under Tiger's gloss.</summary>
+    Classic,
+
+    /// <summary>Glass: the wallpaper, blurred, under a tint and Tiger's gloss.</summary>
+    Translucent,
+}
+
 /// <summary>
 /// The desktop's look as the user chose it: light, dark, or on a schedule; the accent; rounded or square window
-/// corners; the wallpaper, by name, or the sky; the dock; and scroll bars.
+/// corners; the wallpaper, by name, or the sky; the dock; scroll bars; the menu bar; and whether glass is turned off.
 /// </summary>
 /// <param name="Mode">Light, dark, or on a schedule.</param>
 /// <param name="Accent">The accent as chosen.</param>
@@ -51,10 +61,50 @@ public enum ScrollBarStyle
 /// <param name="DarkUntil">When it turns light again; before <paramref name="DarkFrom"/>, the dark runs overnight.</param>
 /// <param name="Dock">How the dock behaves.</param>
 /// <param name="ScrollBars">How lists and text areas show that they scroll.</param>
+/// <param name="MenuBar">How the menu bar is drawn.</param>
+/// <param name="ReduceTransparency">
+/// Whether every glass, the dock's, toasts', and a translucent menu bar's, is drawn opaque. It outranks
+/// <paramref name="MenuBar"/>, which is kept for when it's turned off.
+/// </param>
 public sealed record DesktopLook(
     LookMode Mode, UIColor Accent, bool RoundedCorners, string Wallpaper, TimeSpan DarkFrom, TimeSpan DarkUntil,
-    DockMode Dock = DockMode.Always, ScrollBarStyle ScrollBars = ScrollBarStyle.Classic)
+    DockMode Dock = DockMode.Always, ScrollBarStyle ScrollBars = ScrollBarStyle.Classic,
+    MenuBarStyle MenuBar = MenuBarStyle.Classic, bool ReduceTransparency = false)
 {
+    /// <summary>A menu bar style as written: <c>classic</c> or <c>translucent</c>.</summary>
+    public static string FormatMenuBar(MenuBarStyle style) => style switch
+    {
+        MenuBarStyle.Translucent => "translucent",
+        _ => "classic",
+    };
+
+    /// <summary>Reads a menu bar style as written, or gives <see langword="false"/>.</summary>
+    public static bool TryParseMenuBar(string? text, out MenuBarStyle style)
+    {
+        (var known, style) = text switch
+        {
+            "classic" => (true, MenuBarStyle.Classic),
+            "translucent" => (true, MenuBarStyle.Translucent),
+            _ => (false, MenuBarStyle.Classic),
+        };
+        return known;
+    }
+
+    /// <summary>Transparency as scripts and the <c>appearance</c> command write it: <c>full</c> or <c>reduced</c>.</summary>
+    public static string FormatTransparency(bool reduced) => reduced ? "reduced" : "full";
+
+    /// <summary>Reads transparency as scripts write it, giving whether it's reduced, or gives <see langword="false"/>.</summary>
+    public static bool TryParseTransparency(string? text, out bool reduced)
+    {
+        (var known, reduced) = text switch
+        {
+            "full" => (true, false),
+            "reduced" => (true, true),
+            _ => (false, false),
+        };
+        return known;
+    }
+
     /// <summary>A scroll bar style as written: <c>classic</c> or <c>automatic</c>.</summary>
     public static string FormatScrollBars(ScrollBarStyle style) => style switch
     {

@@ -27,6 +27,12 @@ public sealed class ScriptAppearance : IAppearance
     public string ScrollBars => DesktopLook.FormatScrollBars(DesktopAppearance.Current.ScrollBars);
 
     /// <inheritdoc/>
+    public string MenuBar => DesktopLook.FormatMenuBar(DesktopAppearance.Current.MenuBar);
+
+    /// <inheritdoc/>
+    public string Transparency => DesktopLook.FormatTransparency(DesktopAppearance.Current.ReduceTransparency);
+
+    /// <inheritdoc/>
     public string Wallpaper => DesktopAppearance.Current.Wallpaper;
 
     /// <inheritdoc/>
@@ -86,6 +92,20 @@ public sealed class ScriptAppearance : IAppearance
             if (!DesktopLook.TryParseScrollBars(bars, out var style))
                 return Refuse($"scroll bars are classic or automatic, not \"{bars}\"");
             look = look with { ScrollBars = style };
+        }
+
+        if (request.MenuBar is { } menuBar)
+        {
+            if (!DesktopLook.TryParseMenuBar(menuBar, out var barStyle))
+                return Refuse($"the menu bar is classic or translucent, not \"{menuBar}\"");
+            look = look with { MenuBar = barStyle };
+        }
+
+        if (request.Transparency is { } transparency)
+        {
+            if (!DesktopLook.TryParseTransparency(transparency, out var reduced))
+                return Refuse($"transparency is full or reduced, not \"{transparency}\"");
+            look = look with { ReduceTransparency = reduced };
         }
 
         if (request.Wallpaper is { } wallpaper)

@@ -188,6 +188,8 @@ public sealed class RootedScriptTests : IDisposable
         public bool RoundedCorners => true;
         public string Dock => "always";
         public string ScrollBars => "classic";
+        public string MenuBar => "classic";
+        public string Transparency => "full";
         public string Wallpaper => "sky";
         public string DarkFrom => "19:00";
         public string DarkUntil => "07:00";

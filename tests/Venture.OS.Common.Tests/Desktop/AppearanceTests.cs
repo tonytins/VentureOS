@@ -116,16 +116,16 @@ public sealed class AppearanceTests : IDisposable
         Run("""
             local look = venture.appearance()
             print(look.mode, look.dark, look.accent, look.corners, look.wallpaper, look.darkFrom, look.darkUntil, look.dock,
-              look.scrollbars)
+              look.scrollbars, look.menubar, look.transparency)
             """);
 
-        Assert.Equal(["light\tfalse\t#3584E4\trounded\tsky\t19:00\t07:00\talways\tclassic"], output.Lines);
+        Assert.Equal(["light\tfalse\t#3584E4\trounded\tsky\t19:00\t07:00\talways\tclassic\tclassic\tfull"], output.Lines);
     }
 
     [Fact]
     public void ATableChangesOnlyWhatItNames()
     {
-        Run("""print(venture.setAppearance{ mode = "auto", corners = "square", wallpaper = "sky", darkFrom = "20:00", dock = "dodge", scrollbars = "automatic" })""");
+        Run("""print(venture.setAppearance{ mode = "auto", corners = "square", wallpaper = "sky", darkFrom = "20:00", dock = "dodge", scrollbars = "automatic", menubar = "translucent", transparency = "reduced" })""");
 
         var look = DesktopAppearance.Current;
         Assert.Equal(["true"], output.Lines);
@@ -137,6 +137,8 @@ public sealed class AppearanceTests : IDisposable
         Assert.Equal(DesktopPalette.StandardAccent, look.Accent);
         Assert.Equal(DockMode.Dodge, look.Dock);
         Assert.Equal(ScrollBarStyle.Automatic, look.ScrollBars);
+        Assert.Equal(MenuBarStyle.Translucent, look.MenuBar);
+        Assert.True(look.ReduceTransparency);
     }
 
     [Theory]
@@ -147,6 +149,9 @@ public sealed class AppearanceTests : IDisposable
     [InlineData("""print(venture.setAppearance{ corners = true })""", "corners must be a string")]
     [InlineData("""print(venture.setAppearance{ dock = "magnify" })""", "the dock is always, autohide, or dodge")]
     [InlineData("""print(venture.setAppearance{ scrollbars = "overlay" })""", "scroll bars are classic or automatic")]
+    [InlineData("""print(venture.setAppearance{ menubar = "frosted" })""", "the menu bar is classic or translucent")]
+    [InlineData("""print(venture.setAppearance{ transparency = "none" })""", "transparency is full or reduced")]
+    [InlineData("""print(venture.setAppearance{ transparency = true })""", "transparency must be a string")]
     public void ATableWithAMistakeChangesNothing(string code, string reason)
     {
         Run(code);
@@ -255,7 +260,7 @@ public sealed class AppearanceTests : IDisposable
         DesktopAppearance.Use(Known);
         Command("appearance");
 
-        Assert.Equal(["Appearance: light", "Accent:     #3584E4", "Scrollbars: classic"], output.Lines);
+        Assert.Equal(["Appearance:   light", "Accent:       #3584E4", "Scrollbars:   classic", "Menu bar:     classic", "Transparency: full"], output.Lines);
     }
 
     [Fact]
@@ -265,7 +270,7 @@ public sealed class AppearanceTests : IDisposable
 
         Assert.True(DesktopTheme.Palette.IsDark);
         Assert.Equal(new UIColor(232, 146, 42), DesktopTheme.Palette.ChosenAccent);
-        Assert.Equal(["Appearance: dark", "Accent:     #E8922A", "Scrollbars: classic"], output.Lines);
+        Assert.Equal(["Appearance:   dark", "Accent:       #E8922A", "Scrollbars:   classic", "Menu bar:     classic", "Transparency: full"], output.Lines);
     }
 
     [Fact]
@@ -276,7 +281,9 @@ public sealed class AppearanceTests : IDisposable
         var look = DesktopAppearance.Current;
         Assert.Equal(LookMode.Auto, look.Mode);
         Assert.Equal((new TimeSpan(20, 0, 0), new TimeSpan(6, 30, 0)), (look.DarkFrom, look.DarkUntil));
-        Assert.Equal(["Appearance: auto, dark from 20:00 until 06:30 (light now)", "Accent:     #3584E4", "Scrollbars: classic"], output.Lines);
+        Assert.Equal([
+            "Appearance:   auto, dark from 20:00 until 06:30 (light now)", "Accent:       #3584E4", "Scrollbars:   classic", "Menu bar:     classic", "Transparency: full",
+        ], output.Lines);
     }
 
     [Fact]
@@ -287,7 +294,18 @@ public sealed class AppearanceTests : IDisposable
         Command("appearance", "--scrollbars", "automatic");
 
         Assert.Equal(Known with { ScrollBars = ScrollBarStyle.Automatic }, DesktopAppearance.Current);
-        Assert.Equal("Scrollbars: automatic", output.Lines[^1]);
+        Assert.Equal("Scrollbars:   automatic", output.Lines[^3]);
+    }
+
+    [Fact]
+    public void TheCommandChoosesTheMenuBarAndTransparency()
+    {
+        DesktopAppearance.Use(Known);
+
+        Command("appearance", "--menubar", "translucent", "--transparency", "reduced");
+
+        Assert.Equal(Known with { MenuBar = MenuBarStyle.Translucent, ReduceTransparency = true }, DesktopAppearance.Current);
+        Assert.Equal(["Menu bar:     translucent", "Transparency: reduced"], output.Lines[^2..]);
     }
 
     [Fact]

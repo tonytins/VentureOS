@@ -24,6 +24,12 @@ public interface IAppearance
     /// <summary>How lists and text areas show that they scroll: <c>classic</c> or <c>automatic</c>.</summary>
     string ScrollBars { get; }
 
+    /// <summary>How the menu bar is drawn: <c>classic</c> or <c>translucent</c>.</summary>
+    string MenuBar { get; }
+
+    /// <summary>Whether glass shows what's behind it: <c>full</c>, or <c>reduced</c> when it's drawn opaque.</summary>
+    string Transparency { get; }
+
     /// <summary>The wallpaper's name, such as <c>Earthset</c>, or <c>sky</c>.</summary>
     string Wallpaper { get; }
 
@@ -57,9 +63,12 @@ public sealed record WallpaperChoice(string Name, string Title, string Path);
 /// <param name="DarkUntil">When it turns light again, written <c>HH:MM</c>.</param>
 /// <param name="Dock"><c>always</c>, <c>autohide</c>, or <c>dodge</c>.</param>
 /// <param name="ScrollBars"><c>classic</c> or <c>automatic</c>.</param>
+/// <param name="MenuBar"><c>classic</c> or <c>translucent</c>.</param>
+/// <param name="Transparency"><c>full</c>, or <c>reduced</c> to draw glass opaque.</param>
 public sealed record AppearanceRequest(
     string? Mode = null, string? Accent = null, string? Corners = null, string? Wallpaper = null,
-    string? DarkFrom = null, string? DarkUntil = null, string? Dock = null, string? ScrollBars = null);
+    string? DarkFrom = null, string? DarkUntil = null, string? Dock = null, string? ScrollBars = null,
+    string? MenuBar = null, string? Transparency = null);
 
 /// <summary>
 /// What <see cref="IAppearance.Set"/> did: <see cref="Refused"/> says why nothing changed, and otherwise the look

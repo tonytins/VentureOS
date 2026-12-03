@@ -138,6 +138,39 @@ public sealed class DesktopLookTests
     }
 
     [Theory]
+    [InlineData(MenuBarStyle.Classic, false)]
+    [InlineData(MenuBarStyle.Translucent, false)]
+    [InlineData(MenuBarStyle.Translucent, true)]
+    public void WritesTheMenuBarAndTransparencyAndReadsThemBack(MenuBarStyle style, bool reduce)
+    {
+        var look = DesktopLook.Standard with { MenuBar = style, ReduceTransparency = reduce };
+
+        var text = DesktopAppearance.Write(look);
+
+        Assert.Contains($"""menubar="{DesktopLook.FormatMenuBar(style)}" reduceTransparency="{(reduce ? "true" : "false")}" """.TrimEnd(), text);
+        Assert.Equal(look, DesktopAppearance.Read(text));
+    }
+
+    [Theory]
+    [InlineData("""<Appearance mode="dark"/>""")]
+    [InlineData("""<Appearance mode="dark" menubar="liquid"/>""")]
+    public void TheMenuBarStaysClassicWhenTheFileDoesntSayOrSaysSomethingNewer(string text)
+    {
+        var look = DesktopAppearance.Read(text);
+
+        Assert.Equal(MenuBarStyle.Classic, look.MenuBar);
+        Assert.False(look.ReduceTransparency);
+    }
+
+    [Fact]
+    public void ReduceTransparencyThatIsntTrueOrFalseIsRefused()
+    {
+        var problem = Assert.Throws<FormatException>(() => DesktopAppearance.Read("""<Appearance reduceTransparency="yes"/>"""));
+
+        Assert.Contains("\"yes\"", problem.Message);
+    }
+
+    [Theory]
     [InlineData("""<Appearance corners="round"/>""", "rounded or square")]
     [InlineData("""<Appearance wallpaper="../x"/>""", "isn't a wallpaper's name")]
     [InlineData("""<Appearance darkFrom="7pm"/>""", "darkFrom is a time")]
