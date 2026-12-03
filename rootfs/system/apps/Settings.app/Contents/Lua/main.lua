@@ -1,6 +1,6 @@
 -- Settings: panes in a sidebar, as GNOME Settings has them. Appearance holds
--- the desktop's look, light, dark, or auto, its accent color, and its scroll
--- bars, each a grid of choices; Wallpaper, every wallpaper; Dock, how the dock
+-- the desktop's look, light, dark, or auto, its accent color, its scroll
+-- bars and menu bar, each a grid of choices, and Reduce Transparency; Wallpaper, every wallpaper; Dock, how the dock
 -- behaves; Clock holds the clock's offset from UTC; Developer turns on
 -- developer mode, for vdb; Startup, the apps that open with the desktop. Each
 -- look, dock, and clock choice applies at once
@@ -18,7 +18,8 @@ local SWATCHES = {
 
 -- Where each choice sits in its grid, by its item's name.
 local function indexOf(grid, name)
-  local items = { styles = { "auto", "light", "dark" }, scrollBars = { "classic", "automatic" } }
+  local items = { styles = { "auto", "light", "dark" }, scrollBars = { "classic", "automatic" },
+    menuBars = { "classic", "translucent" } }
   for index, item in ipairs(items[grid]) do
     if item == name then return index end
   end
@@ -45,6 +46,8 @@ local function show()
   local look = venture.appearance()
   window:select("styles", indexOf("styles", look.mode))
   window:select("scrollBars", indexOf("scrollBars", look.scrollbars))
+  window:select("menuBars", indexOf("menuBars", look.menubar))
+  window:setChecked("reduceTransparency", look.transparency == "reduced")
   window:setText("darkFrom", look.darkFrom)
   window:setText("darkUntil", look.darkUntil)
   for _, name in ipairs({ "darkFromLabel", "darkFrom", "darkUntilLabel", "darkUntil" }) do
@@ -97,6 +100,19 @@ end)
 
 window:on("scrollBars", function(event)
   if event.kind == "selected" then apply({ scrollbars = event.item }) end
+end)
+
+window:on("menuBars", function(event)
+  -- Its items are named apart from the scroll bars', since a name is the window's.
+  local styles = { classicBar = "classic", translucentBar = "translucent" }
+  if event.kind == "selected" then apply({ menubar = styles[event.item] }) end
+end)
+
+-- On, every glass is opaque and the menu bar classic; the menu bar's choice is
+-- kept for when it's off.
+window:on("reduceTransparency", function()
+  local reduced = venture.appearance().transparency == "reduced"
+  apply({ transparency = reduced and "full" or "reduced" })
 end)
 
 window:on("wallpapers", function(event)

@@ -3,7 +3,7 @@
      sidebar shows one pane at a time. Choices among pictures and colors are grids, after macOS's Appearance.
      main.lua applies and saves each choice. -->
 <UIScript version="1">
-  <Window width="430" height="492" minWidth="430" minHeight="492" resizable="true"/>
+  <Window width="430" height="504" minWidth="430" minHeight="504" resizable="true"/>
   <Sidebar name="panes" width="130"/>
 
   <Style name="heading" fontSize="title"/>
@@ -22,12 +22,15 @@
   <String name="utcOffsetHint" table="1" index="10"/>
   <String name="customName" table="1" index="11"/>
 
-  <!-- Pictures of each style and kind of scroll bar, drawn by Previews/previews.sh, and the sky's, for the wallpapers. -->
+  <!-- Pictures of each style and kind of scroll bar, drawn by Previews/previews.sh; of each menu bar, cut from a
+       screenshot by Previews/menubars.sh; and the sky's, for the wallpapers. -->
   <Image name="styleAuto" path="StyleAuto.png"/>
   <Image name="styleLight" path="StyleLight.png"/>
   <Image name="styleDark" path="StyleDark.png"/>
   <Image name="scrollClassic" path="ScrollClassic.png"/>
   <Image name="scrollAutomatic" path="ScrollAutomatic.png"/>
+  <Image name="menuBarClassic" path="MenuBarClassic.png"/>
+  <Image name="menuBarTranslucent" path="MenuBarTranslucent.png"/>
   <Image name="sky" path="Sky.png"/>
 
   <Pane name="appearance" title="Appearance">
@@ -65,12 +68,20 @@
     <TextField name="customAccent" x="12" y="298" width="120" height="26" placeholder="#RRGGBB"/>
     <Text name="status" x="142" y="301" width="276" height="20" style="quiet"/>
 
-    <Text name="scrollBarsHeading" x="12" y="336" width="406" height="24" style="heading" text="Scroll bars"/>
-    <Grid name="scrollBars" x="12" y="364" width="406" height="116" itemWidth="112" itemHeight="72" spacing="16"
-          edgeOffsetLeft="12" edgeOffsetRight="12">
+    <!-- Scroll bars and the menu bar side by side, each two pictures; Reduce Transparency, under them, makes every
+         glass opaque and the menu bar classic, keeping the menu bar's choice for when it's off. -->
+    <Text name="scrollBarsHeading" x="12" y="336" width="196" height="24" style="heading" text="Scroll bars"/>
+    <Grid name="scrollBars" x="12" y="364" width="196" height="92" itemWidth="80" itemHeight="52" spacing="12">
       <Item name="classic" image="scrollClassic" title="Classic"/>
       <Item name="automatic" image="scrollAutomatic" title="Automatic"/>
     </Grid>
+    <Text name="menuBarHeading" x="222" y="336" width="196" height="24" style="heading" text="Menu bar"/>
+    <Grid name="menuBars" x="222" y="364" width="196" height="92" itemWidth="80" itemHeight="52" spacing="12"
+          edgeOffsetRight="12">
+      <Item name="classicBar" image="menuBarClassic" title="Classic"/>
+      <Item name="translucentBar" image="menuBarTranslucent" title="Translucent"/>
+    </Grid>
+    <Button name="reduceTransparency" x="12" y="466" width="180" height="26" text="Reduce transparency"/>
 <!-- Turning these back on needs the window taller.
     <Text name="cornersHeading" x="12" y="492" width="356" height="24" style="heading" text="Window corners"/>
     <Button name="rounded" x="12" y="522" width="84" height="26" text="Rounded"/>

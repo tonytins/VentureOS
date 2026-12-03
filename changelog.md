@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.203
+
+- Settings ▸ Appearance chooses the menu bar, Classic or Translucent, beside Scroll bars, and turns Reduce transparency on and off.
+
 ## 0.9.201
 
 - Settings' project has the menu bar's choice, Classic or Translucent, beside Scroll bars, and a Reduce transparency toggle under them, in Appearance; Settings shows them once its project is built into the system. Its pictures of scroll bars are smaller, to fit side by side.

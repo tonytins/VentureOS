@@ -1,7 +1,7 @@
 # Glass
 
-**Status:** built, in 0.9, Hikari: 0.9.1xx, glass, and 0.9.2xx, gel and Settings. Settings' choices are in its
-project and reach the system when it's built into `rootfs/`. Gel keeps its middle plain, which this design didn't
+**Status:** built, in 0.9, Hikari: 0.9.1xx, glass, and 0.9.2xx, gel and Settings. Settings ships the menu bar's
+choice and Reduce Transparency. Gel keeps its middle plain, which this design didn't
 say. [The design language's Materials](../design-language/system.md#materials) and [the architecture](../architecture.md)
 say how glass works now. **Date:** 2026-12-03.
 
