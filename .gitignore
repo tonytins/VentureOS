@@ -503,3 +503,7 @@ dist/
 # vdb's Swift build
 tools/vdb/.build/
 .swiftpm/
+
+# Cosmos
+
+output-*
