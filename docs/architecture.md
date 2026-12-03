@@ -55,7 +55,7 @@ the code wins and this page is out of date.
   Apps open windows through `venture.ui`; `Notes.app` has one. Toasts slide
   into the top-right corner, from apps (`venture.ui.toast`), the system's
   crash notices, and vdb, and a bell beside the clock opens their history.
-  Sliders choose values, on a glossed rail progress bars share. Apps can put
+  Sliders choose values, on a gel rail progress bars share. Apps can put
   status items in the menu bar, stay out of the dock, and open at startup,
   as the person chooses in Settings; the apps the desktop keeps running say
   so in their `Info.xml`. The dock, toasts, and status panels are glass,
@@ -1881,6 +1881,14 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   without `menubar`, or with a style this VentureOS doesn't know, keeps the
   classic bar; `reduceTransparency` that isn't `true` or `false` refuses
   the file, as a wrong `corners` does.
+- **Gel** (`DesktopTheme.FillGel` and `Gel`). Built in 0.9.2xx: the
+  accent, or any color, with a gloss over the top 30% that eases out and a
+  glow over the bottom 30% that eases in, the rows between left the plain
+  color, so a label over them reads as it does flat. An alert's answering
+  button (`UIView.DefaultButton`, which only `DesktopAlert` sets, since
+  UIScript can't name one) is the accent's gel with the highlighted text;
+  a slider's or progress bar's filled rail and the traffic lights are gel.
+  Highlights that follow the pointer, in menus and the bar, stay flat.
 - **Grids** (`<Grid>` and `<Item>`, `UIView.Grid.cs`, `UIGridState`).
   Items of one size, a picture scaled to its cell and kept, a color as a
   circle, or a plain tile with its title, in as many columns as fit,
@@ -2008,6 +2016,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.2xx (§9): gel, on an alert's answering button (`UIView.DefaultButton`), filled rails, and the traffic lights. |
 | 2026-12-03 | patch | Desktop (§9): the wallpapers' credits move to `Credits.md`. |
 | 2026-12-03 | patch | 0.9.1xx is complete (§9): `GlassContrastTests` hold glass's text to 4.5 to 1, and secondary text to 3, pixel by pixel over each shipped wallpaper and hard backdrops, read by a test-only PNG reader (`PngPixels`). |
 | 2026-12-03 | patch | 0.9.1xx (§9): the translucent menu bar, frosting the wallpaper behind it, with its text and glass from the palette or its opposite, whichever reads with less tint. |

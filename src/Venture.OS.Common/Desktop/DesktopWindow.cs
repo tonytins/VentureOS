@@ -988,7 +988,7 @@ public sealed class DesktopWindow
     // The buttons are small, so a press a little outside still counts.
     private static UIRect Grown(UIRect rect) => new(rect.X - 2, rect.Y - 2, rect.Width + 4, rect.Height + 4);
 
-    /// <summary>A filled circle, drawn row by row, with a darker rim.</summary>
+    /// <summary>A circle in gel (<see cref="DesktopTheme.Gel"/>), drawn row by row, with a darker rim.</summary>
     private static void DrawDot(IPainter painter, UIRect button, UIColor fill, UIColor rim)
     {
         var radius = ButtonSize / 2f;
@@ -1005,7 +1005,7 @@ public sealed class DesktopWindow
 
             painter.FillRectangle(left, (int)button.Y + row, width, 1, rim);
             if (width > 2)
-                painter.FillRectangle(left + 1, (int)button.Y + row, width - 2, 1, fill);
+                painter.FillRectangle(left + 1, (int)button.Y + row, width - 2, 1, DesktopTheme.Gel(fill, row, ButtonSize));
         }
     }
 }

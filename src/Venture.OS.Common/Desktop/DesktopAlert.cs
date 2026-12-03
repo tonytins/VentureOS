@@ -31,6 +31,7 @@ public static class DesktopAlert
               <Button name="ok" x="{Width - Margin - 74}" y="{buttonY}" width="74" height="24"/>
             """);
         view.SetText("ok", ok);
+        view.DefaultButton = "ok";
         return new DesktopWindow(title, view)
         {
             App = app,
@@ -66,6 +67,7 @@ public static class DesktopAlert
             """);
         view.SetText("yes", yes);
         view.SetText("no", no);
+        view.DefaultButton = "yes";
         return new DesktopWindow(title, view, closable: false)
         {
             EventHandler = (window, uiEvent) =>

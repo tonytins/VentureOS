@@ -9,7 +9,7 @@ namespace Venture.OS.Desktop;
 /// </summary>
 /// <remarks>
 /// The rail is libadwaita's, thin and round-ended, its empty part sunk into the window and its filled part the
-/// accent with Tiger's gloss, the menu bar's band and sheen; the knob is round and white. A slider runs along its
+/// accent in gel, lit from above and glowing from below; the knob is round and white. A slider runs along its
 /// longer side: across when it's wider than tall, else up from the bottom.
 /// </remarks>
 public sealed partial class UIView
@@ -130,8 +130,8 @@ public sealed partial class UIView
 
     /// <summary>
     /// The rail a slider and a progress bar share: the empty part sunk into the window, then the filled part, from the
-    /// minimum, the accent with Tiger's gloss over it. A style's background and fill colors take the place of the
-    /// rail's and the accent; disabled, the fill is the disabled text's color, without gloss.
+    /// minimum, the accent in gel (<see cref="DesktopTheme.FillGel"/>). A style's background and fill colors take the place
+    /// of the rail's and the accent; disabled, the fill is the disabled text's color, flat.
     /// </summary>
     private static void DrawRail(IPainter painter, UIRect rail, float share, bool across, ResolvedStyle? style, bool disabled)
     {
@@ -150,21 +150,10 @@ public sealed partial class UIView
         if (fillWidth <= 0 || fillHeight <= 0)
             return;
 
-        var fill = disabled ? DesktopTheme.DisabledText : style?.FillColor ?? DesktopTheme.Accent;
-        DesktopTheme.FillRoundedGradient(painter, fillX, fillY, fillWidth, fillHeight, Math.Min(radius, Math.Min(fillWidth, fillHeight) / 2),
-            Lighter(fill), fill);
+        var fillRadius = Math.Min(radius, Math.Min(fillWidth, fillHeight) / 2);
         if (disabled)
-            return;
-
-        // Tiger's gloss, as the menu bar has it: a bright band over the top half, and a sheen along the top edge.
-        painter.FillRectangle(fillX + 1, fillY, Math.Max(0, fillWidth - 2), Math.Max(1, fillHeight / 2), DesktopTheme.MenuBarGloss);
-        painter.FillRectangle(fillX + radius, fillY, Math.Max(0, fillWidth - (2 * radius)), 1, DesktopTheme.MenuBarSheen);
+            DesktopTheme.FillRoundedGradient(painter, fillX, fillY, fillWidth, fillHeight, fillRadius, DesktopTheme.DisabledText, DesktopTheme.DisabledText);
+        else
+            DesktopTheme.FillGel(painter, fillX, fillY, fillWidth, fillHeight, fillRadius, style?.FillColor ?? DesktopTheme.Accent);
     }
-
-    // A color a little toward white, for the top of the filled rail's gradient.
-    private static UIColor Lighter(UIColor color) => new(
-        (byte)(color.Red + ((255 - color.Red) / 6)),
-        (byte)(color.Green + ((255 - color.Green) / 6)),
-        (byte)(color.Blue + ((255 - color.Blue) / 6)),
-        color.Alpha);
 }

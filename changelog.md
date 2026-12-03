@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.200
+
+- Gel: an alert's answering button, such as OK or Trust, is the accent lit from above and glowing from below, with its label in the highlighted text; the other button stays plain. Sliders' and progress bars' filled rails and the traffic lights are gel too, in place of the gloss they had.
+
 ## 0.9.105
 
 - The credits for the fonts and wallpapers have moved from the README to [Credits](Credits.md).

@@ -294,6 +294,12 @@ public sealed partial class UIView
     /// </summary>
     public string? Subtitle { get; set; }
 
+    /// <summary>
+    /// The button that answers, such as an alert's OK, drawn in the accent's gel with the highlighted text; or
+    /// <see langword="null"/> for none. UIScript has no way to name one yet, so only the system sets it.
+    /// </summary>
+    public string? DefaultButton { get; set; }
+
     /// <summary>Image resources nothing has been supplied for, sorted.</summary>
     public IReadOnlyList<string> MissingImages => missingImages;
 
@@ -1423,6 +1429,21 @@ public sealed partial class UIView
         var held = state.Selected || (armed == control.Name && place.Contains(pointer.X, pointer.Y));
         var hovered = !held && !state.Disabled && hover is { } at && place.Contains(at.X, at.Y);
         var style = Style(control);
+
+        var answers = control.Name == DefaultButton && style?.BackgroundColor is null && !state.Disabled;
+        if (answers)
+        {
+            // Darker while held and a touch lighter under the pointer, as the plain button changes.
+            var accent = held ? DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(0, 0, 0), 0.15f)
+                : hovered ? DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(255, 255, 255), 0.08f)
+                : DesktopTheme.Accent;
+            DesktopTheme.FillGel(painter, x, y, width, height, 0, accent);
+            DesktopTheme.Outline(painter, x, y, width, height, DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(0, 0, 0), 0.25f));
+            var label = Fit(painter, state.Text, TextSize(control), width - (2 * Inset));
+            painter.DrawText(label, x + ((width - painter.MeasureText(label, TextSize(control))) / 2),
+                y + ((height - LineHeight(TextSize(control))) / 2), DesktopTheme.HighlightedText, TextSize(control));
+            return;
+        }
 
         if (style?.BackgroundColor is { } background)
             painter.FillRectangle(x, y, width, height, held ? DesktopTheme.ButtonPressed : background);

@@ -457,7 +457,7 @@ through, lit from above and glowing from below
 
 **0.9.2xx, gel and Settings**
 
-- [ ] Gel on an alert's answering button, a filled rail, and the traffic
+- [x] Gel on an alert's answering button, a filled rail, and the traffic
   lights.
 - [ ] Settings ▸ Appearance: a menu bar picker, Classic or Translucent, and
   a Reduce Transparency switch.
@@ -511,6 +511,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9.2xx, gel and Settings, begins: gel on an alert's answering button, filled rails, and the traffic lights. |
 | 2026-12-03 | minor | 0.9.1xx is complete: glass's contrast is checked pixel by pixel over each shipped wallpaper and hard backdrops, and a boot showed the bar, dock, and toasts in dark and light over Charger, Earthset, and the sky, and opaque with Reduce Transparency. 0.9.2xx, gel and Settings, is next. |
 | 2026-12-03 | patch | 0.9.1xx: the translucent menu bar, chosen with `menubar="translucent"`; a boot showed it over the night sky in dark and light, white text on dark glass in both, and classic with Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.1xx: the dock, toasts, the history, and status panels are glass; a boot showed them in light and dark and opaque with Reduce Transparency. |

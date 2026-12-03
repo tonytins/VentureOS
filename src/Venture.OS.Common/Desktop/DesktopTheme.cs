@@ -207,6 +207,61 @@ public static class DesktopTheme
         }
     }
 
+    /// <summary>How much white gel's gloss lays over its top row, fading out across <see cref="GelBand"/>.</summary>
+    public const float GelGloss = 0.5f;
+
+    /// <summary>
+    /// How far gel's gloss reaches down, and its glow up, each as a share of its height; the rows between are the
+    /// plain color, so a label over them reads as it does flat.
+    /// </summary>
+    public const float GelBand = 0.3f;
+
+    /// <summary>How much white gel's glow lays over its bottom row, fading out across <see cref="GelBand"/>.</summary>
+    public const float GelGlow = 0.3f;
+
+    /// <summary>
+    /// Fills a shape with gel, Aqua's lit-from-above and glowing-from-below color: a gloss over the top that fades
+    /// fast, and a glow that rises to the bottom edge. Both ease in from <see cref="GelBand"/>, so the middle rows,
+    /// where a label's text sits, are <paramref name="color"/> itself and read as they do on it flat.
+    /// </summary>
+    /// <param name="radius">The corners' radius; half the smaller side makes a pill, or a circle when it's square.</param>
+    public static void FillGel(IPainter painter, int x, int y, int width, int height, int radius, UIColor color)
+    {
+        ArgumentNullException.ThrowIfNull(painter);
+        if (width <= 0 || height <= 0)
+            return;
+
+        for (var row = 0; row < height; row++)
+        {
+            var inset = RoundedInset(row, width, height, radius);
+            if (width - (2 * inset) > 0)
+                painter.FillRectangle(x + inset, y + row, width - (2 * inset), 1, Gel(color, row, height));
+        }
+    }
+
+    /// <summary>The color gel of <paramref name="color"/> is at a row of a shape <paramref name="height"/> tall.</summary>
+    public static UIColor Gel(UIColor color, int row, int height)
+    {
+        if (height <= 1)
+            return color;
+
+        var along = Math.Clamp((float)row / (height - 1), 0, 1);
+        var white = new UIColor(255, 255, 255, color.Alpha);
+        if (along < GelBand)
+        {
+            var fade = 1 - (along / GelBand);
+            return Mix(color, white, GelGloss * fade * fade);
+        }
+
+        if (along > 1 - GelBand)
+        {
+            var rise = (along - (1 - GelBand)) / GelBand;
+            return Mix(color, white, GelGlow * rise * rise);
+        }
+
+        return color;
+    }
+
     /// <summary>Draws a one-pixel outline inside a rectangle.</summary>
     public static void Outline(IPainter painter, int x, int y, int width, int height, UIColor color)
     {
