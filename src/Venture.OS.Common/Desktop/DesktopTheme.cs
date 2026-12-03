@@ -125,6 +125,9 @@ public static class DesktopTheme
     /// <summary>The bright edge around a toast or a card.</summary>
     public static UIColor NotificationEdge => Palette.NotificationEdge;
 
+    /// <summary>The bright band over glass's top half; see <see cref="DesktopPalette.GlassGloss"/>.</summary>
+    public static UIColor GlassGloss => Palette.GlassGloss;
+
     /// <summary>The top of a slider's or progress bar's empty rail.</summary>
     public static UIColor RailTop => Palette.RailTop;
 

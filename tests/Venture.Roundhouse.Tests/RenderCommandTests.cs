@@ -45,11 +45,11 @@ public sealed class RenderCommandTests : IDisposable
 
         Assert.Equal(0, RenderCommand.Run([document, picture], error));
 
-        // A bar across the top, and the panel's white card below it, at the right, where its item is.
+        // A bar across the top, and the panel's light glass card below it, at the right, where its item is.
         using var bitmap = SKBitmap.Decode(picture);
         Assert.Equal(320, bitmap.Width);
         var card = bitmap.GetPixel(bitmap.Width - 24 - 100, Venture.OS.Desktop.MenuBar.Height + 4 + 50);
-        Assert.Equal((255, 255, 255), (card.Red, card.Green, card.Blue));
+        Assert.True(card.Red >= 240 && card.Green >= 240 && card.Blue >= 240, $"the card is {card}");
     }
 
     [Fact]

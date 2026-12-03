@@ -446,7 +446,7 @@ through, lit from above and glowing from below
 
 - [x] A blur and a lightness measurement, in software, the same under
   Cosmos and on .NET.
-- [ ] Glass for the dock's shelf, toasts, and the notification history,
+- [x] Glass for the dock's shelf, toasts, and the notification history,
   from what's under them.
 - [ ] A translucent menu bar, from the blurred wallpaper, chosen with
   `menubar="translucent"`; without it, the bar stays classic.
@@ -511,6 +511,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.1xx: the dock, toasts, the history, and status panels are glass; a boot showed them in light and dark and opaque with Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.1xx: glass's blur and its measure of how light a backdrop is. |
 | 2026-12-03 | minor | 0.9.1xx, glass, begins, by my word: the menu bar's style and Reduce Transparency are read, saved, and set by the `appearance` command and the `venture` API, ahead of glass drawing with them. |
 | 2026-12-03 | minor | 0.9, Hikari, is considered, from its approved design: glass for the dock and toasts, a translucent menu bar to choose as scroll bars are, gel where the accent marks, and Reduce Transparency. |

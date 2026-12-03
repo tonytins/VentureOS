@@ -100,10 +100,14 @@ public sealed record DesktopPalette
     public UIColor DockLabel { get; private init; }
 
     /// <summary>
-    /// A toast's and a history card's body: the dock's shelf made nearly opaque, so <see cref="Text"/> and
-    /// <see cref="SecondaryText"/> read on it over any wallpaper. Light in the light palette and dark in the dark one.
+    /// The tint over a toast's, a history card's, or a status panel's glass, light in the light palette and dark in
+    /// the dark one. Its alpha is the least it's laid at; it thickens, up to opaque, until <see cref="Text"/> and
+    /// <see cref="SecondaryText"/> read on what's behind (<see cref="Glass.TintAlpha"/>).
     /// </summary>
     public UIColor NotificationBackground { get; private init; }
+
+    /// <summary>The bright band over the top half of glass, the dock's and toasts', after Tiger's.</summary>
+    public UIColor GlassGloss { get; private init; }
 
     /// <summary>The bright edge around a toast or a card, the dock's.</summary>
     public UIColor NotificationEdge { get; private init; }
@@ -185,7 +189,8 @@ public sealed record DesktopPalette
                 InactiveFade = new UIColor(24, 24, 28, 100),
                 DockShelf = new UIColor(255, 255, 255, 40),
                 DockEdge = new UIColor(255, 255, 255, 90),
-                NotificationBackground = new UIColor(34, 34, 38, 215),
+                NotificationBackground = new UIColor(34, 34, 38, 150),
+                GlassGloss = new UIColor(255, 255, 255, 14),
                 RailTop = new UIColor(24, 24, 27),
                 RailBottom = new UIColor(58, 58, 62),
                 KnobEdge = new UIColor(0, 0, 0, 90),
@@ -220,8 +225,10 @@ public sealed record DesktopPalette
                 InactiveFade = new UIColor(255, 255, 255, 90),
                 DockShelf = new UIColor(255, 255, 255, 70),
                 DockEdge = new UIColor(255, 255, 255, 150),
-                // Opaque white: the light palette's secondary text reaches 3 to 1 on white, and only just.
-                NotificationBackground = new UIColor(255, 255, 255, 255),
+                // The light palette's secondary text reaches 3 to 1 on white only just, so over all but a light
+                // backdrop this thickens nearly to opaque.
+                NotificationBackground = new UIColor(255, 255, 255, 190),
+                GlassGloss = new UIColor(255, 255, 255, 70),
                 RailTop = new UIColor(207, 207, 211),
                 RailBottom = new UIColor(233, 233, 236),
                 KnobEdge = new UIColor(143, 143, 146),

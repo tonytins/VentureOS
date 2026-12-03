@@ -112,9 +112,14 @@ Glass, drawn the same way for each surface:
    larger of the palette's and the least that brings the text to the contrast promised over this backdrop.
 3. **Tiger's gloss,** as the menu bar has today: a bright band over the top half, and a sheen along the top edge.
 4. **The edge:** a bright line along the bottom, as on the owner's Mac, where the menu bar meets the screen.
-5. **The text,** dark or light, whichever reads on the tinted backdrop's measured lightness. The menu bar measures
-   its strip once per background; the dock's label sits on a dark plate today and keeps it; toasts measure each
-   card.
+5. **The text,** dark or light, whichever reads on the tinted backdrop's measured lightness, on the menu bar, which
+   measures its strip once per background. The dock's label sits on a dark plate today and keeps it. Toasts, the
+   history, and status items' panels, which share a card's body, keep the palette's text and thicken their tint
+   instead, measuring each card, so their words read the same as the windows' (decided while building 0.9.1xx).
+
+Glass keeps each pane's backdrop and blur, and blurs again only when what it reads has changed, so a frame where only
+the pointer moves costs a read and a comparison. On a boot under QEMU, glass on the dock and two toasts cost about 5 ms
+a frame over Reduce Transparency's 9, against 15 before it kept them.
 
 The palette gains the glass colors. It keeps the menu bar's gradient colors, which the classic bar still draws. The
 dock's shelf color becomes its glass tint.

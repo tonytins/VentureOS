@@ -181,9 +181,12 @@ A notification tells a person something in passing, and asks nothing back. Apps 
 
 ## Materials
 
-The dock's shelf is translucent, and so are toasts and the notification history in the dark palette, with the shelf's
-bright edge. Their body is nearly opaque, so their words read over any wallpaper; in the light palette it's opaque
-white, since the light secondary text needs it.
+The dock's shelf, toasts, the notification history, and status items' panels are glass: what's behind them, blurred,
+under a tint, with a bright band over their top half and the shelf's bright edge (`Glass`). A toast's tint, and a
+card's or a panel's, thickens until text reaches 4.5 to 1 and secondary text 3 to 1 over the darkest and lightest of
+what's behind; in the light palette that keeps it nearly white over all but a light wallpaper, since the light
+secondary text needs it. With Reduce Transparency, the window's surface stands in for what's behind, and the dock's
+edge and dividers take the border's color so they still show.
 
 ## Light and dark
 

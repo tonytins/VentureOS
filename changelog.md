@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.102
+
+- The dock, toasts, the notification history, and status items' panels are glass: what's behind them shows through, blurred, under a tint and a bright band over their top half. A toast's tint thickens over a busy or bright backdrop until its text reads, so light toasts stay nearly white over all but light wallpapers.
+- `appearance --transparency reduced`, or `transparency = "reduced"` through `venture.setAppearance`, draws them opaque on the window's own surface instead.
+
+## 0.9.100
+
+- `appearance.xml` keeps two new choices, `menubar` (`classic` or `translucent`) and `reduceTransparency`, which `appearance --menubar` and `--transparency` and `venture.setAppearance{ menubar, transparency }` set. Nothing draws with them yet. `appearance` prints both, so its lines are realigned.
+
 ## 0.8.504
 
 - Pressing a status item that opens a menu or a panel, with vdb's `act` or an app test's `app:press`, now says why it can't, since a click opens those; use what's in them by name. A status item that's a button is pressed as before.

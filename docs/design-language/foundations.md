@@ -65,8 +65,9 @@ VentureOS uses few layers, and keeps them subtle.
 
 - Windows cast a short drop shadow, 4 pixels.
 - A window that isn't in front fades a little, so the one in front stands out.
-- The menu bar, the window buttons, and the filled part of a slider's or progress bar's rail have a soft gloss, after
-  Mac OS X Tiger: a bright band over the top half and a sheen along the top edge. Nothing else does.
+- The menu bar, the window buttons, the filled part of a slider's or progress bar's rail, and the system's glass, the
+  dock and toasts, have a soft gloss, after Mac OS X Tiger: a bright band over the top half and, on the menu bar and
+  the buttons, a sheen along the top edge. Nothing else does.
 
 The dock's shelf and the notifications' material are the system's; see [System ▸ Materials](./system.md#materials).
 

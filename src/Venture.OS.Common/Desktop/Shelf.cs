@@ -102,11 +102,14 @@ public sealed class Shelf
         if (items.Count == 0)
             return;
 
+        // Glass: what's behind frosted, or the window's surface with Reduce Transparency, under the shelf's tint. On
+        // the surface, the bright edge and dividers would vanish into the light palette's, so they take the border's.
         var (shelfX, shelfY, shelfWidth) = (at.X, at.Y, Width);
-        painter.FillRectangle(shelfX, shelfY, shelfWidth, Height, DesktopTheme.DockShelf);
-        painter.FillRectangle(shelfX, shelfY, shelfWidth, 1, DesktopTheme.DockEdge);
-        painter.FillRectangle(shelfX, shelfY + 1, 1, Height - 1, DesktopTheme.DockEdge);
-        painter.FillRectangle(shelfX + shelfWidth - 1, shelfY + 1, 1, Height - 1, DesktopTheme.DockEdge);
+        var pane = new UIRect(shelfX, shelfY, shelfWidth, Height);
+        var opaque = DesktopAppearance.Current.ReduceTransparency;
+        var edge = opaque ? DesktopTheme.Border : DesktopTheme.DockEdge;
+        Glass.Frost(painter, pane, 0, Glass.BlurRadius, opaque, DesktopTheme.Panel);
+        Glass.Finish(painter, pane, 0, DesktopTheme.DockShelf, DesktopTheme.GlassGloss, edge);
 
         for (var index = 0; index < items.Count; index++)
             DrawIcon(painter, index, index == pressed && index == hovered);
@@ -117,7 +120,7 @@ public sealed class Shelf
                 continue;
 
             var x = (int)IconBounds(index).X - ((Gap + DividerRoom) / 2);
-            painter.FillRectangle(x, shelfY + Padding, 1, IconSize, DesktopTheme.DockEdge);
+            painter.FillRectangle(x, shelfY + Padding, 1, IconSize, edge);
         }
 
         if (hovered >= 0 && hovered < items.Count)

@@ -67,6 +67,7 @@ The desktop's own open questions, such as keyboard focus and motion, are in [Sys
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Materials: the dock, toasts, the history, and status panels are glass, frosting what's behind them; a card's tint thickens until its words read; Reduce Transparency makes them opaque. Depth's gloss takes in the glass. |
 | 2026-12-03 | Window controls follow what the platform expects: traffic lights on VentureOS and macOS, the system's own on Windows, and minimize, maximize, and close on the right when an app draws its own on Linux. One style everywhere is still allowed. |
 | 2026-12-03 | Moved the voice from Foundations to System: it's how VentureOS and its built-in apps speak, and other apps choose their own. Plain words, labels, and errors that say what went wrong stay in Foundations for every app. |
 | 2026-11-26 | Renamed the VentureOS HIG the Venture Design Language, since it guides apps outside the system too, and split it into three books: Foundations, System, and Apps. |

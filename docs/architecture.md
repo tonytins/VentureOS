@@ -1855,12 +1855,22 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   `appearance --menubar` and `--transparency`; and `menubar` and
   `transparency` in `venture.appearance` and `setAppearance`). Being built
   in 0.9.1xx, from [its design](./design/2026-12-03-glass-design.md): the
-  choices are read, saved, and set, and nothing draws with them yet.
+  choices are read, saved, and set; Reduce Transparency is drawn, and the
+  translucent menu bar isn't yet.
   `Glass` holds what glass will be made of: a box blur run three times
   over 0xAARRGGBB pixels, in integer arithmetic into a buffer the caller
   owns, and WCAG's relative luminance and contrast, the luminance from a
   table worked out ahead of time so the kernel needs no `Math.Pow`, with
-  `Measure` giving a backdrop's darkest, lightest, and average. A file
+  `Measure` giving a backdrop's darkest and lightest colors and average.
+  The dock's shelf and a card's body (`NotificationCard.DrawBody`, which
+  toasts, the history, and status panels share) are glass: `Frost` reads
+  what's under the pane, blurs it, and draws it inside the rounded
+  outline, keeping each pane's backdrop and blur and blurring again only
+  when what it reads has changed; `Finish` lays the tint, the gloss over
+  the top half, and the edge. A card's tint thickens (`TintAlpha`) until
+  the palette's text reaches 4.5 to 1 and secondary text 3 to 1 over the
+  darkest and lightest of what's behind. With Reduce Transparency, `Frost`
+  fills the pane with the window's surface and reads nothing. A file
   without `menubar`, or with a style this VentureOS doesn't know, keeps the
   classic bar; `reduceTransparency` that isn't `true` or `false` refuses
   the file, as a wrong `corners` does.
@@ -1991,6 +2001,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.1xx (§9): the dock, toasts, the history, and status panels are glass, frosting what's behind them, with the blur kept until it changes; Reduce Transparency draws them opaque. |
 | 2026-12-03 | patch | 0.9.1xx (§9): `Glass`, the blur and the measure of a backdrop's luminance glass will draw with. |
 | 2026-12-03 | patch | 0.9.1xx begins (§9): the menu bar's style and Reduce Transparency are read, saved, and set, ahead of glass drawing with them. |
 | 2026-11-26 | patch | Layout (§2): the VentureOS HIG is renamed the Venture Design Language and split into three books in `docs/design-language/`: foundations (roles, type, spacing, corners, depth, states, focus, the keyboard, and the voice), system (the palette, windows, the menu bar, status items, the dock, alerts, and notifications), and apps (the contract for apps on VentureOS or elsewhere). |

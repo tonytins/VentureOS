@@ -4,6 +4,7 @@ using Venture.OS.Interface;
 namespace Venture.OS.Tests.Desktop;
 
 /// <summary>The notification list: posting, its limits, a flood, and the history, on a clock the test turns.</summary>
+[Collection(nameof(AppearanceCollection))]
 public sealed class NotificationsTests
 {
     private TimeSpan now;
@@ -138,21 +139,115 @@ public sealed class NotificationsTests
     }
 
     /// <summary>
-    /// A toast's text reads on its body over any wallpaper: laid over pure white and pure black, the text reaches
-    /// 4.5 to 1 and the secondary text 3 to 1, the WCAG minimums for text and interface parts.
+    /// A toast's text reads on its glass over any wallpaper: over pure white and pure black, with the tint it's given
+    /// there and the gloss over it, the text reaches 4.5 to 1 and the secondary text 3 to 1, the WCAG minimums for
+    /// text and interface parts.
     /// </summary>
     [Theory]
     [MemberData(nameof(Palettes))]
     public void ToastTextIsReadableOverAnyWallpaper(bool dark, string accent)
     {
-        var palette = DesktopPalette.Create(DesktopPalette.Swatches.First(swatch => swatch.ToString() == accent), dark);
-        Assert.True(palette.NotificationBackground.Alpha >= 200, "the body is nearly opaque");
-
-        foreach (var wallpaper in new[] { new UIColor(255, 255, 255), new UIColor(0, 0, 0) })
+        DesktopTheme.Use(DesktopPalette.Create(DesktopPalette.Swatches.First(swatch => swatch.ToString() == accent), dark));
+        try
         {
-            var behind = Over(palette.NotificationBackground, wallpaper);
-            Assert.True(Contrast(palette.Text, behind) >= 4.5, $"text on {behind} over {wallpaper}");
-            Assert.True(Contrast(palette.SecondaryText, behind) >= 3, $"secondary text on {behind} over {wallpaper}");
+            var palette = DesktopTheme.Palette;
+            foreach (var wallpaper in new[] { new UIColor(255, 255, 255), new UIColor(0, 0, 0) })
+            {
+                var tint = NotificationCard.Tint(new Backdrop(wallpaper, wallpaper, Glass.Luminance(wallpaper)));
+                foreach (var behind in new[] { Over(tint, wallpaper), Over(palette.GlassGloss, Over(tint, wallpaper)) })
+                {
+                    Assert.True(Contrast(palette.Text, behind) >= 4.5, $"text on {behind} over {wallpaper}");
+                    Assert.True(Contrast(palette.SecondaryText, behind) >= 3, $"secondary text on {behind} over {wallpaper}");
+                }
+            }
+        }
+        finally
+        {
+            DesktopTheme.Use(DesktopPalette.Light);
+        }
+    }
+
+    /// <summary>
+    /// Glass shows what's behind it, frosted, unless Reduce Transparency is on; then a toast and the dock show none of
+    /// it, and the window's surface stands in.
+    /// </summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ReduceTransparencyHidesWhatsBehindTheToastAndTheDock(bool reduce)
+    {
+        // The dark palette over a dark red, which its white text reads on through a thin tint.
+        var before = DesktopAppearance.Current;
+        DesktopAppearance.Use(before with { ReduceTransparency = reduce });
+        DesktopTheme.Use(DesktopPalette.Create(DesktopPalette.StandardAccent, isDark: true));
+        try
+        {
+            var painter = new RecordingPainter(400, 200);
+            painter.FillRectangle(0, 0, 400, 200, new UIColor(140, 0, 0));
+            NotificationCard.DrawBody(painter, 10, 10, NotificationCard.Width, 60);
+            var shelf = new Shelf();
+            shelf.SetItems([new ShelfItem("Files")]);
+            shelf.Place(10, 100);
+            shelf.Draw(painter, -1, -1, 400);
+
+            // Inside the card's lower half, under no gloss, and at the shelf's corner, beside its icon.
+            foreach (var (x, y) in new[] { (150, 60), (12, 120) })
+            {
+                var pixel = painter.At(x, y);
+                var (red, green) = ((pixel >> 16) & 0xFF, (pixel >> 8) & 0xFF);
+                Assert.True(reduce ? red - green < 10 : red - green > 20, $"at {x}, {y}: {pixel:X8}");
+            }
+        }
+        finally
+        {
+            DesktopAppearance.Use(before);
+            DesktopTheme.Use(DesktopPalette.Light);
+        }
+    }
+
+    /// <summary>On the light surface Reduce Transparency puts under the dock, its edge takes the border's color, so it shows.</summary>
+    [Fact]
+    public void AnOpaqueDocksEdgeIsTheBorder()
+    {
+        var before = DesktopAppearance.Current;
+        DesktopAppearance.Use(before with { ReduceTransparency = true });
+        DesktopTheme.Use(DesktopPalette.Light);
+        try
+        {
+            var painter = new RecordingPainter(200, 100);
+            var shelf = new Shelf();
+            shelf.SetItems([new ShelfItem("Files")]);
+            shelf.Place(10, 20);
+
+            shelf.Draw(painter, -1, -1, 200);
+
+            var border = DesktopTheme.Border;
+            Assert.Equal(unchecked((int)(0xFF000000u | ((uint)border.Red << 16) | ((uint)border.Green << 8) | border.Blue)), painter.At(12, 20));
+        }
+        finally
+        {
+            DesktopAppearance.Use(before);
+            DesktopTheme.Use(DesktopPalette.Light);
+        }
+    }
+
+    /// <summary>The tint stays as thin as the palette asks where what's behind already lets the text read.</summary>
+    [Fact]
+    public void AToastOverAFittingBackdropKeepsItsThinTint()
+    {
+        DesktopTheme.Use(DesktopPalette.Create(DesktopPalette.StandardAccent, isDark: true));
+        try
+        {
+            var black = new UIColor(0, 0, 0);
+
+            var tint = NotificationCard.Tint(new Backdrop(black, black, 0));
+
+            Assert.Equal(DesktopTheme.NotificationBackground, tint);
+            Assert.True(tint.Alpha < 255);
+        }
+        finally
+        {
+            DesktopTheme.Use(DesktopPalette.Light);
         }
     }
 
