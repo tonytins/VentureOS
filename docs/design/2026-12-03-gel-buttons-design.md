@@ -133,8 +133,10 @@ a long label shortens sooner than on a square button; `Fit` gets the narrower wi
 
 In every row, a held button's body is 15% darker, and one under the pointer 8% lighter, as the answering button's are
 today. A disabled button is flat, its body faded toward the window's surface, with `disabledText`. A checked text
-button is `ButtonGelChecked` with white text and its usual edge: graphite, about `#6E6E74`, on the light palette, and
-darker than a held button on the dark one, so white reads at 4.5 to 1 on both. A checked button darkens again while
+button is `ButtonGelChecked` with `ButtonCheckedText` and its usual edge: graphite, about `#6E6E74`, with white text
+on the light palette, and a light grey, `#C8C8CE`, with near-black text on the dark one, so it reads at 4.5 to 1 and
+stands apart on both. (A first dark graphite, darker than a held button, didn't stand apart, so the owner chose the
+light grey.) A checked button darkens again while
 it's pressed, and doesn't lighten under the pointer.
 
 The palette gains two colors in light and dark, `ButtonGel` and `ButtonGelAlternate`, and the outline darker than

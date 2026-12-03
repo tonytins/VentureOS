@@ -219,8 +219,9 @@ with the accent, in every palette (`GelTests`). A shape too short for both has n
   dark; the alternate tone (`ButtonGelAlternate`) for `tone="alternate"`; or its style's background color. It's a
   touch lighter under the pointer, darker while held, and flat and faded when disabled. Its label is drawn heavier,
   as Tiger's read, with its capitals centered.
-- **A checked text button** goes dark (`ButtonGelChecked`) with white text, which reads at 4.5 to 1 on both palettes.
-  Going dark says it's checked, so it has no ring.
+- **A checked text button** takes the opposite of the window (`ButtonGelChecked`): graphite with white text on light,
+  and light grey with near-black text on dark, which read at 4.5 to 1 and stand apart from the buttons beside it. The
+  change says it's checked, so it has no ring.
 - **The default button** (`default="true"`, and an alert's answering button) is the accent's gel with
   `highlightedText`, and Return presses it, unless a text field or text area has the keyboard.
 - **A filled rail** is the accent's gel, or its style's fill color; disabled, it's flat.

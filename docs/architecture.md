@@ -1905,8 +1905,9 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   which alerts use too), the accent with the highlighted text;
   `tone="alternate"` takes `ButtonGelAlternate`. Held, it's 15% darker;
   under the pointer, 8% lighter; disabled, flat and halfway to the window's
-  surface; checked, `ButtonGelChecked` with white text, dark enough for it
-  in both palettes. A label draws heavier, twice a pixel apart
+  surface; checked, `ButtonGelChecked` with `ButtonCheckedText`, the
+  opposite of the window: graphite with white text on light, light grey
+  with near-black text on dark. A label draws heavier, twice a pixel apart
   (`DesktopTheme.DrawEmphasized`), as Tiger's read, since the system has one
   weight of Open Sans, with its capitals, not its line, centered
   (`UIView.CapitalsCentered`). Return presses the default button, as a click would,
@@ -2041,6 +2042,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | Desktop (§9): a checked text button on the dark palette is light grey with near-black text (`ButtonCheckedText` joins the palette), so it stands apart from the dark buttons beside it. |
 | 2026-12-03 | patch | 0.9.3xx is complete (§9): buttons' labels are centered on their capitals; Calculator's project sets its operators apart with `tone="alternate"`, makes `=` the default, and checks the operator that's waiting. |
 | 2026-12-03 | patch | 0.9.3xx (§9): the dock floats `BottomGap` above the screen's edge on a rounded shelf, and it and cards lose the gloss band, which `GlassGloss` no longer holds; text buttons' labels draw heavier (`DesktopTheme.DrawEmphasized`), as the menu bar's app name does. |
 | 2026-12-03 | patch | 0.9.3xx (§9): `default` and `tone` on `<Button>`; Return presses the default button, alerts' included; a checked text button goes dark with white text, without a ring. |

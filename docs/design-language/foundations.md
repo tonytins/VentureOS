@@ -40,7 +40,7 @@ has one accent-filled control at most.
 Calculator is the example. Mac OS X's calculators had either no order, every key the same grey with the only color
 in the display, or too much, with an orange on every operator. Calculator's digits are clear gel, its operators the
 alternate tone (`tone="alternate"`), and `=` the default (`default="true"`), the only accent. The operator waiting
-for its second number goes dark until the next digit, so it's plain which applies.
+for its second number is checked, the opposite of the window, until the next digit, so it's plain which applies.
 
 ## Type
 
@@ -105,7 +105,7 @@ without reopening them. If you use roles, both come for free.
 | Pressed | A stronger tint: text at 16%. An icon darkens. A button's gel darkens by 15%. |
 | Disabled | Text in `disabledText`. A disabled control can't take focus. |
 | Focused | The control's outline turns to the accent. |
-| Selected | `selection` behind a list item; the sidebar's own selection in a sidebar. An image button is ringed in the accent while it's checked; a text button goes dark, with white text. |
+| Selected | `selection` behind a list item; the sidebar's own selection in a sidebar. An image button is ringed in the accent while it's checked; a text button takes the opposite of the window, graphite on light and light grey on dark. |
 
 ## Focus and selection
 

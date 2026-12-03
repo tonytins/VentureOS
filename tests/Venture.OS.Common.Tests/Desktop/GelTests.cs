@@ -224,15 +224,32 @@ public sealed class GelTests : IDisposable
         Assert.Contains(painter.Texts, text => text.Text == "Go" && text.Color == DesktopTheme.ButtonCheckedText);
     }
 
-    /// <summary>A checked button's white label reads on its dark gel, in every palette.</summary>
+    /// <summary>A checked button's label reads on its gel, held or not, in every palette.</summary>
     [Theory]
     [MemberData(nameof(Palettes))]
-    public void WhiteReadsOnACheckedButton(bool dark, string accent)
+    public void TextReadsOnACheckedButton(bool dark, string accent)
     {
         var palette = DesktopPalette.Create(DesktopPalette.Swatches.First(swatch => swatch.ToString() == accent), dark);
-        var white = Glass.Luminance(DesktopTheme.ButtonCheckedText);
+        var text = Glass.Luminance(palette.ButtonCheckedText);
         foreach (var shade in new[] { palette.ButtonGelChecked, DesktopTheme.Blend(palette.ButtonGelChecked, new UIColor(0, 0, 0), 0.15f) })
-            Assert.True(Glass.Contrast(white, Glass.Luminance(shade)) >= 4.5f, DesktopPalette.Format(shade));
+            Assert.True(Glass.Contrast(text, Glass.Luminance(shade)) >= 4.5f, DesktopPalette.Format(shade));
+    }
+
+    /// <summary>
+    /// A checked button stands apart from both neutral gels in every palette, as the opposite of the window: darker on
+    /// light and lighter on dark.
+    /// </summary>
+    [Fact]
+    public void ACheckedButtonStandsApartFromTheRest()
+    {
+        foreach (var palette in new[] { DesktopPalette.Light, DesktopPalette.Light.Opposite })
+        {
+            foreach (var gel in new[] { palette.ButtonGel, palette.ButtonGelAlternate })
+            {
+                var apart = Glass.Contrast(Glass.Luminance(palette.ButtonGelChecked), Glass.Luminance(gel));
+                Assert.True(apart >= 2f, $"{(palette.IsDark ? "dark" : "light")} {DesktopPalette.Format(gel)}: {apart:0.00}");
+            }
+        }
     }
 
     [Fact]

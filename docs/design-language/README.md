@@ -73,6 +73,7 @@ The desktop's own open questions, such as keyboard focus and motion, are in [Sys
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | A checked text button takes the opposite of the window: graphite on light, and now light grey with near-black text on dark, where graphite didn't stand apart. |
 | 2026-12-03 | Tone and color, for 0.9.3xx: tone shows groups, and color shows state and the one control that answers, with Calculator as the example. Every text button is a gel pill with a heavier label, clear, alternate, or the default's accent; a checked one goes dark with white text. Gel's highlight has its own shape. The dock floats, rounded, and the gloss band is the menu bar's alone. |
 | 2026-12-03 | Depth, Materials, and the principles rewritten for 0.9, Hikari: two materials, glass over the desktop and gel to act on, and everything else flat; gel on an alert's answering button, filled rails, and the traffic lights, its middle kept plain so labels read; Reduce Transparency in Settings. |
 | 2026-12-03 | Everything stays readable on every palette and every backdrop: glass is held to it, pixel by pixel, over each shipped wallpaper and hard backdrops. |

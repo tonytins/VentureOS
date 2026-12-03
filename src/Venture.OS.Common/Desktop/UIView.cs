@@ -1459,8 +1459,9 @@ public sealed partial class UIView
                 : control.Tone == UIButtonTone.Alternate ? DesktopTheme.ButtonGelAlternate
                 : DesktopTheme.ButtonGel);
 
-        // A checked button, such as a chosen option or a pending operator, goes dark with white text: the darkness
-        // says it's checked, so it needs no ring, and it never looks like the accent's answering button.
+        // A checked button, such as a chosen option or a pending operator, takes the opposite of the window, graphite
+        // on light and light grey on dark, with text to match: the change says it's checked, so it needs no ring,
+        // and it never looks like the accent's answering button.
         var isChecked = state.Selected && !answers && style?.BackgroundColor is null;
         if (isChecked)
             body = DesktopTheme.ButtonGelChecked;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.304
+
+- In the dark look, a checked button, such as Settings' chosen dock option, is light grey with dark text, so it stands out from the buttons beside it.
+
 ## 0.9.303
 
 - Buttons' labels sit in the middle of the button, where they used to ride a little high.
