@@ -55,6 +55,9 @@ These aren't settled yet. Until they are, follow what VentureOS does today, and 
 
 - **More roles for apps.** Opening the system's other colors, such as `sidebar`, `headerBar`, and `separator`, is a
   UIScript change, which Hudini would see. It's planned as a separate step.
+- **Window controls on Linux.** An app drawing its own title bar puts minimize, maximize, and close on the right.
+  Reading the desktop's own button layout, such as GNOME's `button-layout` setting, would match each desktop, but no
+  app does it yet.
 - **Icons and symbols.** There's no guidance yet on drawing app icons or the 16-pixel symbols in sidebars and menus,
   beyond their sizes and the icon's corner radius.
 
@@ -64,6 +67,7 @@ The desktop's own open questions, such as keyboard focus and motion, are in [Sys
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Window controls follow what the platform expects: traffic lights on VentureOS and macOS, the system's own on Windows, and minimize, maximize, and close on the right when an app draws its own on Linux. One style everywhere is still allowed. |
 | 2026-12-03 | Moved the voice from Foundations to System: it's how VentureOS and its built-in apps speak, and other apps choose their own. Plain words, labels, and errors that say what went wrong stay in Foundations for every app. |
 | 2026-11-26 | Renamed the VentureOS HIG the Venture Design Language, since it guides apps outside the system too, and split it into three books: Foundations, System, and Apps. |
 | 2026-11-25 | Status items, apps staying out of the dock, and apps at startup: what an item holds and when to use each kind, and asking rather than adding. |

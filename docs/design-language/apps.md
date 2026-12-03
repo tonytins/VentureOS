@@ -42,15 +42,24 @@ An app defines a value for every [color role](./foundations.md#color-roles) and
 
 ## Window controls
 
-VentureOS's traffic lights are the default, but an app outside VentureOS may use the window controls its audience
-expects instead. For an app aimed mostly at Windows users, that means minimize, maximize, and close on the right of
-the title bar.
+Use the window controls the platform expects:
 
-- Pick one style for the whole app, and use it on every platform the app runs on, so its windows look the same
-  everywhere.
+- **On VentureOS and macOS**, the traffic lights on the left: close, minimize, zoom. On macOS, keep the system's own
+  rather than drawing copies.
+- **On Windows**, minimize, maximize, and close on the right. Keep the system's own here too where the toolkit
+  allows: buttons an app draws itself lose Windows 11's snap layouts, which open from hovering over maximize.
+- **On Linux**, the window manager decides when it draws the title bar. When the app draws its own, there's no single
+  convention, since each desktop differs and people can rearrange them; minimize, maximize, and close on the right is
+  the safest choice.
+
+Whatever the platform:
+
 - Keep the controls in the title bar, beside the toolbar, rather than in a strip of their own.
-- Whatever their style, they do the same things: close, minimize, and zoom or maximize. A window that can't be
+- They do the same things whatever their style: close, minimize, and zoom or maximize. A window that can't be
   resized doesn't offer to grow.
+
+Roundhouse keeps the system's buttons on Windows and macOS, and draws VentureOS's traffic lights on Linux. An app may
+also pick one style and use it everywhere, as S1PK does with Windows-style controls.
 
 ## Drawing your own title bar
 
@@ -109,7 +118,7 @@ contrast tool or a test of its own.
 ## S1PK
 
 S1PK shows how this works. It kept VentureOS's window structure: the title bar that's also the toolbar, a sidebar of
-packages beside the package's details, and Roundhouse's rules for when an app can draw its own title bar. Its
-audience is players of The Sims, where Windows has always come first, so it uses Windows-style minimize, maximize,
-and close buttons on the right in place of the traffic lights. Then it painted it navy, after the Maxis-era tools for
+packages beside the package's details, and Roundhouse's rules for when an app can draw its own title bar. It uses
+Windows-style minimize, maximize, and close buttons on the right, on every platform, in place of the traffic lights.
+Then it painted it navy, after the Maxis-era tools for
 The Sims (HomeCrafter, SimPaintShop, and RoofEdit). The result looks nothing like VentureOS, and still works like it.

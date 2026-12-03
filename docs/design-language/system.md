@@ -75,7 +75,7 @@ A window has a title bar, its content, and, if it has one, a sidebar down its le
 
 - **The traffic lights** sit at the left of the title bar: close, minimize, zoom. Zoom only shows on a window that
   can be resized. Roundhouse shows it dimmed instead, since its windows can't always hide it. An app outside
-  VentureOS may use its target system's controls instead; see [Apps ▸ Window controls](./apps.md#window-controls).
+  VentureOS uses the controls its platform expects; see [Apps ▸ Window controls](./apps.md#window-controls).
 - **The title is optional.** A title bar is blank by default, since the menu bar already names the app. A window
   shows a title only when it says something the menu bar doesn't: TextEdit's document, Files' folder, Settings'
   page. A subtitle on a blank bar moves up into the title's place, in a 30-pixel bar. The desktop's own windows,
