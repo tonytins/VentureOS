@@ -453,7 +453,7 @@ through, lit from above and glowing from below
 - [x] Reduce Transparency in `appearance.xml`, which makes every glass
   opaque.
 - [x] The `appearance` command and the `venture` API read and set both.
-- [ ] Contrast tests over black, white, and each shipped wallpaper.
+- [x] Contrast tests over black, white, and each shipped wallpaper.
 
 **0.9.2xx, gel and Settings**
 
@@ -511,6 +511,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9.1xx is complete: glass's contrast is checked pixel by pixel over each shipped wallpaper and hard backdrops, and a boot showed the bar, dock, and toasts in dark and light over Charger, Earthset, and the sky, and opaque with Reduce Transparency. 0.9.2xx, gel and Settings, is next. |
 | 2026-12-03 | patch | 0.9.1xx: the translucent menu bar, chosen with `menubar="translucent"`; a boot showed it over the night sky in dark and light, white text on dark glass in both, and classic with Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.1xx: the dock, toasts, the history, and status panels are glass; a boot showed them in light and dark and opaque with Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.1xx: glass's blur and its measure of how light a backdrop is. |

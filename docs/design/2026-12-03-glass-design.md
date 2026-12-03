@@ -1,6 +1,8 @@
 # Glass
 
-**Status:** approved, for 0.9, Hikari. **Date:** 2026-12-03.
+**Status:** approved, for 0.9, Hikari; 0.9.1xx, glass, is built, and 0.9.2xx, gel and Settings, isn't yet.
+[The design language's Materials](../design-language/system.md#materials) and [the architecture](../architecture.md)
+say how glass works now. **Date:** 2026-12-03.
 
 VentureOS's look starts from GNOME's colors and Mac OS X's structure, with Tiger's gloss on the menu bar, the window
 buttons, and a slider's rail. This design takes the look further, toward the place where Aqua and Liquid Glass meet:

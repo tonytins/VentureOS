@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-11-11 · **Last updated:** 2026-11-24 · **Change:** minor (testing: the system's tests and the apps' own) · **Target:** Cosmos gen3 3.0.99, x64 (ARM64 builds)
 
-## Current state (2026-11-25)
+## Current state (2026-12-03)
 
 What exists on `main` today. The numbered sections below describe the
 design, and mark what's planned rather than built; where the code differs,
@@ -58,7 +58,9 @@ the code wins and this page is out of date.
   Sliders choose values, on a glossed rail progress bars share. Apps can put
   status items in the menu bar, stay out of the dock, and open at startup,
   as the person chooses in Settings; the apps the desktop keeps running say
-  so in their `Info.xml`.
+  so in their `Info.xml`. The dock, toasts, and status panels are glass,
+  showing what's behind them blurred, and the menu bar can be too, chosen
+  in `appearance.xml`; Reduce Transparency makes them opaque.
 - **Not built yet:** keeping files across reboots,
   and published ISOs, which are ideas without a release. See the
   [roadmap](./ROADMAP.md); verified status is in the
@@ -2006,6 +2008,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.1xx is complete (§9): `GlassContrastTests` hold glass's text to 4.5 to 1, and secondary text to 3, pixel by pixel over each shipped wallpaper and hard backdrops, read by a test-only PNG reader (`PngPixels`). |
 | 2026-12-03 | patch | 0.9.1xx (§9): the translucent menu bar, frosting the wallpaper behind it, with its text and glass from the palette or its opposite, whichever reads with less tint. |
 | 2026-12-03 | patch | 0.9.1xx (§9): the dock, toasts, the history, and status panels are glass, frosting what's behind them, with the blur kept until it changes; Reduce Transparency draws them opaque. |
 | 2026-12-03 | patch | 0.9.1xx (§9): `Glass`, the blur and the measure of a backdrop's luminance glass will draw with. |

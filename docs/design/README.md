@@ -19,7 +19,7 @@ design's status says so. What's planned and when is in [the roadmap](../ROADMAP.
 | [vdb: encrypting the conversation](./2026-11-19-vdb-encryption-design.md) | Sealing vdb/1 with keys from the computer's identity, which stops being sent | Built in 0.7.4xx, Seto |
 | [Roundhouse projects](./2026-11-20-roundhouse-projects-design.md)        | A welcome window, untitled interfaces, `.rproj` projects, and Run's drop-down | Built in 0.7.6xx, Seto     |
 | [UIScript nesting](./2026-11-20-uiscript-nesting-design.md)              | Menus that hold their items and submenus, panes that hold their controls, and a tree in Roundhouse | Built in 0.7.7xx, Seto     |
-| [Glass](./2026-12-03-glass-design.md)                                     | A frosted dock and toasts, a translucent menu bar to choose, gel where the accent marks, and Reduce Transparency | Approved, for 0.9, Hikari |
+| [Glass](./2026-12-03-glass-design.md)                                     | A frosted dock and toasts, a translucent menu bar to choose, gel where the accent marks, and Reduce Transparency | 0.9.1xx built; 0.9.2xx approved, Hikari |
 
 [`interface.figcraft`](./interface.figcraft) is a mock-up of the desktop's windows, made in
 [Figcraft](https://github.com/storytold/figcraft), from when the title bar was designed.
