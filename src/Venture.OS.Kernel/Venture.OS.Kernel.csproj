@@ -36,8 +36,11 @@
     Built-in files: everything under rootfs/system/ and rootfs/user/, at the top of the repository, is built into
     the kernel and installed at boot, to /mnt/system (which nothing may change) and /mnt/user (which the user may).
     Root says which.
-    The files become byte arrays in generated C#, so nothing needs loading at run time and no escaping can
-    change a script. %(RecursiveDir) keeps the folder layout, such as commands/echo.lua.
+    The files become strings in generated C#, two bytes to a character, which EmbeddedFile.Unpack turns back into
+    bytes at boot, so nothing needs loading at run time. Only printable ASCII is written as itself, without quotes or
+    backslashes; everything else is \uXXXX, so nothing in a file can change the source. A string is one token, so
+    the compiler takes seconds where a list of every byte as a number took minutes. .NET keeps string literals in a
+    heap of at most 16 MB, which, at two bytes a character, caps the built-in files at about 16 MB. %(RecursiveDir) keeps the folder layout, such as commands/echo.lua.
   -->
   <ItemGroup>
     <SystemFile Include="../../rootfs/system/**/*" Root="system" />
@@ -103,9 +106,18 @@
             {
                 var path = (file.GetMetadata("RecursiveDir") + file.GetMetadata("Filename") + file.GetMetadata("Extension")).Replace('\\', '/');
                 var bytes = File.ReadAllBytes(file.GetMetadata("FullPath"));
-                source.Append("        new(\"").Append(path.Replace("\"", "\\\"")).Append("\", [");
-                source.Append(string.Join(", ", bytes.Select(value => value.ToString())));
-                source.AppendLine("]),");
+                // Two bytes to a character, unpacked at boot by EmbeddedFile.Unpack: one string token per file
+                // compiles in seconds, where a list of every byte as a number took minutes.
+                source.Append("        new(\"").Append(path.Replace("\"", "\\\"")).Append("\", global::Venture.OS.Scripting.EmbeddedFile.Unpack(\"");
+                for (var index = 0; index < bytes.Length; index += 2)
+                {
+                    var pair = bytes[index] | (index + 1 < bytes.Length ? bytes[index + 1] << 8 : 0);
+                    if (pair >= 0x20 && pair < 0x7F && pair != '"' && pair != '\\')
+                        source.Append((char)pair);
+                    else
+                        source.Append("\\u").Append(pair.ToString("X4"));
+                }
+                source.Append("\", ").Append(bytes.Length).AppendLine(")),");
             }
 
             source.AppendLine("    ];");

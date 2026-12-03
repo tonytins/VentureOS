@@ -474,9 +474,13 @@ BootRamDisk (IBlockDevice, 512-byte blocks × 65,536 = 32 MiB)
   overflowing or copying the wrong range.
 - `/` is Cosmos's read-only virtual root, so files live under `/mnt`.
 - **System files.** Everything under `rootfs/system/` is turned
-  into byte arrays in generated C# at build time (`GenerateSystemFiles` in
+  into strings in generated C# at build time (`GenerateSystemFiles` in
   `Venture.OS.Kernel.csproj`), because Cosmos 3.0.94 doesn't expose Limine's
-  modules, so the ISO can't hand the kernel loose files. At boot,
+  modules, so the ISO can't hand the kernel loose files. Each file is one
+  string, two bytes to a character, which `EmbeddedFile.Unpack` turns back
+  into bytes; a list of every byte as a number took the compiler over ten
+  minutes with 5 MB of files, and the string takes seconds. .NET's 16 MB
+  heap for string literals caps the built-in files at about 16 MB. At boot,
   `SystemDirectory.Install` checks every path, then writes the files to
   `/mnt/system`. The RAM disk starts empty, so the system files always match
   the kernel, and edits made on the running system are lost at reboot.
@@ -2018,6 +2022,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | Storage (§5): built-in files are generated as one string per file, two bytes to a character, unpacked at boot, so the kernel builds in seconds. |
 | 2026-12-03 | patch | 0.9.2xx (§9): Settings ships the menu bar's choice and Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.2xx (§9): gel, on an alert's answering button (`UIView.DefaultButton`), filled rails, and the traffic lights. |
 | 2026-12-03 | patch | Desktop (§9): the wallpapers' credits move to `Credits.md`. |
