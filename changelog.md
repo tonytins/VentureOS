@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.205
+
+- Two new wallpapers, Airo and Venture: Amtrak's first Airo trainset near Alta, California, by George Luchs, and Caltrans' Venture cab car 9303 at Sacramento, by Nate Rider, both under CC0. About VentureOS and [Credits](Credits.md) credit them.
+
 ## 0.9.203
 
 - Settings ▸ Appearance chooses the menu bar, Classic or Translucent, beside Scroll bars, and turns Reduce transparency on and off.

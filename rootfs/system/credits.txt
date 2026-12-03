@@ -8,5 +8,7 @@ Open Sans, under the Apache License 2.0
 Fira Code, under the SIL Open Font License 1.1
 
 Wallpapers
-Earthset, from Orion during Artemis II, by NASA, in the public domain
+Airo, Amtrak's first Airo trainset near Alta, California, by George Luchs, under CC0
 Charger, Amtrak 315 at New Orleans, by Tony Bark, under CC0
+Earthset, from Orion during Artemis II, by NASA, in the public domain
+Venture, Caltrans' Venture cab car 9303 at Sacramento, by Nate Rider, under CC0

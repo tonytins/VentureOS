@@ -1001,7 +1001,7 @@ interface and Fira Code for monospace, loaded from `/mnt/system/fonts`.
   a side and 8 megapixels) before Cosmos's `Graphics.Png` decodes it, and
   says on serial why a picture couldn't be read. The session keeps each
   picture at the size it's drawn, read and scaled once, including those that
-  failed. The wallpapers, Charger and Earthset (credited in
+  failed. The wallpapers, Airo, Charger, Earthset, and Venture (credited in
   [Credits](../Credits.md)),
   ship pre-scaled to 1024x768, so they aren't scaled at boot. `IPainter.DrawImage` blends by opacity; `CanvasPainter`
   copies an opaque picture and blends any other into the canvas's buffer.
@@ -2022,6 +2022,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | Desktop (§9): the Airo and Venture wallpapers ship beside Charger and Earthset. |
 | 2026-12-03 | patch | Storage (§5): built-in files are generated as one string per file, two bytes to a character, unpacked at boot, so the kernel builds in seconds. |
 | 2026-12-03 | patch | 0.9.2xx (§9): Settings ships the menu bar's choice and Reduce Transparency. |
 | 2026-12-03 | patch | 0.9.2xx (§9): gel, on an alert's answering button (`UIView.DefaultButton`), filled rails, and the traffic lights. |
