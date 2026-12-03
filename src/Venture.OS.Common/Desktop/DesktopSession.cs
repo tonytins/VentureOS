@@ -98,7 +98,7 @@ public sealed partial class DesktopSession
     // The palette the sky was worked out in; a different one in use means working it out again.
     private DesktopPalette backgroundPalette;
 
-    // The wallpaper the background was worked out with, by name, and each name's bundle, looked up once.
+    // The wallpaper the background was worked out with, by name, and each name's picture, looked up once.
     private string? backgroundWallpaper;
     private readonly Dictionary<string, Wallpaper?> wallpaperFiles = [];
     private readonly AppManager? apps;

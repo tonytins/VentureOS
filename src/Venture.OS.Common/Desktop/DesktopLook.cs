@@ -46,7 +46,7 @@ public enum ScrollBarStyle
 /// <param name="Mode">Light, dark, or on a schedule.</param>
 /// <param name="Accent">The accent as chosen.</param>
 /// <param name="RoundedCorners">Whether windows have rounded corners.</param>
-/// <param name="Wallpaper">The wallpaper bundle's name, such as <c>Earthset</c>, or <see cref="Sky"/>.</param>
+/// <param name="Wallpaper">The wallpaper's name, its picture's without <c>.png</c>, such as <c>Earthset</c>, or <see cref="Sky"/>.</param>
 /// <param name="DarkFrom">When a scheduled look turns dark, as a time of day.</param>
 /// <param name="DarkUntil">When it turns light again; before <paramref name="DarkFrom"/>, the dark runs overnight.</param>
 /// <param name="Dock">How the dock behaves.</param>
@@ -167,7 +167,7 @@ public sealed record DesktopLook(
     }
 
     /// <summary>
-    /// Whether a wallpaper name can name a bundle: <see cref="Sky"/>, or a plain name without a slash or a dot at
+    /// Whether a wallpaper name can name a picture: <see cref="Sky"/>, or a plain name without a slash or a dot at
     /// its start, which would leave the wallpapers folder.
     /// </summary>
     public static bool IsWallpaperName(string? name) =>

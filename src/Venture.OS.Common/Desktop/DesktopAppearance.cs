@@ -30,7 +30,7 @@ public static class DesktopAppearance
     public static string? SettingsPath { get; set; }
 
     /// <summary>
-    /// Where the wallpaper bundles are, such as <c>/mnt/system/wallpapers</c>, which the desktop shows the look's from
+    /// Where the wallpapers are, such as <c>/mnt/system/wallpaper</c>, which the desktop shows the look's from
     /// and Settings offers; <see langword="null"/> for none, which shows the sky.
     /// </summary>
     public static string? WallpapersFolder { get; set; }

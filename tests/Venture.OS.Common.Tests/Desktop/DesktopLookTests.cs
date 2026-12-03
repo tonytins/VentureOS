@@ -42,8 +42,9 @@ public sealed class DesktopLookTests
         // What the standard look is, the owner's to choose, isn't pinned here: only that it can be shown.
         var look = DesktopLook.Standard;
 
+        var shipped = Path.Combine(AppContext.BaseDirectory, "system", "wallpaper");
         Assert.True(
-            Directory.Exists(Path.Combine(AppContext.BaseDirectory, "system", "wallpapers", look.Wallpaper + ".wallpaper")),
+            look.Wallpaper == DesktopLook.Sky || WallpaperCatalog.Find(shipped, look.Wallpaper) is not null,
             $"{look.Wallpaper} isn't among the system's wallpapers");
         Assert.Equal(DesktopPalette.StandardAccent, look.Accent);
     }
