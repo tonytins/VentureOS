@@ -461,7 +461,7 @@ through, lit from above and glowing from below
   lights.
 - [x] Settings ▸ Appearance: a menu bar picker, Classic or Translucent, and
   a Reduce Transparency switch, in its project.
-- [ ] The design language's Depth, Materials, and principles rewritten.
+- [x] The design language's Depth, Materials, and principles rewritten.
 
 ## Ideas
 
@@ -511,6 +511,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9.2xx is complete: the design language's Depth, Materials, and principles take in glass and gel. Shipping Settings' new choices, by building its project into `rootfs/`, and whether `appearance.xml` ships translucent, are mine to decide. |
 | 2026-12-03 | patch | 0.9.2xx: Settings' project chooses the menu bar and Reduce Transparency; it ships when built into `rootfs/`. |
 | 2026-12-03 | minor | 0.9.2xx, gel and Settings, begins: gel on an alert's answering button, filled rails, and the traffic lights. |
 | 2026-12-03 | minor | 0.9.1xx is complete: glass's contrast is checked pixel by pixel over each shipped wallpaper and hard backdrops, and a boot showed the bar, dock, and toasts in dark and light over Charger, Earthset, and the sky, and opaque with Reduce Transparency. 0.9.2xx, gel and Settings, is next. |

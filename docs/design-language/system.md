@@ -105,7 +105,7 @@ toolbar span only the content.
 
 The menu bar runs along the top of the screen and belongs to whichever app is in front.
 
-It's classic or translucent, as the person chooses in `appearance.xml` (`menubar`). The classic bar is opaque: the
+It's classic or translucent, as the person chooses in Settings ▸ Appearance (`menubar` in `appearance.xml`). The classic bar is opaque: the
 palette's gradient under Tiger's gloss and sheen. The translucent bar is glass ([Materials](#materials)): the
 wallpaper, blurred, under a tint, with the gloss, a faint sheen, and a bright line along its bottom edge. Its text is
 dark or light, whichever reads with the thinner tint; when that's the other side's, the bar takes that side's tint,
@@ -164,7 +164,8 @@ background. It opens once: if it quits, is closed, or crashes, it stays closed u
 ## Alerts
 
 An alert is a small window, 380 pixels wide, with a message and its buttons in the bottom-right corner. Buttons are
-74 by 24 pixels, 8 apart. The button that answers the question goes on the right: OK, or Yes beside No.
+74 by 24 pixels, 8 apart. The button that answers the question goes on the right: OK, or Yes beside No. It's gel, the
+accent's, with its label in the highlighted text; the other is a plain button.
 
 An alert is for something that needs an answer, such as whether to trust a computer. A heads-up that needs none, such
 as an app that crashed and is starting again, is a notification.
@@ -187,12 +188,33 @@ A notification tells a person something in passing, and asks nothing back. Apps 
 
 ## Materials
 
+Two materials, glass and gel ([Foundations ▸ Depth](./foundations.md#depth) has when each is used).
+
+### Glass
+
 The dock's shelf, toasts, the notification history, status items' panels, and a translucent menu bar are glass: what's behind them, blurred,
 under a tint, with a bright band over their top half and the shelf's bright edge (`Glass`). A toast's tint, and a
 card's or a panel's, thickens until text reaches 4.5 to 1 and secondary text 3 to 1 over the darkest and lightest of
 what's behind; in the light palette that keeps it nearly white over all but a light wallpaper, since the light
 secondary text needs it. With Reduce Transparency, the window's surface stands in for what's behind, and the dock's
 edge and dividers take the border's color so they still show.
+
+Reduce Transparency is the person's, in Settings ▸ Appearance, under the menu bar's choice, which it outranks
+without changing: a translucent bar draws classic while it's on, and translucent again when it's off.
+
+### Gel
+
+Gel is a color with a gloss over its top 30%, fading from half white, and a glow over its bottom 30%, rising to 30%
+white, each easing toward the middle, where the color is plain (`DesktopTheme.FillGel`). Keeping the middle plain is
+what lets a label on gel read as it does on the flat color: an alert's answering button keeps at least 95% of its
+label's contrast with the accent, in every palette (`GelTests`).
+
+- **An alert's answering button** is the accent's gel, a little lighter under the pointer and darker while held.
+- **A filled rail** is the accent's gel, or its style's fill color; disabled, it's flat.
+- **The traffic lights** are gel inside their darker rims.
+
+An image button ringed in the accent while chosen, as Settings' swatches are, keeps its ring; a ring has no body to
+fill.
 
 ## Light and dark
 

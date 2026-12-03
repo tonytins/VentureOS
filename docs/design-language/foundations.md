@@ -65,11 +65,18 @@ VentureOS uses few layers, and keeps them subtle.
 
 - Windows cast a short drop shadow, 4 pixels.
 - A window that isn't in front fades a little, so the one in front stands out.
-- The menu bar, the window buttons, the filled part of a slider's or progress bar's rail, and the system's glass, the
-  dock and toasts, have a soft gloss, after Mac OS X Tiger: a bright band over the top half and, on the menu bar and
-  the buttons, a sheen along the top edge. Nothing else does.
+- Beyond that, two materials, after where Aqua and Liquid Glass meet, and everything else flat:
+  - **Glass** is a surface over the desktop, showing what's behind it, blurred: the dock, toasts, status panels, and
+    a translucent menu bar. It's the system's alone.
+  - **Gel** is something to act on, or that fills as it's acted on: color lit from above and glowing from below.
+    The button that answers an alert, the filled part of a slider's or progress bar's rail, and the traffic lights
+    are gel. Its gloss and glow keep to the top and bottom edges, so a label across its middle reads as it does on
+    the flat color.
+- The classic menu bar keeps Mac OS X Tiger's gloss: a bright band over its top half and a sheen along its top edge.
+- A highlight that follows the pointer, in a menu or the menu bar, stays flat, as Aqua's did. Nothing else is glossed.
 
-The dock's shelf and the notifications' material are the system's; see [System ▸ Materials](./system.md#materials).
+Both materials are drawn by the system; see [System ▸ Materials](./system.md#materials). An app gets gel where the
+system draws it, such as a slider's rail, and doesn't draw its own.
 
 ## Light and dark
 

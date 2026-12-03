@@ -78,7 +78,7 @@ become a shared package instead.
 ## Sliders and progress bars
 
 A slider chooses a value, such as a volume or a tax rate; a progress bar shows one. They share a rail: thin and
-round-ended, its empty part sunk into the window, its filled part the accent, glossed. A slider's knob is round and
+round-ended, its empty part sunk into the window, its filled part the accent's gel ([Depth](./foundations.md#depth)). A slider's knob is round and
 white, 18 pixels, with a thin edge so it stands out on a light window.
 
 - Use a slider for a value somewhere in a range, where seeing roughly how much matters more than typing an exact

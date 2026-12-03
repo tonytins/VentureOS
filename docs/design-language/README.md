@@ -43,6 +43,10 @@ every interface it ships must reach a contrast of at least 3 to 1, the WCAG mini
 palette (`ShippedContrastTests`), and glass's text reaches 4.5 to 1 and its secondary text 3 to 1 over each shipped
 wallpaper and over backdrops made to be hard (`GlassContrastTests`).
 
+**Materials say what something is.** Glass is a surface over the desktop, and shows what's behind it; gel is
+something to act on, lit from above and glowing from below. Everything else is flat, so the two mean something where
+they appear. Glass is never needed to read anything: Reduce Transparency turns it opaque, and nothing is lost.
+
 **Only the accent carries color.** Surfaces, text, and lines are neutral. Color marks something: focus, selection,
 progress. If everything is colored, nothing stands out.
 
@@ -69,6 +73,7 @@ The desktop's own open questions, such as keyboard focus and motion, are in [Sys
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Depth, Materials, and the principles rewritten for 0.9, Hikari: two materials, glass over the desktop and gel to act on, and everything else flat; gel on an alert's answering button, filled rails, and the traffic lights, its middle kept plain so labels read; Reduce Transparency in Settings. |
 | 2026-12-03 | Everything stays readable on every palette and every backdrop: glass is held to it, pixel by pixel, over each shipped wallpaper and hard backdrops. |
 | 2026-12-03 | The menu bar is classic or translucent, as the person chooses; the translucent bar is glass whose text turns dark or light to read, taking the other side's tint with it when it turns. |
 | 2026-12-03 | Materials: the dock, toasts, the history, and status panels are glass, frosting what's behind them; a card's tint thickens until its words read; Reduce Transparency makes them opaque. Depth's gloss takes in the glass. |
