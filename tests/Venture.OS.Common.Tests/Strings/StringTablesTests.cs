@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using Venture.OS.Interface;
 using Venture.OS.Interface.Strings;
 
@@ -195,12 +197,16 @@ public sealed class StringTablesTests : IDisposable
     [Fact]
     public void TheShippedSharedTablesReadCleanly()
     {
+        // A rule over what ships, not its wording: every entry in table 100 reads, and none is empty.
         var shipped = Path.Combine(AppContext.BaseDirectory, "system", "strings");
+        var keys = Regex.Matches(File.ReadAllText(Path.Combine(shipped, "_100_common.cst")), @"^(\d+) \^", RegexOptions.Multiline)
+            .Select(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture))
+            .ToList();
         StringTables tables = new(root, shipped);
 
-        Assert.Equal("OK", tables.Find(new UIStringResource("ok", "100", 1)));
-        Assert.Equal("Cancel", tables.Find(new UIStringResource("cancel", "100", 2)));
-        Assert.Equal("Don't Save", tables.Find(new UIStringResource("dontSave", "100", 4)));
+        Assert.NotEmpty(keys);
+        foreach (var key in keys)
+            Assert.False(string.IsNullOrWhiteSpace(tables.Find(new UIStringResource($"entry{key}", "100", key))), $"100:{key} is empty");
         Assert.Empty(tables.Problems);
     }
 

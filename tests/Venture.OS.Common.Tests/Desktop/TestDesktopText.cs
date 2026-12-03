@@ -64,6 +64,17 @@ internal static class TestDesktopText
         return folder;
     });
 
+    /// <summary>
+    /// Every key in the tests' table, with how many names it fills in, so the shipped table can be checked for the
+    /// same keys without a second list to keep in step.
+    /// </summary>
+    public static IReadOnlyList<(string Key, int Placeholders)> Keys { get; } =
+    [
+        .. Table.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(line => (Key: line[..line.IndexOf(' ')], Text: line[(line.IndexOf('^') + 1)..^1]))
+            .Select(entry => (entry.Key, entry.Text.Split("%s").Length - 1)),
+    ];
+
     /// <summary>The tests' words, with anything missing reported to <paramref name="report"/>.</summary>
     public static DesktopText Create(Action<string>? report = null) => new(Folder.Value, report);
 }
