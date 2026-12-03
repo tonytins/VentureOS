@@ -114,8 +114,6 @@ public sealed record DesktopPalette
     /// </summary>
     public UIColor NotificationBackground { get; private init; }
 
-    /// <summary>The bright band over the top half of glass, the dock's and toasts', after Tiger's.</summary>
-    public UIColor GlassGloss { get; private init; }
 
     /// <summary>
     /// The translucent menu bar's tint in this palette, and the least alpha it's laid at; it thickens until the bar's
@@ -222,7 +220,6 @@ public sealed record DesktopPalette
                 DockShelf = new UIColor(255, 255, 255, 40),
                 DockEdge = new UIColor(255, 255, 255, 90),
                 NotificationBackground = new UIColor(34, 34, 38, 150),
-                GlassGloss = new UIColor(255, 255, 255, 14),
                 MenuBarGlass = new UIColor(30, 30, 34, 130),
                 MenuBarEdge = new UIColor(255, 255, 255, 48),
                 RailTop = new UIColor(24, 24, 27),
@@ -265,7 +262,6 @@ public sealed record DesktopPalette
                 // The light palette's secondary text reaches 3 to 1 on white only just, so over all but a light
                 // backdrop this thickens nearly to opaque.
                 NotificationBackground = new UIColor(255, 255, 255, 190),
-                GlassGloss = new UIColor(255, 255, 255, 70),
                 MenuBarGlass = new UIColor(246, 246, 248, 130),
                 MenuBarEdge = new UIColor(0, 0, 0, 40),
                 RailTop = new UIColor(207, 207, 211),

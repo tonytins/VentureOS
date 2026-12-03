@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.302
+
+- The dock floats a little above the bottom of the screen, on a rounded shelf with a thin bright rim, and windows zoom to just above it.
+- The dock, toasts, the notification history, and status panels lose the bright band across their top half; it's the menu bar's alone.
+- Buttons' labels are heavier, so they stand out as Tiger's did.
+
 ## 0.9.301
 
 - Return presses a window's default button, as it now does an alert's OK or Trust, unless you're typing in a text field or text area.

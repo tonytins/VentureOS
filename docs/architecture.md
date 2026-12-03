@@ -1593,6 +1593,7 @@ interface and Fira Code for monospace, loaded from `/mnt/system/fonts`.
   `minimized()`: Files first, then the system's apps, the user's after a
   divider, and minimized windows after another, as the icon each app's
   `Info.xml` names, scaled to 48 pixels, or a colored tile with its initial,
+  on a rounded shelf floating a little above the screen's edge,
   with a dot under open ones and the name over the one under the pointer. A
   click calls `venture.desktop.open(path)`, which is `AppWindows.OpenApp`:
   it opens the app from the current folder, with a new window if it opens
@@ -1879,8 +1880,12 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   toasts, the history, and status panels share) are glass: `Frost` reads
   what's under the pane, blurs it, and draws it inside the rounded
   outline, keeping each pane's backdrop and blur and blurring again only
-  when what it reads has changed; `Finish` lays the tint, the gloss over
-  the top half, and the edge. A card's tint thickens (`TintAlpha`) until
+  when what it reads has changed; `Finish` lays the tint, a gloss over
+  the top half when it's given one, which only the menu bar is (0.9.3xx),
+  and the edge. The dock's shelf has rounded corners (`Shelf.CornerRadius`)
+  and floats `WindowManager.BottomGap` above the screen's bottom edge, a gap
+  the work area keeps while the dock is always shown and that counts as
+  over the dock while it slides. A card's tint thickens (`TintAlpha`) until
   the palette's text reaches 4.5 to 1 and secondary text 3 to 1 over the
   darkest and lightest of what's behind. With Reduce Transparency, `Frost`
   fills the pane with the window's surface and reads nothing. A file
@@ -1901,7 +1906,9 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   `tone="alternate"` takes `ButtonGelAlternate`. Held, it's 15% darker;
   under the pointer, 8% lighter; disabled, flat and halfway to the window's
   surface; checked, `ButtonGelChecked` with white text, dark enough for it
-  in both palettes. Return presses the default button, as a click would,
+  in both palettes. A label draws heavier, twice a pixel apart
+  (`DesktopTheme.DrawEmphasized`), as Tiger's read, since the system has one
+  weight of Open Sans. Return presses the default button, as a click would,
   unless a focused text field or text area takes Enter, or the button is
   disabled or not showing. A slider's or progress bar's filled rail and
   the traffic lights are gel. Highlights that follow the pointer, in menus
@@ -2033,6 +2040,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.3xx (§9): the dock floats `BottomGap` above the screen's edge on a rounded shelf, and it and cards lose the gloss band, which `GlassGloss` no longer holds; text buttons' labels draw heavier (`DesktopTheme.DrawEmphasized`), as the menu bar's app name does. |
 | 2026-12-03 | patch | 0.9.3xx (§9): `default` and `tone` on `<Button>`; Return presses the default button, alerts' included; a checked text button goes dark with white text, without a ring. |
 | 2026-12-03 | minor | 0.9.3xx (§9): gel takes a highlight of its own shape and a saturating glow; text buttons are clear gel pills, styled ones gel of their color, and a checked one ringed in the accent. |
 | 2026-12-03 | patch | Desktop (§9): the Airo and Venture wallpapers ship beside Charger and Earthset. |

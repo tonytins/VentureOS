@@ -1488,11 +1488,12 @@ public sealed partial class UIView
             : hovered ? style?.HighlightedTextColor ?? TextColor(control)
             : TextColor(control);
 
-        // The label fits between the pill's rounded ends, where they meet its first row.
+        // The label fits between the pill's rounded ends, where they meet its first row, and is drawn heavier, as
+        // Tiger's read, a pixel wider than it measures.
         var lineTop = (height - LineHeight(size)) / 2;
         var margin = Inset + DesktopTheme.RoundedInset(Math.Max(0, lineTop), width, height, Math.Min(width, height) / 2);
-        var text = Fit(painter, state.Text, size, width - (2 * margin));
-        painter.DrawText(text, x + ((width - painter.MeasureText(text, size)) / 2), y + lineTop, color, size);
+        var text = Fit(painter, state.Text, size, width - (2 * margin) - 1);
+        DesktopTheme.DrawEmphasized(painter, text, x + ((width - painter.MeasureText(text, size) - 1) / 2), y + lineTop, color, size);
     }
 
     /// <summary>

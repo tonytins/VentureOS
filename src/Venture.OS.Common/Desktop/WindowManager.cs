@@ -35,6 +35,12 @@ public sealed class WindowManager(int screenWidth, int screenHeight)
     /// <summary>How long the dock takes to slide away or back.</summary>
     public static readonly TimeSpan SlideTime = TimeSpan.FromMilliseconds(150);
 
+    /// <summary>
+    /// How far a bottom panel, such as the dock, floats above the screen's bottom edge, as Big Sur's and later
+    /// docks do. The work area keeps the gap too while the panel is always shown.
+    /// </summary>
+    public const int BottomGap = 8;
+
     /// <summary>How long a revealed dock stays after the pointer leaves it.</summary>
     public static readonly TimeSpan HideDelay = TimeSpan.FromSeconds(1);
 
@@ -156,7 +162,7 @@ public sealed class WindowManager(int screenWidth, int screenHeight)
 
                 // Only a dock that's always there keeps windows above it; one that hides lets them run to the bottom.
                 else if (window.Edge == UIEdge.Bottom && DockMode == DockMode.Always)
-                    bottom = Math.Min(bottom, screenHeight - window.Height);
+                    bottom = Math.Min(bottom, screenHeight - window.Height - BottomGap);
             }
 
             return new UIRect(0, top, screenWidth, Math.Max(0, bottom - top));
@@ -206,7 +212,7 @@ public sealed class WindowManager(int screenWidth, int screenHeight)
                 window.View.SetWindowSize(new UISize(width, height));
 
             window.X = (screenWidth - window.Width) / 2;
-            window.Y = edge == UIEdge.Top ? 0 : screenHeight - (int)MathF.Round(window.Height * window.Shown);
+            window.Y = edge == UIEdge.Top ? 0 : screenHeight - (int)MathF.Round((window.Height + BottomGap) * window.Shown);
         }
     }
 
@@ -225,8 +231,9 @@ public sealed class WindowManager(int screenWidth, int screenHeight)
             if (panel.Edge != UIEdge.Bottom)
                 continue;
 
-            // Where it sits when it's all there, which a window covers or the pointer is over.
-            UIRect full = new(panel.X, screenHeight - panel.Height, panel.Width, panel.Height);
+            // Where it sits when it's all there, which a window covers or the pointer is over; the gap under it counts,
+            // so moving from the screen's edge up to it doesn't hide it.
+            UIRect full = new(panel.X, screenHeight - panel.Height - BottomGap, panel.Width, panel.Height + BottomGap);
             if (y >= screenHeight - 2 || (panel.Shown > 0 && full.Contains(x, y)) || captured == panel)
                 panel.HideAt = now + HideDelay;
             var revealed = now < panel.HideAt;

@@ -17,7 +17,7 @@ public sealed class PanelTests
         windows.Open(dock);
 
         Assert.Equal(dock.View.Shelf("apps")!.Width, dock.Width);
-        Assert.Equal(((1000 - dock.Width) / 2, 800 - 72), (dock.X, dock.Y));
+        Assert.Equal(((1000 - dock.Width) / 2, 800 - 72 - WindowManager.BottomGap), (dock.X, dock.Y));
         Assert.Equal(0, dock.BarHeight);
         Assert.False(dock.IsClosable);
     }
@@ -112,9 +112,9 @@ public sealed class PanelTests
         dock.View.Shelf("apps")!.SetItems([new("Files")]);
         windows.Open(dock);
 
-        Assert.Equal(new UIRect(0, 28, 1000, 800 - 72 - 28), windows.WorkArea);
+        Assert.Equal(new UIRect(0, 28, 1000, 800 - 72 - WindowManager.BottomGap - 28), windows.WorkArea);
         windows.TopInset = 0;
-        Assert.Equal(new UIRect(0, 24, 1000, 800 - 72 - 24), windows.WorkArea);
+        Assert.Equal(new UIRect(0, 24, 1000, 800 - 72 - WindowManager.BottomGap - 24), windows.WorkArea);
     }
 
     [Fact]
@@ -129,7 +129,7 @@ public sealed class PanelTests
         Assert.True(big.Y >= 28);
         windows.Zoom(big);
 
-        Assert.Equal(new UIRect(0, 28, 1000, 800 - 72 - 28), big.Bounds);
+        Assert.Equal(new UIRect(0, 28, 1000, 800 - 72 - WindowManager.BottomGap - 28), big.Bounds);
     }
 
     [Fact]

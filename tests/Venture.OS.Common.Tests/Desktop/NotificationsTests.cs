@@ -154,7 +154,7 @@ public sealed class NotificationsTests
             foreach (var wallpaper in new[] { new UIColor(255, 255, 255), new UIColor(0, 0, 0) })
             {
                 var tint = NotificationCard.Tint(new Backdrop(wallpaper, wallpaper, Glass.Luminance(wallpaper)));
-                foreach (var behind in new[] { Over(tint, wallpaper), Over(palette.GlassGloss, Over(tint, wallpaper)) })
+                foreach (var behind in new[] { Over(tint, wallpaper) })
                 {
                     Assert.True(Contrast(palette.Text, behind) >= 4.5, $"text on {behind} over {wallpaper}");
                     Assert.True(Contrast(palette.SecondaryText, behind) >= 3, $"secondary text on {behind} over {wallpaper}");
@@ -207,6 +207,19 @@ public sealed class NotificationsTests
 
     /// <summary>On the light surface Reduce Transparency puts under the dock, its edge takes the border's color, so it shows.</summary>
     [Fact]
+    public void AToastHasNoGlossBand()
+    {
+        // The gloss band is the menu bar's alone: over an even backdrop, a card's top half matches its bottom half.
+        DesktopTheme.Use(DesktopPalette.Light);
+        var painter = new RecordingPainter(400, 100);
+        painter.FillRectangle(0, 0, 400, 100, new UIColor(40, 90, 160));
+
+        NotificationCard.DrawBody(painter, 10, 10, NotificationCard.Width, 60);
+
+        Assert.Equal(painter.At(150, 20), painter.At(150, 60));
+    }
+
+    [Fact]
     public void AnOpaqueDocksEdgeIsTheBorder()
     {
         var before = DesktopAppearance.Current;
@@ -221,8 +234,14 @@ public sealed class NotificationsTests
 
             shelf.Draw(painter, -1, -1, 200);
 
+            // Along the top's straight run; the corners are rounded, and outside them is nothing.
             var border = DesktopTheme.Border;
-            Assert.Equal(unchecked((int)(0xFF000000u | ((uint)border.Red << 16) | ((uint)border.Green << 8) | border.Blue)), painter.At(12, 20));
+            var middle = 10 + (shelf.Width / 2);
+            Assert.Equal(unchecked((int)(0xFF000000u | ((uint)border.Red << 16) | ((uint)border.Green << 8) | border.Blue)), painter.At(middle, 20));
+            Assert.Equal(0, painter.At(10, 20));
+
+            // No gloss band: the shelf's top half is the color of its bottom half.
+            Assert.Equal(painter.At(middle - 30, 24), painter.At(middle - 30, 20 + Shelf.Height - 4));
         }
         finally
         {

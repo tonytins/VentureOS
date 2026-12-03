@@ -723,9 +723,10 @@ public sealed class MenuBar
         if (hotkey is { } missing && at < 0)
             text = $"{text} ({char.ToUpperInvariant(missing)})";
 
-        painter.DrawText(text, x, y, color, Size);
         if (emphasized)
-            painter.DrawText(text, x + 1, y, color, Size);
+            DesktopTheme.DrawEmphasized(painter, text, x, y, color, Size);
+        else
+            painter.DrawText(text, x, y, color, Size);
 
         if (at >= 0)
         {

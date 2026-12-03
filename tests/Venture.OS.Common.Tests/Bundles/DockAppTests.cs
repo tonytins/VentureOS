@@ -84,9 +84,9 @@ public sealed class DockAppTests : IDisposable
     public void IsAPanelAlongTheBottomThatNeverTakesFocus()
     {
         Assert.True(apps.IsOpen("dev.tonytins.ventureos.dock"));
-        Assert.Equal((768 - 72, Shelf.Width), (DockWindow.Y, DockWindow.Width));
+        Assert.Equal((768 - 72 - WindowManager.BottomGap, Shelf.Width), (DockWindow.Y, DockWindow.Width));
         Assert.NotSame(DockWindow, windows.Focused);
-        Assert.Equal(768 - 72, (int)(windows.WorkArea.Y + windows.WorkArea.Height));
+        Assert.Equal(768 - 72 - WindowManager.BottomGap, (int)(windows.WorkArea.Y + windows.WorkArea.Height));
     }
 
     [Fact]

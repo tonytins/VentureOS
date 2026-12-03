@@ -28,8 +28,9 @@ public sealed class DockModeTests
         Frames(30, y: 300);
 
         Assert.Equal(1, dock.Shown);
-        Assert.Equal(800 - 72, dock.Y);
-        Assert.Equal(800 - 72, (int)(windows.WorkArea.Y + windows.WorkArea.Height));
+        // It floats a gap above the bottom, and the work area keeps the gap.
+        Assert.Equal(800 - 72 - WindowManager.BottomGap, dock.Y);
+        Assert.Equal(800 - 72 - WindowManager.BottomGap, (int)(windows.WorkArea.Y + windows.WorkArea.Height));
     }
 
     [Fact]

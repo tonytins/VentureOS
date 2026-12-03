@@ -181,6 +181,17 @@ public sealed class GelTests : IDisposable
     }
 
     [Fact]
+    public void AButtonsLabelIsHeavierDrawnTwiceAPixelApart()
+    {
+        var (_, painter) = Button("");
+
+        var go = painter.Texts.Where(text => text.Text == "Go").ToList();
+        Assert.Equal(2, go.Count);
+        Assert.Equal(go[0].X + 1, go[1].X);
+        Assert.Equal(go[0].Y, go[1].Y);
+    }
+
+    [Fact]
     public void AStyledButtonIsGelOfItsColor()
     {
         var (_, painter) = Button("<Style name=\"warm\" backgroundColor=\"#C01C28\"/>", "style=\"warm\"");

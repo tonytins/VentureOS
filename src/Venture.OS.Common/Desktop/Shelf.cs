@@ -34,6 +34,9 @@ public sealed class Shelf
     private const int DividerRoom = 12;
     private const int LabelSize = DesktopTheme.TextSize;
 
+    /// <summary>The shelf's corners, rounded as it floats, after Big Sur's dock.</summary>
+    public const int CornerRadius = 16;
+
     // Tile colors, picked by the title.
     private static readonly UIColor[] Colors =
     [
@@ -102,14 +105,15 @@ public sealed class Shelf
         if (items.Count == 0)
             return;
 
-        // Glass: what's behind frosted, or the window's surface with Reduce Transparency, under the shelf's tint. On
-        // the surface, the bright edge and dividers would vanish into the light palette's, so they take the border's.
+        // Glass: what's behind frosted, or the window's surface with Reduce Transparency, under the shelf's tint and a
+        // hairline rim, with no gloss band, which is the menu bar's. On the surface, the bright rim and dividers would
+        // vanish into the light palette's, so they take the border's.
         var (shelfX, shelfY, shelfWidth) = (at.X, at.Y, Width);
         var pane = new UIRect(shelfX, shelfY, shelfWidth, Height);
         var opaque = DesktopAppearance.Current.ReduceTransparency;
         var edge = opaque ? DesktopTheme.Border : DesktopTheme.DockEdge;
-        Glass.Frost(painter, pane, 0, Glass.BlurRadius, opaque, DesktopTheme.Panel);
-        Glass.Finish(painter, pane, 0, DesktopTheme.DockShelf, DesktopTheme.GlassGloss, edge);
+        Glass.Frost(painter, pane, CornerRadius, Glass.BlurRadius, opaque, DesktopTheme.Panel);
+        Glass.Finish(painter, pane, CornerRadius, DesktopTheme.DockShelf, gloss: default, edge);
 
         for (var index = 0; index < items.Count; index++)
             DrawIcon(painter, index, index == pressed && index == hovered);

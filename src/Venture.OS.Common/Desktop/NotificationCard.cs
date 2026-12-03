@@ -78,7 +78,8 @@ public static class NotificationCard
 
     /// <summary>
     /// A card's body, glass: the window's short shadow, what's behind it frosted, and a tint thick enough for the
-    /// palette's text and secondary text to read on it, under the gloss and the shelf's bright edge. With Reduce
+    /// palette's text and secondary text to read on it, under the shelf's bright edge; the gloss band is the menu
+    /// bar's alone. With Reduce
     /// Transparency, the window's own surface stands in for what's behind.
     /// </summary>
     public static void DrawBody(IPainter painter, int x, int y, int width, int height)
@@ -88,7 +89,7 @@ public static class NotificationCard
         var pane = new UIRect(x, y, width, height);
         var backdrop = Glass.Frost(painter, pane, CornerRadius, Glass.BlurRadius,
             DesktopAppearance.Current.ReduceTransparency, DesktopTheme.Panel);
-        Glass.Finish(painter, pane, CornerRadius, Tint(backdrop), DesktopTheme.GlassGloss, DesktopTheme.NotificationEdge);
+        Glass.Finish(painter, pane, CornerRadius, Tint(backdrop), gloss: default, DesktopTheme.NotificationEdge);
     }
 
     /// <summary>
@@ -99,8 +100,8 @@ public static class NotificationCard
     {
         var tint = DesktopTheme.NotificationBackground;
         var alpha = Math.Max(
-            Glass.TintAlpha(backdrop, tint, DesktopTheme.GlassGloss, DesktopTheme.Text, 4.5f),
-            Glass.TintAlpha(backdrop, tint, DesktopTheme.GlassGloss, DesktopTheme.SecondaryText, 3f));
+            Glass.TintAlpha(backdrop, tint, gloss: default, DesktopTheme.Text, 4.5f),
+            Glass.TintAlpha(backdrop, tint, gloss: default, DesktopTheme.SecondaryText, 3f));
         return tint with { Alpha = alpha };
     }
 

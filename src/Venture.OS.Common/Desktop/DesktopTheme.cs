@@ -137,8 +137,6 @@ public static class DesktopTheme
     /// <summary>The bright edge around a toast or a card.</summary>
     public static UIColor NotificationEdge => Palette.NotificationEdge;
 
-    /// <summary>The bright band over glass's top half; see <see cref="DesktopPalette.GlassGloss"/>.</summary>
-    public static UIColor GlassGloss => Palette.GlassGloss;
 
     /// <summary>The line along the translucent menu bar's bottom edge; see <see cref="DesktopPalette.MenuBarEdge"/>.</summary>
     public static UIColor MenuBarEdge => Palette.MenuBarEdge;
@@ -343,6 +341,17 @@ public static class DesktopTheme
         var radius = Math.Min(width, height) / 2;
         FillRoundedGradient(painter, x, y, width, height, radius, edge, edge);
         FillGel(painter, x + ring, y + ring, width - (2 * ring), height - (2 * ring), radius - ring, color, labelSize);
+    }
+
+    /// <summary>
+    /// Draws text heavier, for labels that should stand out, such as a button's or the app's menu: the system has one
+    /// weight of its interface font, so the text is drawn twice, a pixel apart, and is a pixel wider than it measures.
+    /// </summary>
+    public static void DrawEmphasized(IPainter painter, string text, int x, int y, UIColor color, int size)
+    {
+        ArgumentNullException.ThrowIfNull(painter);
+        painter.DrawText(text, x, y, color, size);
+        painter.DrawText(text, x + 1, y, color, size);
     }
 
     /// <summary>Draws a one-pixel outline inside a rectangle.</summary>

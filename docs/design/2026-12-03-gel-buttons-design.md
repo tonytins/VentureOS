@@ -238,6 +238,9 @@ Nothing in the kernel changes, and nothing is architecture-specific.
   look alike. The owner chose dark over the first draft's accent ring; in the light palette, white on a button only
   15% darker read at 1.7 to 1, so the checked gel is its own darker color.
 - Return doesn't flash the button it presses.
+- A text button's label draws heavier, as Tiger's read, added by the owner while building 0.9.3xx. Tiger's were
+  Lucida Grande, heavier than Open Sans at the same size; VentureOS has one weight of Open Sans, so the label is drawn
+  twice a pixel apart, as the menu bar's app name already was.
 
 ## Left to whoever builds it
 

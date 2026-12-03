@@ -228,7 +228,8 @@ public static class Glass
 
     /// <summary>
     /// Finishes a frosted pane: <paramref name="tint"/> over it, <paramref name="gloss"/> over its top half, as
-    /// Tiger's bright band, and <paramref name="edge"/> around its rounded outline.
+    /// Tiger's bright band, and <paramref name="edge"/> around its rounded outline. Only the menu bar has a gloss;
+    /// the dock and cards pass a clear one.
     /// </summary>
     public static void Finish(IPainter painter, UIRect pane, int cornerRadius, UIColor tint, UIColor gloss, UIColor edge)
     {
@@ -238,7 +239,7 @@ public static class Glass
             return;
 
         DesktopTheme.FillRoundedGradient(painter, x, y, width, height, cornerRadius, tint, tint);
-        for (var row = 0; row < height / 2; row++)
+        for (var row = 0; gloss.Alpha > 0 && row < height / 2; row++)
         {
             var inset = DesktopTheme.RoundedInset(row, width, height, cornerRadius);
             painter.FillRectangle(x + inset, y + row, width - (2 * inset), 1, gloss);
