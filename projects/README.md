@@ -32,6 +32,14 @@ projects/Settings.rproj/Previews/previews.sh
 
 It needs the .NET SDK and ImageMagick.
 
+Its pictures of the menu bar, Classic and Translucent, show the bar over the wallpaper, which Roundhouse doesn't draw,
+so they're cut from two screenshots of the running system, one with each, in light over the sky (vdb's `screenshot`
+takes them):
+
+```
+projects/Settings.rproj/Previews/menubars.sh classic.png translucent.png
+```
+
 ## Ship an app
 
 A project and its shipped app may differ while it's being worked on. When it's ready, build it into `rootfs/`,

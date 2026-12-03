@@ -17,7 +17,7 @@ change. Statuses are `done`, `partial`, and `missing`.
 | [Network](#network) | 6 | 0 | 0 | DHCP lease 10.0.2.15 under QEMU; `resolve` and `ping`; vdb on port 28455, with `vdb mcp` for agents |
 | [Shell](#shell) | 18 | 0 | 0 | 11 built-in commands, plus 16 Lua script commands; `Notes.app` ships |
 | [Platform](#platform) | 4 | 0 | 1 | Cosmos 3.0.99, .NET 10; x64 debug ISO 18.7 MB |
-| [Reliability](#reliability) | 3 | 1 | 1 | 2,458 tests, 303 for Roundhouse, 54 for airo, 77 in the apps' projects, and 55 for vdb; on macOS, one of Roundhouse's, a glyph-height check, fails (2026-12-03) |
+| [Reliability](#reliability) | 3 | 1 | 1 | 2,458 tests, 303 for Roundhouse, 54 for airo, 79 in the apps' projects, and 55 for vdb; on macOS, one of Roundhouse's, a glyph-height check, fails (2026-12-03) |
 | [Documentation](#documentation) | 4 | 1 | 0 | Includes a tested guide to writing apps |
 | [Desktop](#desktop) | 12 | 0 | 0 | Version 0.5; opens in 177 ms at 1024x768, over the Earthset wallpaper |
 | [Desktop apps](#desktop-apps) | 9 | 0 | 0 | Keystone complete; Files, Dock, Settings, System Monitor, Terminal, Notes, Calculator, and TextEdit; apps run as supervised processes, open at startup when chosen, and are tested from their projects |

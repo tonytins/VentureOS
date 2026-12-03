@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.201
+
+- Settings' project has the menu bar's choice, Classic or Translucent, beside Scroll bars, and a Reduce transparency toggle under them, in Appearance; Settings shows them once its project is built into the system. Its pictures of scroll bars are smaller, to fit side by side.
+
 ## 0.9.200
 
 - Gel: an alert's answering button, such as OK or Trust, is the accent lit from above and glowing from below, with its label in the highlighted text; the other button stays plain. Sliders' and progress bars' filled rails and the traffic lights are gel too, in place of the gloss they had.

@@ -24,11 +24,11 @@ width=$(magick identify -format '%w' "$work/light.png")
 magick "$work/light.png" \( "$work/dark.png" -crop "50%x100%+$((width / 2))+0" +repage \) \
   -geometry "+$((width / 2))+0" -composite "$work/auto.png"
 
-# Each picture fills a grid cell, 112 by 72, cut from the middle.
-thumbnail() { magick "$work/$1.png" -resize '112x72^' -gravity center -extent 112x72 -strip "PNG24:$resources/$2.png"; }
-thumbnail auto StyleAuto
-thumbnail light StyleLight
-thumbnail dark StyleDark
-thumbnail classic ScrollClassic
-thumbnail automatic ScrollAutomatic
+# Each picture fills its grid's cell, cut from the middle: Style's 112 by 72, and Scroll bars' 80 by 52.
+thumbnail() { magick "$work/$1.png" -resize "$3^" -gravity center -extent "$3" -strip "PNG24:$resources/$2.png"; }
+thumbnail auto StyleAuto 112x72
+thumbnail light StyleLight 112x72
+thumbnail dark StyleDark 112x72
+thumbnail classic ScrollClassic 80x52
+thumbnail automatic ScrollAutomatic 80x52
 echo "Wrote StyleAuto, StyleLight, StyleDark, ScrollClassic, and ScrollAutomatic to $resources."

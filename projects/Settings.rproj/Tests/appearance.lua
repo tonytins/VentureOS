@@ -1,5 +1,5 @@
--- Appearance: the style, the accent, the dark schedule, and scroll bars, each a choice in a grid that changes the
--- look and saves it.
+-- Appearance: the style, the accent, the dark schedule, scroll bars, and the menu bar, each a choice in a grid that
+-- changes the look and saves it, and Reduce Transparency, a toggle.
 
 local function saved(app)
   return app:read("/mnt/user/settings/appearance.xml")
@@ -10,6 +10,8 @@ test.case("Opens showing the look in use", function(app)
   test.equal(app:rows("styles")[app:chosen("styles")], ({ auto = "Auto", light = "Light", dark = "Dark" })[mode],
     "the saved style, " .. mode .. ", should be chosen")
   test.equal(app:rows("scrollBars")[app:chosen("scrollBars")], "Classic")
+  test.equal(app:rows("menuBars")[app:chosen("menuBars")], "Classic")
+  test.expect(not app:checked("reduceTransparency"), "transparency isn't reduced")
   test.equal(app:rows("accents")[app:chosen("accents")], "Blue")
   test.equal(app:pane(), "appearance")
   test.equal(#app:printed(), 0, "nothing printed")
@@ -86,4 +88,27 @@ test.case("Scroll bars switch between classic and automatic and are saved", func
   app:choose("scrollBars", "Classic")
   test.equal(app:chosen("scrollBars"), 1)
   test.expect(saved(app):find('scrollbars="classic"', 1, true), "appearance.xml says classic")
+end)
+
+test.case("The menu bar switches between classic and translucent and is saved", function(app)
+  app:choose("menuBars", "Translucent")
+  test.equal(app:chosen("menuBars"), 2)
+  test.expect(saved(app):find('menubar="translucent"', 1, true), "appearance.xml says translucent")
+  test.equal(app:text("status"), "")
+
+  app:choose("menuBars", "Classic")
+  test.equal(app:chosen("menuBars"), 1)
+  test.expect(saved(app):find('menubar="classic"', 1, true), "appearance.xml says classic")
+end)
+
+test.case("Reduce Transparency turns on and off, keeping the menu bar's choice", function(app)
+  app:choose("menuBars", "Translucent")
+  app:press("reduceTransparency")
+  test.expect(app:checked("reduceTransparency"), "on after a press")
+  test.expect(saved(app):find('reduceTransparency="true"', 1, true), "appearance.xml says it's reduced")
+  test.equal(app:rows("menuBars")[app:chosen("menuBars")], "Translucent", "the menu bar's choice is kept")
+
+  app:press("reduceTransparency")
+  test.expect(not app:checked("reduceTransparency"), "off after another")
+  test.expect(saved(app):find('reduceTransparency="false"', 1, true), "appearance.xml says it isn't")
 end)
