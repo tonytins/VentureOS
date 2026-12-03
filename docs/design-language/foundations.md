@@ -29,6 +29,19 @@ be a change to UIScript, which Hudini also reads, so it's left as a separate ste
 Use a hex color only when it has to be that exact color, such as a brand's, and give it a `dark` twin. A hex color
 doesn't follow the look.
 
+## Tone and color
+
+**Tone shows groups; color shows state and the one control that answers.**
+
+Set a group of controls apart by tone and spacing: a lighter or darker neutral, not a hue. Keep color for what needs
+attention: the default button, a checked or selected thing, focus, and what fills as it's acted on. At rest, a window
+has one accent-filled control at most.
+
+Calculator is the example. Mac OS X's calculators had either no order, every key the same grey with the only color
+in the display, or too much, with an orange on every operator. Calculator's digits are clear gel, its operators the
+alternate tone (`tone="alternate"`), and `=` the default (`default="true"`), the only accent. The operator waiting
+for its second number goes dark until the next digit, so it's plain which applies.
+
 ## Type
 
 | Role | For | VentureOS | Hudini |
@@ -69,10 +82,11 @@ VentureOS uses few layers, and keeps them subtle.
   - **Glass** is a surface over the desktop, showing what's behind it, blurred: the dock, toasts, status panels, and
     a translucent menu bar. It's the system's alone.
   - **Gel** is something to act on, or that fills as it's acted on: color lit from above and glowing from below.
-    The button that answers an alert, the filled part of a slider's or progress bar's rail, and the traffic lights
-    are gel. Its gloss and glow keep to the top and bottom edges, so a label across its middle reads as it does on
-    the flat color.
-- The classic menu bar keeps Mac OS X Tiger's gloss: a bright band over its top half and a sheen along its top edge.
+    Every text button is gel, as Aqua's were: clear for most, the alternate tone for a group set apart, and the
+    accent for the default. The filled part of a slider's or progress bar's rail and the traffic lights are gel
+    too. Its highlight stays above a label and its glow below it, so a label reads as it does on the flat color.
+- The menu bar, classic or translucent, keeps Mac OS X Tiger's gloss: a bright band over its top half and a sheen
+  along its top edge. Other glass has no band.
 - A highlight that follows the pointer, in a menu or the menu bar, stays flat, as Aqua's did. Nothing else is glossed.
 
 Both materials are drawn by the system; see [System ▸ Materials](./system.md#materials). An app gets gel where the
@@ -87,11 +101,11 @@ without reopening them. If you use roles, both come for free.
 
 | State | How it shows |
 | --- | --- |
-| Hover | A faint tint over the control: text at 7%. In a sidebar, a fainter version of its selection. |
-| Pressed | A stronger tint: text at 16%. An icon darkens. |
+| Hover | A faint tint over the control: text at 7%. In a sidebar, a fainter version of its selection. A button's gel lightens by 8%. |
+| Pressed | A stronger tint: text at 16%. An icon darkens. A button's gel darkens by 15%. |
 | Disabled | Text in `disabledText`. A disabled control can't take focus. |
 | Focused | The control's outline turns to the accent. |
-| Selected | `selection` behind a list item; the sidebar's own selection in a sidebar. An image button is ringed in the accent while it's checked. |
+| Selected | `selection` behind a list item; the sidebar's own selection in a sidebar. An image button is ringed in the accent while it's checked; a text button goes dark, with white text. |
 
 ## Focus and selection
 

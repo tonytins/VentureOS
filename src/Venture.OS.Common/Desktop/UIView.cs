@@ -1488,9 +1488,10 @@ public sealed partial class UIView
             : hovered ? style?.HighlightedTextColor ?? TextColor(control)
             : TextColor(control);
 
-        // The label fits between the pill's rounded ends, where they meet its first row, and is drawn heavier, as
-        // Tiger's read, a pixel wider than it measures.
-        var lineTop = (height - LineHeight(size)) / 2;
+        // The label's capitals are centered, not its line, whose leading would sit them high; it fits between the
+        // pill's rounded ends, where they meet its first row, and is drawn heavier, as Tiger's read, a pixel wider
+        // than it measures.
+        var lineTop = CapitalsCentered(height, size);
         var margin = Inset + DesktopTheme.RoundedInset(Math.Max(0, lineTop), width, height, Math.Min(width, height) / 2);
         var text = Fit(painter, state.Text, size, width - (2 * margin) - 1);
         DesktopTheme.DrawEmphasized(painter, text, x + ((width - painter.MeasureText(text, size) - 1) / 2), y + lineTop, color, size);
@@ -1794,6 +1795,14 @@ public sealed partial class UIView
     private int TextSize(UIControl control) => Style(control)?.FontSize ?? DesktopTheme.TextSize;
 
     private static int LineHeight(int size) => (int)MathF.Ceiling(size * 1.35f);
+
+    /// <summary>
+    /// Where a line goes so its capitals sit in the middle of <paramref name="height"/>: Open Sans's capitals, as the
+    /// desktop draws them, start about 23% of the size below the line's top and stand about 55% of it tall, so a line
+    /// centered by its height reads a few pixels high.
+    /// </summary>
+    private static int CapitalsCentered(int height, int size) =>
+        ((height - (int)MathF.Round(size * 0.55f)) / 2) - (int)MathF.Round(size * 0.23f);
 
     private int RowHeight(UIControl control) =>
         LineHeight(TextSize(control)) + (ReferenceEquals(control, sidebar) ? SidebarRowExtra : 2);

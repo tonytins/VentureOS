@@ -477,10 +477,11 @@ through, lit from above and glowing from below
 - [x] The gloss band only on the menu bar; the dock floats, rounded, with a
   hairline rim.
 - [x] Text buttons' labels heavier, as Tiger's read.
-- [ ] The design language: tone shows groups, and color shows state and the
+- [x] The design language: tone shows groups, and color shows state and the
   one control that answers; Materials, the dock, and Corners updated.
-- [ ] Calculator's project: alternate operators, `=` as the default, and
+- [x] Calculator's project: alternate operators, `=` as the default, and
   the pending operator checked, with its tests.
+- [x] Buttons' labels centered on their capitals.
 
 ## Ideas
 
@@ -530,6 +531,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9.3xx is complete: Calculator's project follows the rule, tone for groups and color for state and the answer, and the design language takes it in; buttons' labels are centered on their capitals. A boot showed every shipped app, and Calculator from its project, in light and dark. Shipping Calculator, by building its project into `rootfs/`, is mine to decide. |
 | 2026-12-03 | patch | 0.9.3xx: the dock floats, rounded, and it and toasts lose the gloss band; buttons' labels are heavier, by my decision, after Tiger's. |
 | 2026-12-03 | patch | 0.9.3xx: `default` and `tone` on `<Button>`, and Return for the default button; a checked button goes dark with white text, by my decision, in place of the accent ring. |
 | 2026-12-03 | minor | 0.9.3xx, gel buttons and plainer glass, begins: one gel, with a highlight of its own shape, and text buttons as clear gel pills; a boot showed them in light and dark. |

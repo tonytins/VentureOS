@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.303
+
+- Buttons' labels sit in the middle of the button, where they used to ride a little high.
+- Calculator's project sets its operators apart in a darker grey, makes = the default, so Return answers, and darkens the operator that's waiting for its second number. Calculator shows them once its project is built into the system.
+
 ## 0.9.302
 
 - The dock floats a little above the bottom of the screen, on a rounded shelf with a thin bright rim, and windows zoom to just above it.

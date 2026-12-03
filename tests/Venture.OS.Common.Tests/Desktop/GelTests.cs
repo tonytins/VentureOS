@@ -192,6 +192,17 @@ public sealed class GelTests : IDisposable
     }
 
     [Fact]
+    public void AButtonsLabelHasItsCapitalsInTheMiddle()
+    {
+        // The button runs from 10 to 34; capitals start about 3 pixels into a line at size 13, and stand about 7.
+        var (_, painter) = Button("");
+
+        var top = painter.Texts.First(text => text.Text == "Go").Y;
+        var middle = top + 3 + 3.5f;
+        Assert.InRange(middle, 21f, 23f);
+    }
+
+    [Fact]
     public void AStyledButtonIsGelOfItsColor()
     {
         var (_, painter) = Button("<Style name=\"warm\" backgroundColor=\"#C01C28\"/>", "style=\"warm\"");

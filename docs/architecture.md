@@ -1908,7 +1908,8 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   surface; checked, `ButtonGelChecked` with white text, dark enough for it
   in both palettes. A label draws heavier, twice a pixel apart
   (`DesktopTheme.DrawEmphasized`), as Tiger's read, since the system has one
-  weight of Open Sans. Return presses the default button, as a click would,
+  weight of Open Sans, with its capitals, not its line, centered
+  (`UIView.CapitalsCentered`). Return presses the default button, as a click would,
   unless a focused text field or text area takes Enter, or the button is
   disabled or not showing. A slider's or progress bar's filled rail and
   the traffic lights are gel. Highlights that follow the pointer, in menus
@@ -2040,6 +2041,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.3xx is complete (§9): buttons' labels are centered on their capitals; Calculator's project sets its operators apart with `tone="alternate"`, makes `=` the default, and checks the operator that's waiting. |
 | 2026-12-03 | patch | 0.9.3xx (§9): the dock floats `BottomGap` above the screen's edge on a rounded shelf, and it and cards lose the gloss band, which `GlassGloss` no longer holds; text buttons' labels draw heavier (`DesktopTheme.DrawEmphasized`), as the menu bar's app name does. |
 | 2026-12-03 | patch | 0.9.3xx (§9): `default` and `tone` on `<Button>`; Return presses the default button, alerts' included; a checked text button goes dark with white text, without a ring. |
 | 2026-12-03 | minor | 0.9.3xx (§9): gel takes a highlight of its own shape and a saturating glow; text buttons are clear gel pills, styled ones gel of their color, and a checked one ringed in the accent. |

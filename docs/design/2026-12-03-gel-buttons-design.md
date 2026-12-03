@@ -1,6 +1,9 @@
 # Gel buttons and plainer glass
 
-**Status:** approved, for 0.9.3xx, Hikari. **Date:** 2026-12-03.
+**Status:** built, in 0.9.3xx, Hikari. A checked button goes dark rather than ringed, and labels are heavier with their
+capitals centered, by the owner's decisions while building. [The design language](../design-language/foundations.md#tone-and-color)
+and [the architecture](../architecture.md) say how it works now. Calculator's project follows it; it ships when the
+owner builds it into `rootfs/`. **Date:** 2026-12-03.
 
 [Glass](./2026-12-03-glass-design.md) brought gel to the few things the accent marks: an alert's answering button,
 a filled rail, and the traffic lights. This design brings it to every text button, as clear gel the way Aqua drew

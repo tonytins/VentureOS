@@ -44,6 +44,8 @@ VentureOS works out its whole palette from one accent (`DesktopPalette.Create`).
 | A window | 10 |
 | A sidebar item | 5 |
 | An app icon | 10 at 48 pixels, scaled with the icon's size |
+| A text button | Half its height: a pill |
+| The dock's shelf | 16 |
 
 ## Sizes of things
 
@@ -140,8 +142,9 @@ one item unless it truly does two unrelated things. An item belongs to its app: 
 
 ## The dock
 
-The dock shows apps as 48-pixel icons on a translucent shelf at the bottom of the screen, with a dot under each open
-app and a label over the icon under the pointer. The user chooses whether it's always shown, hides itself, or gets
+The dock shows apps as 48-pixel icons on a glass shelf with rounded corners and a thin bright rim, floating 8 pixels
+above the bottom of the screen, with a dot under each open app and a label over the icon under the pointer. Windows
+zoom to just above it. The user chooses whether it's always shown, hides itself, or gets
 out of the way of windows.
 
 An app that lives in the menu bar, or works out of sight, can stay out of the dock, with `dock="hidden"` in its
@@ -164,8 +167,9 @@ background. It opens once: if it quits, is closed, or crashes, it stays closed u
 ## Alerts
 
 An alert is a small window, 380 pixels wide, with a message and its buttons in the bottom-right corner. Buttons are
-74 by 24 pixels, 8 apart. The button that answers the question goes on the right: OK, or Yes beside No. It's gel, the
-accent's, with its label in the highlighted text; the other is a plain button.
+74 by 24 pixels, 8 apart. The button that answers the question goes on the right: OK, or Yes beside No. It's the
+default button, the accent's gel with its label in the highlighted text, and Return presses it; the other is clear
+gel.
 
 An alert is for something that needs an answer, such as whether to trust a computer. A heads-up that needs none, such
 as an app that crashed and is starting again, is a notification.
@@ -193,7 +197,8 @@ Two materials, glass and gel ([Foundations ▸ Depth](./foundations.md#depth) ha
 ### Glass
 
 The dock's shelf, toasts, the notification history, status items' panels, and a translucent menu bar are glass: what's behind them, blurred,
-under a tint, with a bright band over their top half and the shelf's bright edge (`Glass`). A toast's tint, and a
+under a tint, with the shelf's bright edge (`Glass`). Only the menu bar has a bright band over its top half; it's the
+menu bar's mark, after Tiger's. A toast's tint, and a
 card's or a panel's, thickens until text reaches 4.5 to 1 and secondary text 3 to 1 over the darkest and lightest of
 what's behind; in the light palette that keeps it nearly white over all but a light wallpaper, since the light
 secondary text needs it. With Reduce Transparency, the window's surface stands in for what's behind, and the dock's
@@ -204,12 +209,20 @@ without changing: a translucent bar draws classic while it's on, and translucent
 
 ### Gel
 
-Gel is a color with a gloss over its top 30%, fading from half white, and a glow over its bottom 30%, rising to 30%
-white, each easing toward the middle, where the color is plain (`DesktopTheme.FillGel`). Keeping the middle plain is
-what lets a label on gel read as it does on the flat color: an alert's answering button keeps at least 95% of its
-label's contrast with the accent, in every palette (`GelTests`).
+Gel is a color under a highlight of its own shape: a pill of white set in from the body's sides and top, strong at
+its top and ending with an edge, over a body that brightens and saturates toward its bottom edge
+(`DesktopTheme.FillGel`). On a button, the highlight ends above the label's capitals, and the glow begins below
+them, so the label reads as it does on the flat color: an answering button's label keeps at least 95% of its contrast
+with the accent, in every palette (`GelTests`). A shape too short for both has no highlight.
 
-- **An alert's answering button** is the accent's gel, a little lighter under the pointer and darker while held.
+- **A text button** is a pill of gel ringed by the border: clear (`ButtonGel`), near white on light and graphite on
+  dark; the alternate tone (`ButtonGelAlternate`) for `tone="alternate"`; or its style's background color. It's a
+  touch lighter under the pointer, darker while held, and flat and faded when disabled. Its label is drawn heavier,
+  as Tiger's read, with its capitals centered.
+- **A checked text button** goes dark (`ButtonGelChecked`) with white text, which reads at 4.5 to 1 on both palettes.
+  Going dark says it's checked, so it has no ring.
+- **The default button** (`default="true"`, and an alert's answering button) is the accent's gel with
+  `highlightedText`, and Return presses it, unless a text field or text area has the keyboard.
 - **A filled rail** is the accent's gel, or its style's fill color; disabled, it's flat.
 - **The traffic lights** are gel inside their darker rims.
 
