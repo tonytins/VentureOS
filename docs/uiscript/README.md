@@ -323,7 +323,7 @@ Every control takes `name` and the position and size attributes. All of these ar
 | --- | --- | --- |
 | `<Text>` | Text at its position | `text` or `string`, `alignment` |
 | `<FormattedText>` | Text on a background, with an inset | `text` or `string`, `alignment` |
-| `<Button>` | A clickable button | `text` or `string`, `image` |
+| `<Button>` | A clickable button | `text` or `string`, `image`, `default`, `tone`. See [Buttons](#buttons). |
 | `<TextField>` | A one-line text entry | `text` or `string`, `placeholder` or `placeholderString`, `maximumLength`, `readOnly`, `secure`, `alignment` |
 | `<TextArea>` | A multi-line text entry | `text` or `string`, `placeholder` or `placeholderString`, `maximumLength`, `readOnly`, `follows`, `alignment` |
 | `<List>` | A scrollable list the host fills | `text` or `string`, shown as its first item, `selectable` |
@@ -359,6 +359,30 @@ Every control takes `name` and the position and size attributes. All of these ar
 - **`step`:** a positive number, no more than the range, only on a `<Slider>`. The thumb snaps to `minValue` plus
   whole steps, so the host only ever gets those values, such as whole percents. Without it, a slider takes any value
   in its range.
+
+### Buttons
+
+A `<Button>` shows its `text`, or its `image` scaled to it, and reports `pressed` when it's clicked. A button with
+text takes two more attributes:
+
+```xml
+<Button name="equals" x="174" y="256" width="46" height="40" text="=" default="true"/>
+<Button name="add" x="174" y="208" width="46" height="40" text="+" tone="alternate"/>
+```
+
+- **`default`:** `true` or `false`, which defaults to `false`. The button that answers, such as OK: the host draws
+  it apart, VentureOS in its accent, and Return presses it, reporting `pressed` as a click does, unless the control
+  with the keyboard uses Enter itself (a text field submits, and a text area breaks the line) or the button is
+  disabled or not showing. A window has one at most; a second refuses the document, as does `default` on a button
+  with an `image` or on any other element.
+- **`tone`:** `alternate`, the host's other neutral look for a button, which sets a group of buttons apart from the
+  rest by tone rather than color, such as a calculator's operators from its digits. VentureOS draws it darker on a
+  light look and lighter on a dark one. A value the reader doesn't know is ignored and listed, and the button takes
+  the standard look, so a later value reads as a plain button. `tone` on a button with an `image`, on any other
+  element, or with `default="true"` refuses the document.
+
+A reader without these ignores and lists them, as it does any attribute it doesn't know: the button looks like the
+rest and Return doesn't press it, which is plainer but still correct. Hudini doesn't read them.
 
 ### Sliders
 
@@ -921,7 +945,7 @@ Hudini reads a subset, the parts a raylib game needs: the root, `<Window>` and `
 visuals, every control but `<Shelf>` and `<Grid>`, the title bar's `<ToolbarItem>` and `<TitleField>`, tabs, and
 a sidebar of panes, in both of a pane's forms. It refuses menus, shelves, grids, and status items as unknown
 elements, and a sidebar with rows the host fills or controls of its own. It skips `subtitle`, toolbar items' `image`
-and `placement`, and a sidebar's `edge`. Its
+and `placement`, a sidebar's `edge`, and a button's `default` and `tone`. Its
 [UISCRIPT.md](https://github.com/tonytins/Hudini/blob/main/docs/UISCRIPT.md) says how a Swift host uses it, and how it
 reads `.uis` files into the same model.
 
@@ -939,6 +963,9 @@ declare, so VentureOS refuses it, as it refuses any such name.
 
 Newest first. Hudini kept the spec before 2026-11-20, and changes before the draft are in Hudini's history.
 
+- **2026-12-03:** `default` and `tone` on `<Button>`, from VentureOS: the button Return presses, drawn apart, and
+  `tone="alternate"`, a button's other neutral look. A window has one default at most. A reader from before ignores
+  both and lists them, giving plain buttons; `version` stays `1`.
 - **2026-11-25:** `<Tab>`, a set of controls and visuals that a toolbar item switches, as a sidebar switches panes,
   and `tab` on `<ToolbarItem>`, which names the item's tab. Tabs only nest, and a control with `tab` is refused.
   Hudini shows them first; VentureOS refuses them for now. A reader from before refuses `<Tab>` as an unknown

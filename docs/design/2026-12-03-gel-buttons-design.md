@@ -40,8 +40,9 @@ takes the gloss off the dock and toasts and floats the dock, after Tiger's, Big 
 - **`default="true"` on `<Button>`:** accent gel, and Return presses it. Alerts use the same path.
 - **`tone="alternate"` on `<Button>`:** the other neutral gel, for a group of buttons set apart from the rest, such as
   a calculator's operators.
-- **A checked text button** draws held-down gel with an accent ring, as a chosen image button is ringed, so an app can
-  mark a pending choice with `setChecked`.
+- **A checked text button** goes dark, a graphite gel with white text and no ring, so an app can mark a chosen option
+  or a pending choice with `setChecked`. (Revised by the owner while building 0.9.3xx: the first draft ringed it in
+  the accent.)
 - **Plainer glass:** the dock and toasts lose the gloss band, and the menu bar keeps it. The dock floats above the
   screen's bottom edge, with rounded corners and a hairline rim.
 - **Calculator follows the rule:** digits clear, operators alternate, `=` the default, and the operator waiting for
@@ -89,7 +90,7 @@ takes the gloss off the dock and toasts and floats the dock, after Tiger's, Big 
 |---|---|---|
 | | **Color only in the display,** as Cheetah to Lion | Calm, but every key looks the same. |
 | | **Accent on every operator,** as macOS 27, in the accent rather than orange | Clear groups, but five accent keys at rest, and the accent stops meaning "this answers". |
-| **Chosen** | **Tone for the groups, the accent for `=`, and the accent's ring on the pending operator,** by the owner's decision | One accent key at rest; the ring shows a state that macOS 27 only hints at. |
+| **Chosen** | **Tone for the groups, the accent for `=`, and the pending operator gone dark,** by the owner's decision | One accent key at rest; the dark key shows a state that macOS 27 only hints at. |
 
 ### The dock's shape
 
@@ -129,7 +130,9 @@ a long label shortens sooner than on a square button; `Fit` gets the narrower wi
 
 In every row, a held button's body is 15% darker, and one under the pointer 8% lighter, as the answering button's are
 today. A disabled button is flat, its body faded toward the window's surface, with `disabledText`. A checked text
-button draws as held, with a two-pixel accent ring inside its outline.
+button is `ButtonGelChecked` with white text and its usual edge: graphite, about `#6E6E74`, on the light palette, and
+darker than a held button on the dark one, so white reads at 4.5 to 1 on both. A checked button darkens again while
+it's pressed, and doesn't lighten under the pointer.
 
 The palette gains two colors in light and dark, `ButtonGel` and `ButtonGelAlternate`, and the outline darker than
 each. In the light palette, clear gel is near white and alternate a mid gray; in the dark palette, clear gel is a dark
@@ -179,8 +182,8 @@ place it's kept, and alerts answer Return.
 In `projects/Calculator.rproj`:
 
 - `C`, `±`, `%`, `÷`, `×`, `−`, and `+` take `tone="alternate"`, and `=` takes `default="true"`, so Return answers.
-- `operator()` checks its key with `setChecked`, and a digit, `=`, or `C` unchecks it. The ring is the only accent
-  besides `=`.
+- `operator()` checks its key with `setChecked`, and a digit, `=`, or `C` unchecks it. The checked key goes dark;
+  `=` stays the only accent.
 - Its tests check that the pending operator is checked (`app:checked`), and unchecked after the next digit, `=`,
   and `C`.
 
@@ -190,7 +193,7 @@ It reaches `rootfs/` when the owner builds it there with `airo build --replace`.
 
 - **Foundations:** the rule, tone shows groups and color shows state and the one control that answers, with
   Calculator as its example.
-- **Materials ▸ Gel:** the new shape, every text button, the alternate tone, the checked ring, and the default
+- **Materials ▸ Gel:** the new shape, every text button, the alternate tone, the checked button, and the default
   button.
 - **Materials ▸ Glass:** the band only on the menu bar.
 - **The dock:** floating, rounded, with a rim.
@@ -201,7 +204,7 @@ It reaches `rootfs/` when the owner builds it there with `airo build --replace`.
 | What | Where |
 |---|---|
 | The new gel | `DesktopTheme.FillGel` and `Gel`, with `GelTests` |
-| Gel buttons, tone, the checked ring | `UIView.DrawButton` |
+| Gel buttons, tone, the checked button | `UIView.DrawButton` |
 | Return for the default button | `UIView`'s key handling, with tests |
 | The button colors | `DesktopPalette`, `DesktopTheme`, `ShippedContrastTests` |
 | `default` and `tone` | `UIScript.cs`, `UIScriptSchema`, [the spec](../uiscript/README.md), and the reader's tests |
@@ -231,8 +234,9 @@ Nothing in the kernel changes, and nothing is architecture-specific.
 - `tone` refuses the document alongside `default="true"`, rather than one winning silently.
 - A style's `backgroundColor` makes gel of that color, rather than a flat fill, so styled buttons share the material.
   It wins over `tone` and the default's accent, as a style wins today, and the default still answers Return.
-- A checked text button is ringed in the accent, rather than filled with it, so a pending operator and `=` never look
-  alike.
+- A checked text button goes dark with white text, rather than taking the accent, so a pending operator and `=` never
+  look alike. The owner chose dark over the first draft's accent ring; in the light palette, white on a button only
+  15% darker read at 1.7 to 1, so the checked gel is its own darker color.
 - Return doesn't flash the button it presses.
 
 ## Left to whoever builds it

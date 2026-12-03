@@ -239,6 +239,8 @@ public static class UIScriptSchema
         [
             .. Control,
             new("image", UIAttributeGroup.Appearance, UIAttributeKind.Reference, RefersTo: "Image"),
+            new("default", UIAttributeGroup.Behaviour, UIAttributeKind.Boolean),
+            new("tone", UIAttributeGroup.Appearance, UIAttributeKind.Choice, Choices: ["alternate"]),
         ],
         ["TextField"] = [.. Control, .. TextEntry, new("secure", UIAttributeGroup.Behaviour, UIAttributeKind.Boolean)],
         ["TextArea"] = [.. Control, .. TextEntry, new("follows", UIAttributeGroup.Behaviour, UIAttributeKind.Boolean)],

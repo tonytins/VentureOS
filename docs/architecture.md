@@ -1896,10 +1896,14 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   label covers are the plain color; a shape too short for both has none.
   Every text button is a pill (`FillGelPill`): an edge, then gel set in by
   it, of the palette's clear `ButtonGel`, a style's `backgroundColor`, or,
-  on an alert's answering button (`UIView.DefaultButton`), the accent with
-  the highlighted text. Held, it's 15% darker; under the pointer, 8%
-  lighter; disabled, flat and halfway to the window's surface; checked, held
-  with a two-pixel accent ring. A slider's or progress bar's filled rail and
+  on the default button (`UIView.DefaultButton`, from `default="true"`,
+  which alerts use too), the accent with the highlighted text;
+  `tone="alternate"` takes `ButtonGelAlternate`. Held, it's 15% darker;
+  under the pointer, 8% lighter; disabled, flat and halfway to the window's
+  surface; checked, `ButtonGelChecked` with white text, dark enough for it
+  in both palettes. Return presses the default button, as a click would,
+  unless a focused text field or text area takes Enter, or the button is
+  disabled or not showing. A slider's or progress bar's filled rail and
   the traffic lights are gel. Highlights that follow the pointer, in menus
   and the bar, stay flat.
 - **Grids** (`<Grid>` and `<Item>`, `UIView.Grid.cs`, `UIGridState`).
@@ -2029,6 +2033,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.3xx (§9): `default` and `tone` on `<Button>`; Return presses the default button, alerts' included; a checked text button goes dark with white text, without a ring. |
 | 2026-12-03 | minor | 0.9.3xx (§9): gel takes a highlight of its own shape and a saturating glow; text buttons are clear gel pills, styled ones gel of their color, and a checked one ringed in the accent. |
 | 2026-12-03 | patch | Desktop (§9): the Airo and Venture wallpapers ship beside Charger and Earthset. |
 | 2026-12-03 | patch | Storage (§5): built-in files are generated as one string per file, two bytes to a character, unpacked at boot, so the kernel builds in seconds. |

@@ -470,8 +470,8 @@ through, lit from above and glowing from below
   button: a highlight of its own shape and a glow that brightens toward the
   bottom, keeping a label's contrast.
 - [x] Text buttons as clear gel pills; styled buttons as gel of their
-  color; a checked text button held down with an accent ring.
-- [ ] `default="true"` and `tone="alternate"` on `<Button>`, in the
+  color; a checked text button dark, with white text.
+- [x] `default="true"` and `tone="alternate"` on `<Button>`, in the
   UIScript spec, the reader, and the schema; Return presses the default
   button, alerts' included.
 - [ ] The gloss band only on the menu bar; the dock floats, rounded, with a
@@ -529,6 +529,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.3xx: `default` and `tone` on `<Button>`, and Return for the default button; a checked button goes dark with white text, by my decision, in place of the accent ring. |
 | 2026-12-03 | minor | 0.9.3xx, gel buttons and plainer glass, begins: one gel, with a highlight of its own shape, and text buttons as clear gel pills; a boot showed them in light and dark. |
 | 2026-12-03 | minor | 0.9.3xx, gel buttons and plainer glass, is added by my decision, from its approved design: clear gel pills for every text button, `default` and `tone` on `<Button>`, the rule that tone shows groups and color shows state and the answer, worked out on Calculator, and a floating dock with the gloss band left to the menu bar. |
 | 2026-12-03 | patch | 0.9.2xx: Settings, built from its project, ships the menu bar's choice and Reduce Transparency. |

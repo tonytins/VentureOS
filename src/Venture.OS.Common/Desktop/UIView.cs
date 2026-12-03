@@ -171,6 +171,7 @@ public sealed partial class UIView
         this.script = script;
         this.drawRegion = drawRegion;
         WindowSize = script.Window.Size;
+        DefaultButton = script.Controls.FirstOrDefault(control => control.IsDefault)?.Name;
 
         foreach (var control in script.Controls)
         {
@@ -295,8 +296,8 @@ public sealed partial class UIView
     public string? Subtitle { get; set; }
 
     /// <summary>
-    /// The button that answers, such as an alert's OK, drawn in the accent's gel with the highlighted text; or
-    /// <see langword="null"/> for none. UIScript has no way to name one yet, so only the system sets it.
+    /// The button that answers, such as an alert's OK, drawn in the accent's gel with the highlighted text, which
+    /// Return presses; or <see langword="null"/> for none. It starts as the document's <c>default="true"</c> button.
     /// </summary>
     public string? DefaultButton { get; set; }
 
@@ -758,9 +759,11 @@ public sealed partial class UIView
         if (input.Scroll != 0 && Hit(x, y) is { } scrolled)
             ScrollOver(scrolled, input.Scroll);
 
-        if (focused is not null)
+        foreach (var key in input.Keys)
         {
-            foreach (var key in input.Keys)
+            if (key is { Key: DesktopKey.Enter, Control: false, Alt: false } && PressDefault(events))
+                continue;
+            if (focused is not null)
                 Type(focused, key, events);
         }
 
@@ -942,6 +945,22 @@ public sealed partial class UIView
                 shelfPress = (hit.Name, icon);
                 break;
         }
+    }
+
+    /// <summary>
+    /// Presses the default button for Return, as a click would, unless the focused control uses Enter itself, as a
+    /// text field submits and a text area breaks the line, or the button is disabled or not showing.
+    /// </summary>
+    /// <returns>Whether Return pressed it.</returns>
+    private bool PressDefault(List<UIEvent> events)
+    {
+        if (focused is { } field && script.Control(field)?.Type is UIControlType.TextField or UIControlType.TextArea)
+            return false;
+        if (DefaultButton is not { } name || Find(name) is not { Disabled: false } state || !Showing(state))
+            return false;
+
+        events.Add(new UIEvent(UIEventKind.Pressed, name));
+        return true;
     }
 
     private void Release(UIControl button, List<UIEvent> events)
@@ -1435,7 +1454,16 @@ public sealed partial class UIView
         // A pill of gel: clear, its style's background, or the accent on the button that answers. Darker while held
         // and a touch lighter under the pointer; disabled, flat and faded toward the window.
         var answers = control.Name == DefaultButton && style?.BackgroundColor is null && !state.Disabled;
-        var body = style?.BackgroundColor ?? (answers ? DesktopTheme.Accent : DesktopTheme.ButtonGel);
+        var body = style?.BackgroundColor
+            ?? (answers ? DesktopTheme.Accent
+                : control.Tone == UIButtonTone.Alternate ? DesktopTheme.ButtonGelAlternate
+                : DesktopTheme.ButtonGel);
+
+        // A checked button, such as a chosen option or a pending operator, goes dark with white text: the darkness
+        // says it's checked, so it needs no ring, and it never looks like the accent's answering button.
+        var isChecked = state.Selected && !answers && style?.BackgroundColor is null;
+        if (isChecked)
+            body = DesktopTheme.ButtonGelChecked;
         var edge = style?.BorderColor
             ?? (answers ? DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(0, 0, 0), 0.25f) : DesktopTheme.Border);
         if (state.Disabled)
@@ -1447,18 +1475,15 @@ public sealed partial class UIView
         }
         else
         {
-            body = held ? DesktopTheme.Blend(body, new UIColor(0, 0, 0), 0.15f)
+            body = pressing || (held && !isChecked) ? DesktopTheme.Blend(body, new UIColor(0, 0, 0), 0.15f)
                 : hovered ? DesktopTheme.Blend(body, new UIColor(255, 255, 255), 0.08f)
                 : body;
-
-            // A checked button, such as a pending choice, is held down and ringed in the accent, as a chosen image
-            // button is; a ring, not a fill, so it never looks like the button that answers.
-            var (ringColor, ring) = state.Selected ? (DesktopTheme.Accent, 2) : (edge, 1);
-            DesktopTheme.FillGelPill(painter, x, y, width, height, body, ringColor, ring, size);
+            DesktopTheme.FillGelPill(painter, x, y, width, height, body, edge, 1, size);
         }
 
         var color = state.Disabled ? style?.DisabledTextColor ?? DesktopTheme.DisabledText
             : answers ? DesktopTheme.HighlightedText
+            : isChecked ? DesktopTheme.ButtonCheckedText
             : held ? style?.SelectedTextColor ?? TextColor(control)
             : hovered ? style?.HighlightedTextColor ?? TextColor(control)
             : TextColor(control);

@@ -190,16 +190,27 @@ public sealed class GelTests : IDisposable
     }
 
     [Fact]
-    public void ACheckedButtonIsHeldDownAndRingedInTheAccent()
+    public void ACheckedButtonGoesDarkWithWhiteTextAndNoRing()
     {
         var (view, _) = Button("");
         RecordingPainter painter;
         view.SetSelected(true, "button");
         painter = Redraw(view);
 
-        Assert.Equal(DesktopTheme.Accent, Color(painter.At(50, 10)));
-        Assert.Equal(DesktopTheme.Accent, Color(painter.At(50, 11)));
-        Assert.Equal(DesktopTheme.Blend(DesktopTheme.ButtonGel, new UIColor(0, 0, 0), 0.15f), Color(painter.At(50, 22)));
+        Assert.Equal(DesktopTheme.ButtonGelChecked, Color(painter.At(50, 22)));
+        Assert.Equal(DesktopTheme.Border, Color(painter.At(50, 10)));
+        Assert.Contains(painter.Texts, text => text.Text == "Go" && text.Color == DesktopTheme.ButtonCheckedText);
+    }
+
+    /// <summary>A checked button's white label reads on its dark gel, in every palette.</summary>
+    [Theory]
+    [MemberData(nameof(Palettes))]
+    public void WhiteReadsOnACheckedButton(bool dark, string accent)
+    {
+        var palette = DesktopPalette.Create(DesktopPalette.Swatches.First(swatch => swatch.ToString() == accent), dark);
+        var white = Glass.Luminance(DesktopTheme.ButtonCheckedText);
+        foreach (var shade in new[] { palette.ButtonGelChecked, DesktopTheme.Blend(palette.ButtonGelChecked, new UIColor(0, 0, 0), 0.15f) })
+            Assert.True(Glass.Contrast(white, Glass.Luminance(shade)) >= 4.5f, DesktopPalette.Format(shade));
     }
 
     [Fact]

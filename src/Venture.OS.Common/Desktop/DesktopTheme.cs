@@ -92,6 +92,12 @@ public static class DesktopTheme
     /// <inheritdoc cref="DesktopPalette.ButtonGelAlternate"/>
     public static UIColor ButtonGelAlternate => Palette.ButtonGelAlternate;
 
+    /// <inheritdoc cref="DesktopPalette.ButtonGelChecked"/>
+    public static UIColor ButtonGelChecked => Palette.ButtonGelChecked;
+
+    /// <summary>A checked text button's label, white on <see cref="ButtonGelChecked"/> in both palettes.</summary>
+    public static UIColor ButtonCheckedText { get; } = new(255, 255, 255);
+
     /// <summary>The red outline where an image couldn't be drawn, as Hudini draws it.</summary>
     public static UIColor MissingImage => Palette.MissingImage;
 

@@ -148,6 +148,12 @@ public sealed record DesktopPalette
     /// </summary>
     public UIColor ButtonGelAlternate { get; private init; }
 
+    /// <summary>
+    /// A checked text button's gel, dark enough in both palettes for white text to read at 4.5 to 1, so being
+    /// checked shows by the button going dark rather than by a ring.
+    /// </summary>
+    public UIColor ButtonGelChecked { get; private init; }
+
     /// <summary>The top of the desktop's sky.</summary>
     public UIColor SkyTop { get; private init; }
 
@@ -224,6 +230,7 @@ public sealed record DesktopPalette
                 KnobEdge = new UIColor(0, 0, 0, 90),
                 ButtonGel = new UIColor(68, 68, 72),
                 ButtonGelAlternate = new UIColor(98, 98, 104),
+                ButtonGelChecked = new UIColor(44, 44, 48),
                 NotificationEdge = new UIColor(255, 255, 255, 90),
                 DockLabel = new UIColor(0, 0, 0, 170),
                 SkyTop = Tint(0.85f, 0.18f),
@@ -267,6 +274,7 @@ public sealed record DesktopPalette
                 // Grey enough under a white window for the highlight and glow to show, as Aqua's clear gel was.
                 ButtonGel = new UIColor(232, 232, 236),
                 ButtonGelAlternate = new UIColor(204, 204, 210),
+                ButtonGelChecked = new UIColor(110, 110, 116),
                 NotificationEdge = new UIColor(255, 255, 255, 150),
                 DockLabel = new UIColor(0, 0, 0, 150),
                 SkyTop = Tint(0.893f, 0.549f),

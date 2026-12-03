@@ -104,6 +104,19 @@ public enum UIEdge
     Right,
 }
 
+/// <summary>
+/// Which of the host's neutral looks a text button takes, so a group of buttons can be set apart from the rest by
+/// tone rather than color, as a calculator's operators are from its digits.
+/// </summary>
+public enum UIButtonTone
+{
+    /// <summary>The host's ordinary button.</summary>
+    Standard,
+
+    /// <summary><c>alternate</c>: the host's other neutral, darker on a light look and lighter on a dark one.</summary>
+    Alternate,
+}
+
 /// <summary>How text sits in its control.</summary>
 public enum UITextAlignment
 {
@@ -298,7 +311,9 @@ public sealed record UIControl(
     bool Follows = false,
     string? Pane = null,
     bool InSidebar = false,
-    UIGridLayout? Grid = null);
+    UIGridLayout? Grid = null,
+    bool IsDefault = false,
+    UIButtonTone Tone = UIButtonTone.Standard);
 
 /// <summary>
 /// Which of the desktop's standard menus a document's menu adds to, so a host can merge it rather than show two
@@ -774,6 +789,10 @@ public sealed class UIScript
 
                     // A control in a pane is in it; one written flat names its pane, which mustn't also hold controls.
                     var control = ReadControl(type, reader, element.Line);
+
+                    // A tone this reader doesn't know is a newer document's; the button still works in the standard tone.
+                    if (element["tone"] is { } tone && ParseTone(tone) is null)
+                        ignored.Add(new UIIgnoredAttribute(element.Name, "tone", element.Line));
                     if (inPane is not null)
                     {
                         if (control.Pane is not null)
@@ -998,7 +1017,9 @@ public sealed class UIScript
             Step: reader.Number("step"),
             Follows: reader.Boolean("follows") ?? false,
             Pane: reader.String("pane"),
-            Grid: type == UIControlType.Grid ? ReadGrid(reader, name, line) : null);
+            Grid: type == UIControlType.Grid ? ReadGrid(reader, name, line) : null,
+            IsDefault: reader.Boolean("default") ?? false,
+            Tone: reader.String("tone") is { } tone ? ParseTone(tone) ?? UIButtonTone.Standard : UIButtonTone.Standard);
     }
 
     /// <summary>
@@ -1201,6 +1222,10 @@ public sealed class UIScript
 
         foreach (var control in Controls)
             ValidateControl(control);
+
+        // Return presses the default button, so a window has one at most.
+        if (Controls.Where(control => control.IsDefault).Skip(1).FirstOrDefault() is { } second)
+            throw new UIScriptException($"\"{second.Name}\" is a second default button; a window has one at most.", second.Line);
     }
 
     private void ValidateControl(UIControl control)
@@ -1224,6 +1249,12 @@ public sealed class UIScript
             throw OnlyFor(name, "selectable", "a List", line);
         if (control.Follows && type != UIControlType.TextArea)
             throw OnlyFor(name, "follows", "a TextArea", line);
+        if (control.IsDefault && (type != UIControlType.Button || control.Image is not null))
+            throw OnlyFor(name, "default", "a Button with text", line);
+        if (control.Tone != UIButtonTone.Standard && (type != UIControlType.Button || control.Image is not null))
+            throw OnlyFor(name, "tone", "a Button with text", line);
+        if (control.IsDefault && control.Tone != UIButtonTone.Standard)
+            throw new UIScriptException($"\"{name}\" can't have a tone and be the default; the default button has the host's own look.", line);
 
         if (control.ValueRange is not null && type is not (UIControlType.ProgressBar or UIControlType.Slider))
             throw RangeProblem(name, line);
@@ -1353,6 +1384,12 @@ public sealed class UIScript
         "edit" => UIMenuRole.Edit,
         "view" => UIMenuRole.View,
         "help" => UIMenuRole.Help,
+        _ => null,
+    };
+
+    private static UIButtonTone? ParseTone(string value) => value switch
+    {
+        "alternate" => UIButtonTone.Alternate,
         _ => null,
     };
 

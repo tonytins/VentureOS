@@ -28,10 +28,9 @@ public static class DesktopAlert
 
         // The button's text is set on the view, like the message, so nothing in it is read as markup.
         var (view, buttonY) = Layout(message, buttonY => $"""
-              <Button name="ok" x="{Width - Margin - 74}" y="{buttonY}" width="74" height="24"/>
+              <Button name="ok" x="{Width - Margin - 74}" y="{buttonY}" width="74" height="24" default="true"/>
             """);
         view.SetText("ok", ok);
-        view.DefaultButton = "ok";
         return new DesktopWindow(title, view)
         {
             App = app,
@@ -63,11 +62,10 @@ public static class DesktopAlert
         // The buttons' text is set on the view, like the message, so nothing in it is read as markup.
         var (view, _) = Layout(message, buttonY => $"""
               <Button name="no" x="{Width - Margin - 74 - 8 - 74}" y="{buttonY}" width="74" height="24"/>
-              <Button name="yes" x="{Width - Margin - 74}" y="{buttonY}" width="74" height="24"/>
+              <Button name="yes" x="{Width - Margin - 74}" y="{buttonY}" width="74" height="24" default="true"/>
             """);
         view.SetText("yes", yes);
         view.SetText("no", no);
-        view.DefaultButton = "yes";
         return new DesktopWindow(title, view, closable: false)
         {
             EventHandler = (window, uiEvent) =>

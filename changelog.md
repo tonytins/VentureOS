@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.301
+
+- Return presses a window's default button, as it now does an alert's OK or Trust, unless you're typing in a text field or text area.
+- Apps can name their default button with `default="true"`, drawn in the accent, and set a group of buttons apart with `tone="alternate"`, a darker grey in the light look and a lighter one in the dark.
+- A checked button, such as a chosen option in Settings, goes dark with white text, in place of the accent ring.
+
 ## 0.9.300
 
 - Buttons are gel: rounded pills, lit by a highlight across the top and glowing toward the bottom, clear in the light look and graphite in the dark, as Aqua's were. An alert's answering button stays the accent, and a button with its own color is gel in that color. A checked button is held down and ringed in the accent.
