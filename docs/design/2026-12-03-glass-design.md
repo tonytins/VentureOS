@@ -3,7 +3,8 @@
 **Status:** built, in 0.9, Hikari: 0.9.1xx, glass, and 0.9.2xx, gel and Settings. Settings ships the menu bar's
 choice and Reduce Transparency. Gel keeps its middle plain, which this design didn't
 say. [The design language's Materials](../design-language/system.md#materials) and [the architecture](../architecture.md)
-say how glass works now. **Date:** 2026-12-03.
+say how glass works now. [Gel buttons](./2026-12-03-gel-buttons-design.md), approved for 0.9.3xx, takes the
+gloss band off the dock and toasts and brings gel to every text button. **Date:** 2026-12-03.
 
 VentureOS's look starts from GNOME's colors and Mac OS X's structure, with Tiger's gloss on the menu bar, the window
 buttons, and a slider's rail. This design takes the look further, toward the place where Aqua and Liquid Glass meet:
@@ -17,9 +18,9 @@ for it, by the owner's decision.
   the top, and let light gather at the bottom, as through a drop of water. Liquid Glass lights its edges and lets the
   content behind tint and bend through it. Both treat an interface as a material that light passes through. The
   design language already has the first half in its gloss rule; this finishes it.
-- **The menu bar is a flat gradient over a wallpaper it hides.** On macOS, the owner's own menu bar picks up the
-  wallpaper's color through a dark, frosted bar, with a faint band over its top half and a bright line along its
-  bottom edge. VentureOS's is opaque.
+- **The menu bar is a flat gradient over a wallpaper it hides.** On the owner's Mac, a third-party menu bar app,
+  not macOS itself, picks up the wallpaper's color through a dark, frosted bar, with a faint band over its top half
+  and a bright line along its bottom edge. VentureOS's is opaque.
 - **The dock's shelf is translucent but not frosted,** so busy wallpapers show through sharply behind its icons,
   and the light palette's toasts are opaque white, because their secondary text only just reads on white.
 - [Cutefish](https://github.com/cutefishos), an open-source Linux desktop after the same ideas, shows a
@@ -118,7 +119,7 @@ Glass, drawn the same way for each surface:
 2. **The tint:** the palette's glass color laid over it, darker on dark and lighter on light. Its strength is the
    larger of the palette's and the least that brings the text to the contrast promised over this backdrop.
 3. **Tiger's gloss,** as the menu bar has today: a bright band over the top half, and a sheen along the top edge.
-4. **The edge:** a bright line along the bottom, as on the owner's Mac, where the menu bar meets the screen.
+4. **The edge:** a bright line along the bottom, as on the owner's Mac's third-party bar, where the menu bar meets the screen.
 5. **The text,** dark or light, whichever reads on the tinted backdrop's measured lightness, on the menu bar, which
    measures its strip once per background. The dock's label sits on a dark plate today and keeps it. Toasts, the
    history, and status items' panels, which share a card's body, keep the palette's text and thicken their tint

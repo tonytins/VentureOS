@@ -46,7 +46,7 @@ stage to the next, and add a line to the revision history.
 | 0.6 | Izumo | released 2026-11-18, `v0.6.505`; [notes](./releases/0.6.md) | Roundhouse, VentureOS's IDE: a live preview, a round-trip writer, an interface designer, Run in a simulated desktop, and bundle editing |
 | 0.7 | Seto | released 2026-11-24, `v0.7.712`; [notes](./releases/0.7.md) | vdb, for sending apps to a running VentureOS; apps as supervised processes; the dock and the menu bar as apps; refinements; the CST specification; Roundhouse projects; nesting |
 | 0.8 | Hokutosei | in development | Making apps: airo and app tests, richer interfaces, scroll bars and grids, loose threads and toasts, and status items |
-| 0.9 | Hikari | in development | Glass: a frosted dock and toasts, a translucent menu bar to choose, gel where the accent marks, and Reduce Transparency |
+| 0.9 | Hikari | in development | Glass: a frosted dock and toasts, a translucent menu bar to choose, gel where the accent marks, and Reduce Transparency; gel buttons and a floating dock |
 
 ## 0.4, Pere Marquette
 
@@ -463,6 +463,24 @@ through, lit from above and glowing from below
   a Reduce Transparency switch, shipped in Settings.
 - [x] The design language's Depth, Materials, and principles rewritten.
 
+**0.9.3xx, gel buttons and plainer glass**
+([its design](./design/2026-12-03-gel-buttons-design.md))
+
+- [ ] One gel for buttons, rails, the traffic lights, and the answering
+  button: a highlight of its own shape and a glow that brightens toward the
+  bottom, keeping a label's contrast.
+- [ ] Text buttons as clear gel pills; styled buttons as gel of their
+  color; a checked text button held down with an accent ring.
+- [ ] `default="true"` and `tone="alternate"` on `<Button>`, in the
+  UIScript spec, the reader, and the schema; Return presses the default
+  button, alerts' included.
+- [ ] The gloss band only on the menu bar; the dock floats, rounded, with a
+  hairline rim.
+- [ ] The design language: tone shows groups, and color shows state and the
+  one control that answers; Materials, the dock, and Corners updated.
+- [ ] Calculator's project: alternate operators, `=` as the default, and
+  the pending operator checked, with its tests.
+
 ## Ideas
 
 Worth doing someday, in no order, and not yet given a release.
@@ -511,6 +529,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9.3xx, gel buttons and plainer glass, is added by my decision, from its approved design: clear gel pills for every text button, `default` and `tone` on `<Button>`, the rule that tone shows groups and color shows state and the answer, worked out on Calculator, and a floating dock with the gloss band left to the menu bar. |
 | 2026-12-03 | patch | 0.9.2xx: Settings, built from its project, ships the menu bar's choice and Reduce Transparency. |
 | 2026-12-03 | minor | 0.9.2xx is complete: the design language's Depth, Materials, and principles take in glass and gel. Shipping Settings' new choices, by building its project into `rootfs/`, and whether `appearance.xml` ships translucent, are mine to decide. |
 | 2026-12-03 | patch | 0.9.2xx: Settings' project chooses the menu bar and Reduce Transparency; it ships when built into `rootfs/`. |
