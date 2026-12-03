@@ -995,8 +995,8 @@ interface and Fira Code for monospace, loaded from `/mnt/system/fonts`.
   a side and 8 megapixels) before Cosmos's `Graphics.Png` decodes it, and
   says on serial why a picture couldn't be read. The session keeps each
   picture at the size it's drawn, read and scaled once, including those that
-  failed. The wallpapers, Earthset (NASA's, from Artemis II, public domain)
-  and Charger (the owner's photo, CC0),
+  failed. The wallpapers, Charger and Earthset (credited in
+  [Credits](../Credits.md)),
   ship pre-scaled to 1024x768, so they aren't scaled at boot. `IPainter.DrawImage` blends by opacity; `CanvasPainter`
   copies an opaque picture and blends any other into the canvas's buffer.
   An app's icon is a `DesktopIcon`: pixels in exactly `#00FF01` are made
@@ -2008,6 +2008,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | Desktop (§9): the wallpapers' credits move to `Credits.md`. |
 | 2026-12-03 | patch | 0.9.1xx is complete (§9): `GlassContrastTests` hold glass's text to 4.5 to 1, and secondary text to 3, pixel by pixel over each shipped wallpaper and hard backdrops, read by a test-only PNG reader (`PngPixels`). |
 | 2026-12-03 | patch | 0.9.1xx (§9): the translucent menu bar, frosting the wallpaper behind it, with its text and glass from the palette or its opposite, whichever reads with less tint. |
 | 2026-12-03 | patch | 0.9.1xx (§9): the dock, toasts, the history, and status panels are glass, frosting what's behind them, with the blur kept until it changes; Reduce Transparency draws them opaque. |

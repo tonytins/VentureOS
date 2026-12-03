@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.105
+
+- The credits for the fonts and wallpapers have moved from the README to [Credits](Credits.md).
+
 ## 0.9.103
 
 - The menu bar can be glass: `appearance --menubar translucent`, or `menubar = "translucent"` through `venture.setAppearance`, shows the wallpaper through it, blurred. Its text turns dark or light to read on what's behind, so over a dark wallpaper even the light look's bar is dark glass with white text. Reduce Transparency, or `--menubar classic`, keeps the opaque bar.

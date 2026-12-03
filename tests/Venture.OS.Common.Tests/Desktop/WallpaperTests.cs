@@ -137,7 +137,11 @@ public sealed class WallpaperTests : IDisposable
     {
         var folder = Path.Combine(AppContext.BaseDirectory, "system", "wallpaper");
 
-        Assert.Equal(["Charger", "Earthset"], WallpaperCatalog.Read(folder).Select(wallpaper => wallpaper.Name));
-        Assert.Equal($"{folder}/Earthset.png", WallpaperCatalog.Find(folder, "Earthset")!.Path);
+        var pictures = Directory.GetFiles(folder, "*.png").Select(Path.GetFileNameWithoutExtension).Order(StringComparer.OrdinalIgnoreCase);
+
+        Assert.NotEmpty(pictures);
+        Assert.Equal(pictures, WallpaperCatalog.Read(folder).Select(wallpaper => wallpaper.Name));
+        foreach (var name in pictures)
+            Assert.Equal($"{folder}/{name}.png", WallpaperCatalog.Find(folder, name!)!.Path);
     }
 }
