@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.300
+
+- Buttons are gel: rounded pills, lit by a highlight across the top and glowing toward the bottom, clear in the light look and graphite in the dark, as Aqua's were. An alert's answering button stays the accent, and a button with its own color is gel in that color. A checked button is held down and ringed in the accent.
+- Gel everywhere, sliders' and progress bars' rails and the traffic lights included, has the new highlight.
+
 ## 0.9.205
 
 - Two new wallpapers, Airo and Venture: Amtrak's first Airo trainset near Alta, California, by George Luchs, and Caltrans' Venture cab car 9303 at Sacramento, by Nate Rider, both under CC0. About VentureOS and [Credits](Credits.md) credit them.

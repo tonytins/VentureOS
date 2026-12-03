@@ -61,8 +61,8 @@ the code wins and this page is out of date.
   so in their `Info.xml`. The dock, toasts, and status panels are glass,
   showing what's behind them blurred, and the menu bar can be too, chosen
   in Settings ▸ Appearance; Reduce Transparency, chosen there too, makes
-  them opaque. An alert's answering button, filled rails, and the traffic
-  lights are gel.
+  them opaque. Text buttons are pills of clear gel, an alert's answering
+  button the accent's; filled rails and the traffic lights are gel too.
 - **Not built yet:** keeping files across reboots,
   and published ISOs, which are ideas without a release. See the
   [roadmap](./ROADMAP.md); verified status is in the
@@ -1887,14 +1887,21 @@ running, since its interpreter would vanish under it (`LuaOwner.IsRunning`).
   without `menubar`, or with a style this VentureOS doesn't know, keeps the
   classic bar; `reduceTransparency` that isn't `true` or `false` refuses
   the file, as a wrong `corners` does.
-- **Gel** (`DesktopTheme.FillGel` and `Gel`). Built in 0.9.2xx: the
-  accent, or any color, with a gloss over the top 30% that eases out and a
-  glow over the bottom 30% that eases in, the rows between left the plain
-  color, so a label over them reads as it does flat. An alert's answering
-  button (`UIView.DefaultButton`, which only `DesktopAlert` sets, since
-  UIScript can't name one) is the accent's gel with the highlighted text;
-  a slider's or progress bar's filled rail and the traffic lights are gel.
-  Highlights that follow the pointer, in menus and the bar, stay flat.
+- **Gel** (`DesktopTheme.FillGel`, `Gel`, and `GelShine`). Built in
+  0.9.2xx, reshaped in 0.9.3xx: any color as a body that brightens and
+  saturates over its bottom 30%, under a highlight of its own rounded shape,
+  set in from the body's sides and top, fading from 75% white to an edge at
+  15%, reaching 45% of the height. Given a label's size, the highlight ends
+  three rows below the label's line top, above its capitals, so the rows a
+  label covers are the plain color; a shape too short for both has none.
+  Every text button is a pill (`FillGelPill`): an edge, then gel set in by
+  it, of the palette's clear `ButtonGel`, a style's `backgroundColor`, or,
+  on an alert's answering button (`UIView.DefaultButton`), the accent with
+  the highlighted text. Held, it's 15% darker; under the pointer, 8%
+  lighter; disabled, flat and halfway to the window's surface; checked, held
+  with a two-pixel accent ring. A slider's or progress bar's filled rail and
+  the traffic lights are gel. Highlights that follow the pointer, in menus
+  and the bar, stay flat.
 - **Grids** (`<Grid>` and `<Item>`, `UIView.Grid.cs`, `UIGridState`).
   Items of one size, a picture scaled to its cell and kept, a color as a
   circle, or a plain tile with its title, in as many columns as fit,
@@ -2022,6 +2029,7 @@ in the clear (2026-11-11).
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9.3xx (§9): gel takes a highlight of its own shape and a saturating glow; text buttons are clear gel pills, styled ones gel of their color, and a checked one ringed in the accent. |
 | 2026-12-03 | patch | Desktop (§9): the Airo and Venture wallpapers ship beside Charger and Earthset. |
 | 2026-12-03 | patch | Storage (§5): built-in files are generated as one string per file, two bytes to a character, unpacked at boot, so the kernel builds in seconds. |
 | 2026-12-03 | patch | 0.9.2xx (§9): Settings ships the menu bar's choice and Reduce Transparency. |

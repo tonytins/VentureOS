@@ -1426,42 +1426,48 @@ public sealed partial class UIView
             return;
         }
 
-        var held = state.Selected || (armed == control.Name && place.Contains(pointer.X, pointer.Y));
+        var pressing = armed == control.Name && place.Contains(pointer.X, pointer.Y);
+        var held = state.Selected || pressing;
         var hovered = !held && !state.Disabled && hover is { } at && place.Contains(at.X, at.Y);
         var style = Style(control);
+        var size = TextSize(control);
 
+        // A pill of gel: clear, its style's background, or the accent on the button that answers. Darker while held
+        // and a touch lighter under the pointer; disabled, flat and faded toward the window.
         var answers = control.Name == DefaultButton && style?.BackgroundColor is null && !state.Disabled;
-        if (answers)
+        var body = style?.BackgroundColor ?? (answers ? DesktopTheme.Accent : DesktopTheme.ButtonGel);
+        var edge = style?.BorderColor
+            ?? (answers ? DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(0, 0, 0), 0.25f) : DesktopTheme.Border);
+        if (state.Disabled)
         {
-            // Darker while held and a touch lighter under the pointer, as the plain button changes.
-            var accent = held ? DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(0, 0, 0), 0.15f)
-                : hovered ? DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(255, 255, 255), 0.08f)
-                : DesktopTheme.Accent;
-            DesktopTheme.FillGel(painter, x, y, width, height, 0, accent);
-            DesktopTheme.Outline(painter, x, y, width, height, DesktopTheme.Blend(DesktopTheme.Accent, new UIColor(0, 0, 0), 0.25f));
-            var label = Fit(painter, state.Text, TextSize(control), width - (2 * Inset));
-            painter.DrawText(label, x + ((width - painter.MeasureText(label, TextSize(control))) / 2),
-                y + ((height - LineHeight(TextSize(control))) / 2), DesktopTheme.HighlightedText, TextSize(control));
-            return;
+            var faded = DesktopTheme.Blend(body, DesktopTheme.Panel, 0.5f);
+            var radius = Math.Min(width, height) / 2;
+            DesktopTheme.FillRoundedGradient(painter, x, y, width, height, radius, edge, edge);
+            DesktopTheme.FillRoundedGradient(painter, x + 1, y + 1, width - 2, height - 2, radius - 1, faded, faded);
+        }
+        else
+        {
+            body = held ? DesktopTheme.Blend(body, new UIColor(0, 0, 0), 0.15f)
+                : hovered ? DesktopTheme.Blend(body, new UIColor(255, 255, 255), 0.08f)
+                : body;
+
+            // A checked button, such as a pending choice, is held down and ringed in the accent, as a chosen image
+            // button is; a ring, not a fill, so it never looks like the button that answers.
+            var (ringColor, ring) = state.Selected ? (DesktopTheme.Accent, 2) : (edge, 1);
+            DesktopTheme.FillGelPill(painter, x, y, width, height, body, ringColor, ring, size);
         }
 
-        if (style?.BackgroundColor is { } background)
-            painter.FillRectangle(x, y, width, height, held ? DesktopTheme.ButtonPressed : background);
-        else if (held)
-            painter.FillRectangle(x, y, width, height, DesktopTheme.ButtonPressed);
-        else
-            DesktopTheme.FillGradient(painter, x, y, width, height, DesktopTheme.TitleBarTop,
-                hovered ? DesktopTheme.ButtonHover : DesktopTheme.TitleBarBottom);
-
-        DesktopTheme.Outline(painter, x, y, width, height, style?.BorderColor ?? DesktopTheme.Border);
-
         var color = state.Disabled ? style?.DisabledTextColor ?? DesktopTheme.DisabledText
+            : answers ? DesktopTheme.HighlightedText
             : held ? style?.SelectedTextColor ?? TextColor(control)
             : hovered ? style?.HighlightedTextColor ?? TextColor(control)
             : TextColor(control);
-        var size = TextSize(control);
-        var text = Fit(painter, state.Text, size, width - (2 * Inset));
-        painter.DrawText(text, x + ((width - painter.MeasureText(text, size)) / 2), y + ((height - LineHeight(size)) / 2), color, size);
+
+        // The label fits between the pill's rounded ends, where they meet its first row.
+        var lineTop = (height - LineHeight(size)) / 2;
+        var margin = Inset + DesktopTheme.RoundedInset(Math.Max(0, lineTop), width, height, Math.Min(width, height) / 2);
+        var text = Fit(painter, state.Text, size, width - (2 * margin));
+        painter.DrawText(text, x + ((width - painter.MeasureText(text, size)) / 2), y + lineTop, color, size);
     }
 
     /// <summary>

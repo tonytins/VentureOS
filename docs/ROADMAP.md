@@ -466,10 +466,10 @@ through, lit from above and glowing from below
 **0.9.3xx, gel buttons and plainer glass**
 ([its design](./design/2026-12-03-gel-buttons-design.md))
 
-- [ ] One gel for buttons, rails, the traffic lights, and the answering
+- [x] One gel for buttons, rails, the traffic lights, and the answering
   button: a highlight of its own shape and a glow that brightens toward the
   bottom, keeping a label's contrast.
-- [ ] Text buttons as clear gel pills; styled buttons as gel of their
+- [x] Text buttons as clear gel pills; styled buttons as gel of their
   color; a checked text button held down with an accent ring.
 - [ ] `default="true"` and `tone="alternate"` on `<Button>`, in the
   UIScript spec, the reader, and the schema; Return presses the default
@@ -529,6 +529,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9.3xx, gel buttons and plainer glass, begins: one gel, with a highlight of its own shape, and text buttons as clear gel pills; a boot showed them in light and dark. |
 | 2026-12-03 | minor | 0.9.3xx, gel buttons and plainer glass, is added by my decision, from its approved design: clear gel pills for every text button, `default` and `tone` on `<Button>`, the rule that tone shows groups and color shows state and the answer, worked out on Calculator, and a floating dock with the gloss band left to the menu bar. |
 | 2026-12-03 | patch | 0.9.2xx: Settings, built from its project, ships the menu bar's choice and Reduce Transparency. |
 | 2026-12-03 | minor | 0.9.2xx is complete: the design language's Depth, Materials, and principles take in glass and gel. Shipping Settings' new choices, by building its project into `rootfs/`, and whether `appearance.xml` ships translucent, are mine to decide. |

@@ -86,6 +86,12 @@ public static class DesktopTheme
     /// <summary>A button while the pointer is down on it.</summary>
     public static UIColor ButtonPressed => Palette.ButtonPressed;
 
+    /// <inheritdoc cref="DesktopPalette.ButtonGel"/>
+    public static UIColor ButtonGel => Palette.ButtonGel;
+
+    /// <inheritdoc cref="DesktopPalette.ButtonGelAlternate"/>
+    public static UIColor ButtonGelAlternate => Palette.ButtonGelAlternate;
+
     /// <summary>The red outline where an image couldn't be drawn, as Hudini draws it.</summary>
     public static UIColor MissingImage => Palette.MissingImage;
 
@@ -207,59 +213,130 @@ public static class DesktopTheme
         }
     }
 
-    /// <summary>How much white gel's gloss lays over its top row, fading out across <see cref="GelBand"/>.</summary>
-    public const float GelGloss = 0.5f;
+    /// <summary>How strong gel's highlight is along its top row, as white laid over the body.</summary>
+    public const float GelShineTop = 0.75f;
 
-    /// <summary>
-    /// How far gel's gloss reaches down, and its glow up, each as a share of its height; the rows between are the
-    /// plain color, so a label over them reads as it does flat.
-    /// </summary>
+    /// <summary>How strong gel's highlight is along its bottom row, where it ends with an edge, as Aqua's does.</summary>
+    public const float GelShineBottom = 0.15f;
+
+    /// <summary>How far down gel's highlight may reach, as a share of the shape's height.</summary>
+    public const float GelShineReach = 0.45f;
+
+    /// <summary>How far up gel's glow reaches, as a share of its height; the rows above it are the plain color.</summary>
     public const float GelBand = 0.3f;
 
-    /// <summary>How much white gel's glow lays over its bottom row, fading out across <see cref="GelBand"/>.</summary>
+    /// <summary>How much white gel's glow lays over its bottom row, easing in across <see cref="GelBand"/>.</summary>
     public const float GelGlow = 0.3f;
 
+    /// <summary>How much more saturated the glow makes the bottom row, so a color brightens rather than greys.</summary>
+    public const float GelGlowSaturation = 0.35f;
+
     /// <summary>
-    /// Fills a shape with gel, Aqua's lit-from-above and glowing-from-below color: a gloss over the top that fades
-    /// fast, and a glow that rises to the bottom edge. Both ease in from <see cref="GelBand"/>, so the middle rows,
-    /// where a label's text sits, are <paramref name="color"/> itself and read as they do on it flat.
+    /// Fills a shape with gel, Aqua's lit-from-above and glowing-from-below color: the body, which brightens toward
+    /// its bottom edge, and a highlight of its own shape, set in from the body's sides and top, fading from strong to
+    /// an edge (<see cref="GelShine"/>). Every gel the system draws, buttons, rails, and the traffic lights, comes
+    /// from here, so they're one material.
     /// </summary>
     /// <param name="radius">The corners' radius; half the smaller side makes a pill, or a circle when it's square.</param>
-    public static void FillGel(IPainter painter, int x, int y, int width, int height, int radius, UIColor color)
+    /// <param name="labelSize">
+    /// The size of a label centered on the shape, or 0 for none. The highlight ends above the label's capitals, so the
+    /// label reads as it does on the flat color; a shape too short for both has no highlight.
+    /// </param>
+    public static void FillGel(IPainter painter, int x, int y, int width, int height, int radius, UIColor color, int labelSize = 0)
     {
         ArgumentNullException.ThrowIfNull(painter);
         if (width <= 0 || height <= 0)
             return;
 
+        var side = Math.Max(1, height / 8);
+        var (top, end) = ShineRows(height, labelSize);
+        var white = new UIColor(255, 255, 255);
         for (var row = 0; row < height; row++)
         {
             var inset = RoundedInset(row, width, height, radius);
-            if (width - (2 * inset) > 0)
-                painter.FillRectangle(x + inset, y + row, width - (2 * inset), 1, Gel(color, row, height));
+            if (width - (2 * inset) <= 0)
+                continue;
+
+            painter.FillRectangle(x + inset, y + row, width - (2 * inset), 1, Gel(color, row, height));
+
+            // The highlight's own rounded ends, kept a pixel inside the body's outline.
+            var shine = GelShine(row, height, labelSize);
+            if (shine <= 0)
+                continue;
+
+            var shineInset = Math.Max(inset + 1, side + RoundedInset(row - top, width - (2 * side), end - top, (end - top) / 2));
+            var shineWidth = width - (2 * shineInset);
+            if (shineWidth > 0)
+                painter.FillRectangle(x + shineInset, y + row, shineWidth, 1, white with { Alpha = (byte)MathF.Round(255 * shine * color.Alpha / 255f) });
         }
     }
 
-    /// <summary>The color gel of <paramref name="color"/> is at a row of a shape <paramref name="height"/> tall.</summary>
+    /// <summary>
+    /// The body's color at a row of gel <paramref name="height"/> tall: <paramref name="color"/> itself, brightening
+    /// and saturating across the bottom <see cref="GelBand"/>.
+    /// </summary>
     public static UIColor Gel(UIColor color, int row, int height)
     {
         if (height <= 1)
             return color;
 
         var along = Math.Clamp((float)row / (height - 1), 0, 1);
-        var white = new UIColor(255, 255, 255, color.Alpha);
-        if (along < GelBand)
-        {
-            var fade = 1 - (along / GelBand);
-            return Mix(color, white, GelGloss * fade * fade);
-        }
+        if (along <= 1 - GelBand)
+            return color;
 
-        if (along > 1 - GelBand)
-        {
-            var rise = (along - (1 - GelBand)) / GelBand;
-            return Mix(color, white, GelGlow * rise * rise);
-        }
+        var rise = (along - (1 - GelBand)) / GelBand;
+        var lighter = Mix(color, new UIColor(255, 255, 255, color.Alpha), GelGlow * rise * rise);
+        return Saturate(lighter, GelGlowSaturation * rise * rise);
+    }
 
-        return color;
+    /// <summary>
+    /// How much white gel's highlight lays over a row, from <see cref="GelShineTop"/> at its first row to
+    /// <see cref="GelShineBottom"/> at its last, or 0 outside it.
+    /// </summary>
+    /// <param name="labelSize">As <see cref="FillGel"/> takes it.</param>
+    public static float GelShine(int row, int height, int labelSize = 0)
+    {
+        var (top, end) = ShineRows(height, labelSize);
+        if (row < top || row >= end)
+            return 0;
+
+        var along = end - top == 1 ? 0 : (float)(row - top) / (end - top - 1);
+        return GelShineTop + ((GelShineBottom - GelShineTop) * along);
+    }
+
+    // The highlight's rows, from its first to one past its last: a row in from the top, down to GelShineReach, and
+    // above a centered label's capitals, three rows below its line's top. Empty when there's no room.
+    private static (int Top, int End) ShineRows(int height, int labelSize)
+    {
+        if (height < 3)
+            return (0, 0);
+
+        var top = Math.Max(1, height / 12);
+        var end = Math.Max(top + 1, (int)MathF.Round(height * GelShineReach));
+        if (labelSize > 0)
+            end = Math.Min(end, ((height - (int)MathF.Ceiling(labelSize * 1.35f)) / 2) + 3);
+
+        return end > top ? (top, end) : (0, 0);
+    }
+
+    // A color pushed away from the grey of its own brightness, so a little more saturated; a grey stays grey.
+    private static UIColor Saturate(UIColor color, float amount)
+    {
+        var grey = (0.299f * color.Red) + (0.587f * color.Green) + (0.114f * color.Blue);
+        byte Push(byte channel) => (byte)Math.Clamp(MathF.Round(grey + ((channel - grey) * (1 + amount))), 0, 255);
+        return new UIColor(Push(color.Red), Push(color.Green), Push(color.Blue), color.Alpha);
+    }
+
+    /// <summary>
+    /// Fills a pill of gel ringed by <paramref name="edge"/>, <paramref name="ring"/> pixels wide, as a text button
+    /// is drawn: the edge fills the pill, and the gel fills it again, set in by the ring.
+    /// </summary>
+    public static void FillGelPill(IPainter painter, int x, int y, int width, int height, UIColor color, UIColor edge, int ring, int labelSize)
+    {
+        ArgumentNullException.ThrowIfNull(painter);
+        var radius = Math.Min(width, height) / 2;
+        FillRoundedGradient(painter, x, y, width, height, radius, edge, edge);
+        FillGel(painter, x + ring, y + ring, width - (2 * ring), height - (2 * ring), radius - ring, color, labelSize);
     }
 
     /// <summary>Draws a one-pixel outline inside a rectangle.</summary>

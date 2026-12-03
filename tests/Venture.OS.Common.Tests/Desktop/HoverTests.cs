@@ -80,10 +80,11 @@ public sealed class HoverTests
     public void AButtonLightens()
     {
         var (left, top) = window.ContentOrigin;
-        var (x, y) = (left + 13, top + 10 + 21);
+        // The middle of the pill, below its highlight, so the sample is the body's own color.
+        var (x, y) = (left + 40, top + 10 + 14);
         var plain = painter.At(x, y);
 
-        Hover(left + 13, top + 13);
+        Hover(left + 40, top + 13);
 
         Assert.True(Brightness(painter.At(x, y)) > Brightness(plain));
     }
