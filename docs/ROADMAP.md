@@ -1,6 +1,6 @@
 # VentureOS roadmap
 
-> **Last updated:** 2026-11-25 · **Latest release:** 0.7, Seto · **Next:** 0.8, Hokutosei, in development
+> **Last updated:** 2026-12-03 · **Latest release:** 0.7, Seto · **Next:** 0.8, Hokutosei, in development; 0.9, Hikari, considered
 
 Where VentureOS is going: the release in development, the ones after it, and
 ideas not yet given a release. What has shipped is in
@@ -46,6 +46,7 @@ stage to the next, and add a line to the revision history.
 | 0.6 | Izumo | released 2026-11-18, `v0.6.505`; [notes](./releases/0.6.md) | Roundhouse, VentureOS's IDE: a live preview, a round-trip writer, an interface designer, Run in a simulated desktop, and bundle editing |
 | 0.7 | Seto | released 2026-11-24, `v0.7.712`; [notes](./releases/0.7.md) | vdb, for sending apps to a running VentureOS; apps as supervised processes; the dock and the menu bar as apps; refinements; the CST specification; Roundhouse projects; nesting |
 | 0.8 | Hokutosei | in development | Making apps: airo and app tests, richer interfaces, scroll bars and grids, loose threads and toasts, and status items |
+| 0.9 | Hikari | considered | Glass: a frosted dock and toasts, a translucent menu bar to choose, gel where the accent marks, and Reduce Transparency |
 
 ## 0.4, Pere Marquette
 
@@ -433,6 +434,35 @@ from 0.8.4xx by my decision ([its design](./design/2026-11-25-status-items-desig
   app's process, and the bell and the clock join its row.
 - [x] Settings' Startup pane and System Monitor's Processes pane ship.
 
+## 0.9, Hikari
+
+Named after the Hikari, the Shinkansen whose name means *light*, by my
+choice, an exception to the sleeper trains. 0.9 takes the look toward where
+Aqua and Liquid Glass meet: surfaces that let what's behind them show
+through, lit from above and glowing from below
+([its design](./design/2026-12-03-glass-design.md)).
+
+**0.9.1xx, glass**
+
+- [ ] A blur and a lightness measurement, in software, the same under
+  Cosmos and on .NET.
+- [ ] Glass for the dock's shelf, toasts, and the notification history,
+  from what's under them.
+- [ ] A translucent menu bar, from the blurred wallpaper, chosen with
+  `menubar="translucent"`; without it, the bar stays classic.
+- [ ] Reduce Transparency in `appearance.xml`, which makes every glass
+  opaque.
+- [ ] The `appearance` command and the `venture` API read and set both.
+- [ ] Contrast tests over black, white, and each shipped wallpaper.
+
+**0.9.2xx, gel and Settings**
+
+- [ ] Gel on an alert's answering button, a filled rail, and the traffic
+  lights.
+- [ ] Settings ▸ Appearance: a menu bar picker, Classic or Translucent, and
+  a Reduce Transparency switch.
+- [ ] The design language's Depth, Materials, and principles rewritten.
+
 ## Ideas
 
 Worth doing someday, in no order, and not yet given a release.
@@ -481,6 +511,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | minor | 0.9, Hikari, is considered, from its approved design: glass for the dock and toasts, a translucent menu bar to choose as scroll bars are, gel where the accent marks, and Reduce Transparency. |
 | 2026-11-25 | minor | 0.8.5xx is complete: apps put status items in the menu bar, stay out of the dock, and open at startup, which I choose in Settings or an app asks for; the kept apps say so in `Info.xml`. A boot showed a startup app's status items, in light and dark. |
 | 2026-11-25 | patch | 0.8.5xx: Settings' Startup pane and System Monitor's Processes pane ship. |
 | 2026-11-25 | minor | 0.8.5xx, status items, begins, by my word, with its design: startup items as daemons, kept apps in `Info.xml`, and System Monitor's process list join it. |
