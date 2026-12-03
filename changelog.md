@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.305
+
+- Calculator's operators are set apart in a darker grey, = is the default, in the accent, so Return answers, and the operator waiting for its second number stays checked until you type the next one.
+
 ## 0.9.304
 
 - In the dark look, a checked button, such as Settings' chosen dock option, is light grey with dark text, so it stands out from the buttons beside it.

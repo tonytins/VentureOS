@@ -531,6 +531,7 @@ Worth doing someday, in no order, and not yet given a release.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-03 | patch | 0.9.3xx: Calculator ships from its project, by my decision, with its operators set apart, `=` as the default, and the waiting operator checked. |
 | 2026-12-03 | minor | 0.9.3xx is complete: Calculator's project follows the rule, tone for groups and color for state and the answer, and the design language takes it in; buttons' labels are centered on their capitals. A boot showed every shipped app, and Calculator from its project, in light and dark. Shipping Calculator, by building its project into `rootfs/`, is mine to decide. |
 | 2026-12-03 | patch | 0.9.3xx: the dock floats, rounded, and it and toasts lose the gloss band; buttons' labels are heavier, by my decision, after Tiger's. |
 | 2026-12-03 | patch | 0.9.3xx: `default` and `tone` on `<Button>`, and Return for the default button; a checked button goes dark with white text, by my decision, in place of the accent ring. |
